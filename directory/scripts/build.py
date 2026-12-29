@@ -98,7 +98,7 @@ CATS = [
     ("office", "Departments", "विभाग", "Departments and offices", "Departments, offices, boards, companies and missions abroad. A group named Under a ministry comes from that ministry's own list of its bodies. A group named Linked by comes from links on a home page, which does not always mean the office works under that ministry."),
     ("province", "Provinces", "प्रदेश", "Provincial governments", "Chief Minister's Office, ministries, assembly and public service commission of each of the seven provinces."),
     ("district", "Districts", "जिल्ला", "District offices", "The 77 District Administration Offices, each read on its own site, with the coordination committees and area offices they link. Grouped by province. Offices of other ministries in the districts have a page of their own, linked at the top."),
-    ("local", "Local", "स्थानीय तह", "Local governments", "All 753 metropolitan cities, municipalities and rural municipalities. Larger cities were read on their own sites. The rest come from official lists: Bagmati and Koshi provinces, district coordination committees and district offices, with the phone and email those lists give."),
+    ("local", "Local", "स्थानीय तह", "Local governments", "All 753 metropolitan cities, municipalities and rural municipalities. More than 600 were read on their own sites. Where a site shows no phone or email, or did not open, the card carries what the official list of the district or province gives, and says so."),
 ]
 CAT_WORDS = {"office": "department office विभाग कार्यालय", "federal": "federal संघ", "commission": "commission आयोग", "authority": "authority regulator प्राधिकरण", "province": "province provincial प्रदेश",
              "district": "district जिल्ला dao cdo", "local": "local city municipality नगरपालिका स्थानीय"}
@@ -122,7 +122,12 @@ ROLE = {"spokesperson": ("Spokesperson", "megaphone"), "assistant_spokesperson":
         "office_head": ("Chief District Officer", "user")}
 SOCIAL = [("facebook", "Facebook"), ("x", "X"), ("youtube", "YouTube"), ("instagram", "Instagram"), ("tiktok", "TikTok"),
           ("linkedin", "LinkedIn"), ("telegram", "Telegram")]
-STATUS = {"live": ("Read live", "check"), "listed": ("From official list", "list"), "unconfirmed": ("Not confirmed", "alert")}
+def st(o):
+    """What the card shows: "part" when the office's own site was read but some of the card comes from an official list."""
+    return "part" if o["status"] == "live" and not o["matched"] and "list" in o["note"] else o["status"]
+
+
+STATUS = {"live": ("Read live", "check"), "part": ("Partly from an official list", "list"), "listed": ("From official list", "list"), "unconfirmed": ("Not confirmed", "alert")}
 
 
 def host(u):
@@ -157,7 +162,7 @@ def viber_text(v):
 
 
 def card(o, read_on):
-    st_label, st_icon = STATUS[o["status"]]
+    st_label, st_icon = STATUS[st(o)]
     tr = "" if o["name_en_source"] == "site" or not o["name_en"] else '<abbr class="tr" title="Unofficial English translation. The office\'s site shows no English name.">*</abbr>'
     parts = []
     w = safe_href(o["website"])
@@ -247,10 +252,10 @@ def card(o, read_on):
     else:
         names = f'<h4 lang="ne">{E(o["name_ne"])}</h4><p class="en">{E(o["name_en"])}{tr}</p>'
     compact = " compact" if o["status"] != "live" and not (o["phones"] or o["emails"]) else ""
-    return (f'<article class="card s-{o["status"]}{compact}" id="o-{E(o["id"])}" data-cat="{o["cat"]}" data-prov="{E(o["province"])}" '
-            f'data-status="{o["status"]}" data-k="{E(blob)}">'
+    return (f'<article class="card s-{st(o)}{compact}" id="o-{E(o["id"])}" data-cat="{o["cat"]}" data-prov="{E(o["province"])}" '
+            f'data-status="{st(o)}" data-k="{E(blob)}">'
             f'<header><span class="ico c-{o["cat"]}">{ICON[o["cat"]]}</span><div class="names">{names}</div></header>'
-            f'<p class="pill p-{o["status"]}">{ICON[st_icon]}{st_label}</p>{"".join(parts)}</article>')
+            f'<p class="pill p-{st(o)}">{ICON[st_icon]}{st_label}</p>{"".join(parts)}</article>')
 
 
 def group_blocks(cat, offices):
@@ -301,7 +306,7 @@ def phone_rows(offices):
     rows = []
     for o in offices:
         def add(line, p, kind):
-            rows.append(f'<tr data-cat="{o["cat"]}" data-prov="{E(o["province"])}" data-status="{o["status"]}">'
+            rows.append(f'<tr data-cat="{o["cat"]}" data-prov="{E(o["province"])}" data-status="{st(o)}">'
                         f'<th scope="row"><a href="#o-{E(o["id"])}" lang="ne">{E(o["name_ne"])}</a><span>{E(o["name_en"])}</span></th>'
                         f'<td>{E(line)}</td><td class="num">{tel(p)}</td><td><span class="kind k-{kind}">{kind}</span></td></tr>')
         for p in o["toll_free"]:
@@ -359,7 +364,7 @@ def render(units):
     kinds = meta.get("groups", {})  # English name of each kind of district-level office: [English, Nepali]
     offices = [o for o in everything if (o["group"] in kinds) == units]
     n_units = len(everything) - len(offices) if not units else len(offices)
-    n_all_live = sum(1 for o in everything if o["status"] == "live")
+    n_all_live = sum(1 for o in everything if o["matched"])
     cats = CATS
     if units:
         cats = []
@@ -372,8 +377,8 @@ def render(units):
     read_on = nice_date(meta["read_on"])
     if meta.get("read_from") and meta["read_from"] != meta["read_on"]:
         read_on = str(int(meta["read_from"][8:])) + " and " + read_on  # both days fall in December 2026
-    n_live = sum(1 for o in offices if o["status"] == "live")
-    n_listed = sum(1 for o in offices if o["status"] == "listed")
+    n_live = sum(1 for o in offices if o["matched"])
+    n_listed = sum(1 for o in offices if o["status"] == "listed" or (o["status"] == "live" and not o["matched"]))
     n_unc = sum(1 for o in offices if o["status"] == "unconfirmed")
     prows = phone_rows(offices)
     n_local = sum(1 for o in offices if o["cat"] == "local")
@@ -394,7 +399,7 @@ def render(units):
         sub = [o for o in offices if o["cat"] == key]
         chips.append(f'<button type="button" class="chip" data-cat="{key}" aria-pressed="false">{ICON[key]}{short} <span lang="ne">{ne}</span> '
                      f'<span class="n">{len(sub)}</span></button>')
-        live = sum(1 for o in sub if o["status"] == "live")
+        live = sum(1 for o in sub if o["matched"])
         blocks = "".join(f'<div class="group"><h3>{t} <span class="gn">{len(s)}</span></h3><div class="grid">{"".join(card(o, meta["read_on"]) for o in s)}</div></div>'
                          for t, s in group_blocks(key, sub))
         sections.append(f'<section class="cat" id="{key}" data-cat="{key}"><div class="cat-head"><span class="ico big c-{key}">{ICON[key]}</span>'
@@ -484,7 +489,7 @@ def render(units):
 </div></section>
 
 <div class="wrap legend"><span class="pill p-live">{ICON["check"]}Read live</span><span>contacts copied from the office's own site on {read_on} ({n_live})</span>
-<span class="pill p-listed">{ICON["list"]}From official list</span><span>address, and sometimes phone and email, as an official page gives them; own site not read yet ({n_listed})</span>
+<span class="pill p-listed">{ICON["list"]}From official list</span><span>address, and sometimes phone and email, as an official page gives them; own site not read yet, or it leaves something out ({n_listed})</span>
 <span class="pill p-unconfirmed">{ICON["alert"]}Not confirmed</span><span>site did not open, so no contact is shown ({n_unc})</span></div>
 
 <div class="wrap" id="cards">{"".join(sections)}

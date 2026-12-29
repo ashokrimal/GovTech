@@ -25,7 +25,7 @@ def main():
         data = json.load(f)
     meta, offices = data["meta"], data["offices"]
     read_on = d.nice_date(meta["read_on"])
-    n_live = sum(1 for o in offices if o["status"] == "live")
+    n_live = sum(1 for o in offices if o["matched"])
     n_lines = meta["numbers"]
     kinds = meta.get("groups", {})
     poll, _ = d.poll_section()

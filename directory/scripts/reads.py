@@ -9,6 +9,7 @@ import units
 
 R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "research", "local")
 OLD_COPY = {"lg-netrawatimun"}  # the page that opened was years old and showed no contacts
+NOT_OWN = {"koshi-ocmcm"}  # read on another office's page
 ELECTED = re.compile(r"वडा|सदस्य|अध्यक्ष|मेयर|उपप्रमुख")
 WHY = {
     "certificate": "The office's site showed a certificate warning on 29 December 2026, so nothing was read from it.",
@@ -39,6 +40,7 @@ def tail(n):
 
 def tidy(n, area):
     """One kind of digits in one number, a lost first zero put back when it fits the district's own area code."""
+    n = n.strip(" /,;")
     if re.search(r"[0-9]", n) and re.search(r"[०-९]", n):
         n = n.translate(units.DEV)
     d = units.digits(n)
@@ -116,7 +118,10 @@ def apply(by, changes, base, area_of, tel_href):
             changes.append({"id": o["id"], "kind": "email changed", "detail": "The official list has " + ", ".join(gone) + "; the office's own site shows " + ", ".join(e["email"] for e in o["emails"]) + ", which is on the card.", "seen_on": n["website"]})
         o["website"], o["status"], o["second_read"] = n["website"], "live", True
         o["sources"] = [n["website"]]
-        en = (r["name_en"] or r["title"]).split("|")[0].strip()
+        en = re.sub(r"Muncipality|Municpality", "Municipality", (r["name_en"] or r["title"]).split("|")[0].strip())
+        en = en.title() if en == en.lower() else en
+        if "गाउँपालिका" in o["name_ne"] and "municipality" in en.lower() and "rural" not in en.lower():
+            en = re.sub(r"Municipality", "Rural Municipality", en, flags=re.I)  # the site's English title drops the word
         if o["name_en_source"] == "translation" and re.fullmatch(r"[A-Za-z .,'()-]{6,70}", en) and re.search(r"municipality|palika|office|trust", en, re.I):
             o["name_en"], o["name_en_source"] = en.strip(" ,") + (", " + o["district"] if o["cat"] == "local" and o["district"] and o["district"].lower() not in en.lower() else ""), "site"
         note = note.replace("comes from the parent office's list", "comes from the official list").replace("come from the parent office's list", "come from the official list")
@@ -124,7 +129,11 @@ def apply(by, changes, base, area_of, tel_href):
         o["keywords"] = (o.get("keywords", "") + " " + units.re.sub(r"\s+", " ", r["name_ne"] + " " + r["title"])).strip()
     for f in lines("not-opened-2026-12-29.jsonl"):
         o = by.get(f["key"])
-        if o and o["status"] != "live" and "29 December" not in o["note"]:
+        if o and o["status"] != "live" and "29 December" not in o["note"] and "certificate warning" not in o["note"]:
             o["note"] = (o["note"] + " " + WHY[f["why"]]).strip()
+    for o in by.values():
+        # matched: read on the office's own site, and nothing on the card comes from a list
+        o["matched"] = bool(o["status"] == "live" and o["id"] not in NOT_OWN and "official list" not in o["note"] and "parent office's list" not in o["note"]
+                            and (o["phones"] or o["emails"] or o["people"] or o["toll_free"]))
     with open(os.path.join(R, "numbers-left-out.json"), "w", encoding="utf-8") as f:
         json.dump(left_out, f, ensure_ascii=False, indent=1)

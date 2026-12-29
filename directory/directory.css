@@ -153,7 +153,7 @@ html:not(.js) .view,html:not(.js) .count{display:none}
 .tr{color:var(--accent);text-decoration:none;cursor:help;margin-left:.1rem}
 .pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:600;border-radius:999px;padding:.12rem .6rem .12rem .45rem;margin:.6rem 0 .15rem;white-space:nowrap}
 .pill .i{width:1em;height:1em}
-.p-live{background:var(--ok-bg);color:var(--ok)}.p-listed{background:var(--lst-bg);color:var(--lst)}.p-unconfirmed{background:var(--warn-bg);color:var(--warn)}
+.p-live{background:var(--ok-bg);color:var(--ok)}.p-listed,.p-part{background:var(--lst-bg);color:var(--lst)}.p-unconfirmed{background:var(--warn-bg);color:var(--warn)}
 .line{display:flex;gap:.55rem;align-items:flex-start;margin-top:.5rem;font-size:.97rem;overflow-wrap:anywhere}
 .line>span,.line>div,.line>a{min-width:0}
 .line>.i{color:var(--muted);margin-top:.22em}

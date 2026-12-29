@@ -138,7 +138,7 @@ def role_of(post):
         roles.append("spokesperson")
     if "गुनासो" in post or "नोडल" in post or "grievance" in t or "complaint" in t:
         roles.append("grievance_officer")
-    if re.search(r"कार्यालय प्रमुख|^(का\.?मु\.?|कामू|निमित्त|नि\.?)? ?प्रमुख|प्रमुख प्रशासकीय|प्रमुख प्रशासकिय|प्र\.भ\.|chief|office head", post) and "उप" not in post[:3]:
+    if re.search(r"कार्यालय प्रमुख|^(का\.?मु\.?|कामू|निमित्त|नि\.?)? ?प्रमुख|प्रम[ुू]ख प्रशा[^ ]*|प्र\.भ\.|chief|office head", post) and "उप" not in post[:3]:
         roles.append("office_head")
     return roles
 

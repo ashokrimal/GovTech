@@ -9,17 +9,17 @@ GovTech Nepal is an independent community project. This is not a Government of N
 | Level | Listed | Read live | From an official list | Not confirmed |
 |---|---|---|---|---|
 | Federal government | 25 | 25 | 0 | 0 |
-| Departments, offices and missions abroad | 172 | 142 | 30 | 0 |
+| Departments, offices and missions abroad | 172 | 138 | 34 | 0 |
 | Commissions and constitutional bodies | 18 | 17 | 0 | 1 |
 | Authorities, regulators and services | 23 | 23 | 0 | 0 |
-| Provincial governments | 80 | 77 | 0 | 3 |
-| District and area administration offices, coordination committees | 236 | 229 | 7 | 0 |
-| Offices of ministries and departments in the districts | 2010 | 106 | 1904 | 0 |
-| Local governments | 753 | 375 | 378 | 0 |
-| **Total** | **3317** | **994** | **2319** | **4** |
+| Provincial governments | 80 | 76 | 1 | 3 |
+| District and area administration offices, coordination committees | 236 | 226 | 10 | 0 |
+| Offices of ministries and departments in the districts | 2010 | 75 | 1935 | 0 |
+| Local governments | 753 | 460 | 293 | 0 |
+| **Total** | **3317** | **1040** | **2273** | **4** |
 
 - **Read live**: the office's own site opened on the read date and the contacts were copied from it.
-- **From an official list**: the address, and for many local levels a phone and email, come from an official page that opened: the province portal for provincial ministries, a district office's or district coordination committee's site for that district's offices and local levels, the Bagmati and Koshi lists of local levels, and a ministry's own list or links for departments. The office's own site has not been read yet.
+- **From an official list**: all of the card, or the part its note names (the office's own site leaves it out). The address, and for many local levels a phone and email, come from an official page that opened: the province portal for provincial ministries, a district office's or district coordination committee's site for that district's offices and local levels, the Bagmati and Koshi lists of local levels, and a ministry's own list or links for departments.
 - **Not confirmed**: the site did not open. The address comes from a web search and no contact is shown.
 
 ## The rule
@@ -87,7 +87,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 - Bodies that a ministry names without a website, such as child correction homes, and the offices under ministries whose sites show no list of their bodies.
 - Karnali's province portal did not open, so the seven Karnali ministries found by search may not be the full set. Contacts of 2 provincial ministries are missing.
 - Contacts of 6 area administration offices whose own sites did not open. The district coordination committees of 5 districts, whose sites answer with an error: Arghakhanchi, Bajhang, Kapilvastu, Rukum West, Sunsari.
-- English names of local levels. They are listed with the Nepali name the official list gives.
+- Own-site contacts of 123 local levels: their sites showed a certificate warning, did not open or showed only an old copy. On 170 more, the site opened but leaves out the phone or email, so that part comes from the official list.
 
 ## Corrections
 
