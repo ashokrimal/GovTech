@@ -132,6 +132,9 @@ def apply(by, changes, base, area_of, tel_href):
         o = by.get(f["key"])
         if o and o["status"] != "live" and "29 December" not in o["note"] and "certificate warning" not in o["note"]:
             o["note"] = (o["note"] + " " + WHY[f["why"]]).strip()
+    for oid, en in (("o-dofe", "Department of Foreign Employment"), ("o-fmtc", "Food Management and Trading Company Limited")):
+        if oid in by:
+            by[oid]["name_en"] = en  # the site's own title has a slip, or is all in capitals
     for o in by.values():
         # matched: read on the office's own site, and nothing on the card comes from a list
         o["matched"] = bool(o["status"] == "live" and o["id"] not in NOT_OWN and "official list" not in o["note"] and "parent office's list" not in o["note"]
