@@ -108,7 +108,7 @@ def main():
 
 <footer class="foot"><div class="wrap fbar">
   <a class="brand sm" href="./">{d.MARK}<span class="wm"><span class="wm-en">GovTech <span>Nepal</span></span></span></a>
-  <p>GovTech Nepal · Gati <span class="sep">|</span> Niraj Bhusal</p>
+  <p>GovTech Nepal <span class="sep">|</span> Niraj Bhusal</p>
   <p class="muted">Open-source technology for public service.</p>
 </div></footer>
 <script src="landing.js" defer></script>{'<script src="directory/poll.js" defer></script>' if poll else ''}

@@ -498,7 +498,7 @@ def main():
 
 <footer class="foot"><div class="wrap fbar">
   <a class="brand sm" href="{SITE}/">{MARK}<span class="wm"><span class="wm-en">GovTech <span>Nepal</span></span></span></a>
-  <p>GovTech Nepal · Gati <span class="sep">|</span> Niraj Bhusal</p>
+  <p>GovTech Nepal <span class="sep">|</span> Niraj Bhusal</p>
   <p class="muted">Checked {read_on}. Open-source technology for public service.</p>
 </div></footer>
 <script src="directory.js" defer></script>{POLL_JS}
