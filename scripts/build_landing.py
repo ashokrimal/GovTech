@@ -44,10 +44,11 @@ def main():
 <title>GovTech Nepal · Open-source technology for public service</title>
 <meta name="description" content="{E(desc)}">
 <meta property="og:site_name" content="GovTech Nepal"><meta property="og:title" content="GovTech Nepal"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
+<meta property="og:image" content="https://nirajbhusal.github.io/GovTech/directory/assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="GovTech Nepal: Government directory of Nepal"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1530">
-<link rel="icon" href="directory/assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="directory/assets/mark.svg?v=p1" type="image/svg+xml">
 <link rel="preload" href="directory/assets/fonts/Mukta-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="directory/directory.css">
+<link rel="stylesheet" href="directory/directory.css?v=p1">
 <link rel="stylesheet" href="landing.css">
 <script>try{{var t=localStorage.getItem('gtn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 </head>
@@ -55,7 +56,7 @@ def main():
 {d.SPRITE}
 <a class="skip" href="#work">Skip to the projects</a>
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="./" aria-label="GovTech Nepal, home">{d.MARK}<span class="wm"><span class="wm-en">GovTech <span>Nepal</span></span><span class="wm-ne" lang="ne">गभटेक नेपाल</span></span></a>
+  <a class="brand" href="./" aria-label="GovTech Nepal, home">{d.LOGO}</a>
   <div class="tools"><a class="lnk" href="directory/">Directory</a>{nav_poll}<a class="lnk" href="{SITE}">GovTech Nepal home</a><a class="lnk" href="{GITHUB}" rel="noopener" target="_blank">GitHub</a>
   <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode" title="Toggle dark mode">{d.ICON["moon"]}</button></div>
 </div></header>
@@ -107,7 +108,7 @@ def main():
 </main>
 
 <footer class="foot"><div class="wrap fbar">
-  <a class="brand sm" href="./">{d.MARK}<span class="wm"><span class="wm-en">GovTech <span>Nepal</span></span></span></a>
+  <a class="brand sm" href="./" aria-label="GovTech Nepal">{d.LOGO}</a>
   <p>GovTech Nepal <span class="sep">|</span> Niraj Bhusal</p>
   <p class="muted">Open-source technology for public service.</p>
 </div></footer>
