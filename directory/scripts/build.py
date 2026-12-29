@@ -415,7 +415,7 @@ def render(units):
                     f'<a href="{E(wa_href(hs["whatsapp"]))}" rel="noopener nofollow" target="_blank">{E(viber_text(hs["viber"]))}</a>, as its portal shows.</p>')
     prov_opts = "".join(f'<option value="{p}">{p} · {PROVINCE_NE[p]}</option>' for p in PROVINCES)
     desc = (f"An open directory of Nepal government offices: websites, phone numbers, spokespersons, information officers, complaint channels "
-            f"and social media, copied from each office's own site. Checked {read_on}.")
+            f"and social media, copied from the offices' own sites and official lists. Checked {read_on}.")
 
     page = f'''<!doctype html>
 <html lang="en">
@@ -447,7 +447,7 @@ def render(units):
     <p class="eyebrow">Open directory <span lang="ne">खुला निर्देशिका</span></p>
     <h1>{"Government offices in the districts" if units else "Nepal Government Directory"}</h1>
     <p class="h1-ne" lang="ne">{"जिल्लामा रहेका सरकारी कार्यालय, सम्पर्क र टेलिफोन" if units else "नेपाल सरकारका कार्यालय, सम्पर्क व्यक्ति र टेलिफोन निर्देशिका"}</p>
-    <p class="lead">Websites, phone numbers, spokespersons, information officers, complaint channels and social media of government offices, copied from each office's own site.</p>
+    <p class="lead">Websites, phone numbers, spokespersons, information officers, complaint channels and social media of government offices, copied from the offices' own sites and from official lists.</p>
     <p class="checked">{ICON["check"]}Checked on {read_on}. Officers change often, so confirm on the office's site before you rely on a name.</p>
     <p class="jump"><a href="{"./" if units else "district-offices.html"}">{ICON["district"]}{"All other offices: ministries, commissions, provinces and local governments" if units else f"{n_units} offices of ministries and departments in the districts"}</a></p>
     {POLL_TEASER}
@@ -506,7 +506,7 @@ def render(units):
 
 <section class="about" id="about"><div class="wrap cols">
   <div><h2>How this directory was made</h2>
-  <p>Each contact here was copied from the office's own website, opened live on {read_on}. Nothing was filled in from memory or from unofficial directories. Where an office's site did not open, the office is still listed, marked <b>Not confirmed</b>, and shows no contact.</p>
+  <p>Each contact was copied from the office's own website where it opened, and otherwise from the official list named on the card. Nothing was filled in from memory or from unofficial directories. Where an office's site did not open, the office is still listed, marked <b>Not confirmed</b>, and shows no contact.</p>
   <p>Names in Nepali are as the office writes them. An English name with a star is our own translation, because the office's site shows none.</p>
   <p>Offices of ministries and departments in the districts come from the parent body's own list, named on each card. Where the office has its own site or page and it opened, its contacts were read there, and the card says so.</p>
   <p>Ministry names follow the national portal, nepal.gov.np, as read on {read_on}. District offices follow the Ministry of Home Affairs list, and each was read on its own staff page. Entries marked <b>From official list</b> come from an official page named on the card: a district office, a province or a ministry.</p></div>

@@ -14,9 +14,9 @@ GovTech Nepal is an independent community project. This is not a Government of N
 | Authorities, regulators and services | 23 | 23 | 0 | 0 |
 | Provincial governments | 80 | 76 | 1 | 3 |
 | District and area administration offices, coordination committees | 236 | 226 | 10 | 0 |
-| Offices of ministries and departments in the districts | 2010 | 75 | 1935 | 0 |
+| Offices of ministries and departments in the districts | 2010 | 244 | 1766 | 0 |
 | Local governments | 753 | 460 | 293 | 0 |
-| **Total** | **3317** | **1040** | **2273** | **4** |
+| **Total** | **3317** | **1209** | **2104** | **4** |
 
 - **Read live**: the office's own site opened on the read date and the contacts were copied from it.
 - **From an official list**: all of the card, or the part its note names (the office's own site leaves it out). The address, and for many local levels a phone and email, come from an official page that opened: the province portal for provincial ministries, a district office's or district coordination committee's site for that district's offices and local levels, the Bagmati and Koshi lists of local levels, and a ministry's own list or links for departments.
@@ -24,7 +24,7 @@ GovTech Nepal is an independent community project. This is not a Government of N
 
 ## The rule
 
-Every contact is copied from the office's own website as the office writes it. Nothing is filled in from memory or from other directories. If it could not be read, it is left empty and marked.
+Every contact is copied as written from the office's own website, or from the official list its card names. Nothing is filled in from memory or from unofficial directories. If it could not be read, it is left empty and marked.
 
 Ministry names follow the national portal, nepal.gov.np, as read on 28 Dec 2026. Names in Nepali are as each office writes them. An English name is the site's own where it shows one; otherwise it is an unofficial translation (`name_en_source: "translation"`, a star on the page).
 

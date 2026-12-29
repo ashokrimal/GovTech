@@ -1,5 +1,10 @@
 [
 {
+"id": "crt-administrative",
+"logo": "https://admincourt.gov.np/index.php/../assets/images/_logo.png",
+"page": "https://admincourt.gov.np/"
+},
+{
 "id": "cus-bhadrapur",
 "logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
 "page": "https://bhadrapur.customs.gov.np"
@@ -134,6 +139,21 @@
 "logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
 "page": "https://triveni.customs.gov.np",
 "emblem": true
+},
+{
+"id": "dfo-bara",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://mofe.madhesh.gov.np/pages/division-forest-office--bara-19/"
+},
+{
+"id": "dfo-dhanusha",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://dfodhanusha.gov.np/"
+},
+{
+"id": "dfo-parsa",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://mofe.madhesh.gov.np/pages/division-forest-office--parsa/"
 },
 {
 "id": "dtco-arghakhanchi",
@@ -306,6 +326,336 @@
 "id": "fcgo-pension",
 "logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
 "page": "https://pension.fcgo.gov.np/"
+},
+{
+"id": "gao-chief-koshi",
+"logo": "https://giwmscdnone.gov.np/media/logo/Emblem_of_Nepal.svg_ayc0ixp.png",
+"page": "https://cao.koshi.gov.np/"
+},
+{
+"id": "gao-chief-lumbini",
+"logo": "https://oca.lumbini.gov.np/static/home/assets/images/govern-logo.png",
+"page": "https://oca.lumbini.gov.np/"
+},
+{
+"id": "gao-chief-madhesh",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://oca.madhesh.gov.np/"
+},
+{
+"id": "hlt-baglung",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/9"
+},
+{
+"id": "hlt-dcc-gandaki",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/4"
+},
+{
+"id": "hlt-gorkha",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/11"
+},
+{
+"id": "hlt-gulmi",
+"logo": "https://hogulmi.lumbini.gov.np/media/logos/logo_gov.jpg",
+"page": "https://hogulmi.lumbini.gov.np/"
+},
+{
+"id": "hlt-kaski",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/7"
+},
+{
+"id": "hlt-lamjung",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/12"
+},
+{
+"id": "hlt-lmc-gandaki",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/2"
+},
+{
+"id": "hlt-manang",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/17"
+},
+{
+"id": "hlt-mustang",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/16"
+},
+{
+"id": "hlt-myagdi",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/14"
+},
+{
+"id": "hlt-nawalpur",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/15"
+},
+{
+"id": "hlt-parbat",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/13"
+},
+{
+"id": "hlt-syangja",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/8"
+},
+{
+"id": "hlt-tanahun",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/10"
+},
+{
+"id": "hlt-tc-gandaki",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/3"
+},
+{
+"id": "hos-aanppipal",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/41"
+},
+{
+"id": "hos-ayu-baglung",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/19"
+},
+{
+"id": "hos-ayu-gorkha",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/22"
+},
+{
+"id": "hos-ayu-kaski",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/18"
+},
+{
+"id": "hos-ayu-lamjung",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/23"
+},
+{
+"id": "hos-ayu-manang",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/28"
+},
+{
+"id": "hos-ayu-mustang",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/27"
+},
+{
+"id": "hos-ayu-myagdi",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/25"
+},
+{
+"id": "hos-ayu-nawalpur",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/26"
+},
+{
+"id": "hos-ayu-parbat",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/24"
+},
+{
+"id": "hos-ayu-syangja",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/20"
+},
+{
+"id": "hos-ayu-tanahun",
+"logo": "https://moh.gandaki.gov.np/images/logo/Gandaki Province - logo.png",
+"page": "https://moh.gandaki.gov.np/offices/21"
+},
+{
+"id": "hos-baglung",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/29"
+},
+{
+"id": "hos-burtibang",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/42"
+},
+{
+"id": "hos-gorkha",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/30"
+},
+{
+"id": "hos-lamjung",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/39"
+},
+{
+"id": "hos-madhyabindu",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/36"
+},
+{
+"id": "hos-manang",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/38"
+},
+{
+"id": "hos-matrishishu-kaski",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/33"
+},
+{
+"id": "hos-mustang",
+"logo": "https://moh.gandaki.gov.np/images/logo/Gandaki Province - logo.png",
+"page": "https://moh.gandaki.gov.np/offices/40"
+},
+{
+"id": "hos-myagdi",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/31"
+},
+{
+"id": "hos-parbat",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/35"
+},
+{
+"id": "hos-pokhara-infectious",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/6"
+},
+{
+"id": "hos-syangja",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/34"
+},
+{
+"id": "hos-tanahun",
+"logo": "https://moh.gandaki.gov.np/images/site-config/16246407049888_16245304436090_logo.png",
+"page": "https://moh.gandaki.gov.np/offices/32"
+},
+{
+"id": "imm-belahia",
+"logo": "https://belahia.immigration.gov.np/images/logo.png",
+"page": "http://belahia.immigration.gov.np"
+},
+{
+"id": "imm-biratnagar",
+"logo": "https://biratnagar.immigration.gov.np/images/logo.png",
+"page": "http://biratnagar.immigration.gov.np"
+},
+{
+"id": "imm-birgunj",
+"logo": "https://birgunj.immigration.gov.np/images/logo.png",
+"page": "http://birgunj.immigration.gov.np"
+},
+{
+"id": "imm-gaddachauki",
+"logo": "https://gaddachauki.immigration.gov.np/images/logo.png",
+"page": "http://gaddachauki.immigration.gov.np"
+},
+{
+"id": "imm-gautam-buddha-airport",
+"logo": "https://gbia.immigration.gov.np/images/logo.png",
+"page": "http://gbia.immigration.gov.np/"
+},
+{
+"id": "imm-hilsa",
+"logo": "https://hilsa.immigration.gov.np/images/logo.png",
+"page": "http://hilsa.immigration.gov.np"
+},
+{
+"id": "imm-jamunaha",
+"logo": "https://jamunaha.immigration.gov.np/images/logo.png",
+"page": "http://jamunaha.immigration.gov.np"
+},
+{
+"id": "imm-kakarbhitta",
+"logo": "https://kakarbhitta.immigration.gov.np/images/logo.png",
+"page": "http://kakarbhitta.immigration.gov.np"
+},
+{
+"id": "imm-kodari",
+"logo": "https://kodari.immigration.gov.np/images/logo.png",
+"page": "http://kodari.immigration.gov.np"
+},
+{
+"id": "imm-korala",
+"logo": "https://korala.immigration.gov.np/images/logo.png",
+"page": "http://korala.immigration.gov.np"
+},
+{
+"id": "imm-mohana",
+"logo": "https://mohana.immigration.gov.np/images/logo.png",
+"page": "http://mohana.immigration.gov.np"
+},
+{
+"id": "imm-pashupatinagar",
+"logo": "https://pashupatinagar.immigration.gov.np/images/logo.png",
+"page": "http://pashupatinagar.immigration.gov.np"
+},
+{
+"id": "imm-pokhara",
+"logo": "https://pokhara.immigration.gov.np/images/logo.png",
+"page": "http://pokhara.immigration.gov.np"
+},
+{
+"id": "imm-pokhara-airport",
+"logo": "https://pia.immigration.gov.np/images/logo.png",
+"page": "http://pia.immigration.gov.np"
+},
+{
+"id": "imm-rasuwagadhi",
+"logo": "https://rasuwagadhi.immigration.gov.np/images/logo.png",
+"page": "http://rasuwagadhi.immigration.gov.np"
+},
+{
+"id": "imm-tia",
+"logo": "https://tia.immigration.gov.np/images/logo.png",
+"page": "http://tia.immigration.gov.np"
+},
+{
+"id": "imm-tinkar",
+"logo": "https://tinkar.immigration.gov.np/images/logo.png",
+"page": "http://tinkar.immigration.gov.np"
+},
+{
+"id": "ind-csio-bara",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://csiobara.madhesh.gov.np"
+},
+{
+"id": "ind-csio-mahottari",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://mahottari.csiop2.gov.np/"
+},
+{
+"id": "ind-csio-sarlahi",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://sarlahi.csiop2.gov.np/"
+},
+{
+"id": "ind-doc-biratnagar",
+"logo": "https://biratnagar.doc.gov.np/wp-content/uploads/2022/11/logo.png",
+"page": "https://biratnagar.doc.gov.np/"
+},
+{
+"id": "ind-doc-dhangadhi",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dhangadhi.doc.gov.np/"
+},
+{
+"id": "ind-doind-madhesh",
+"logo": "https://giwmscdnone.gov.np/media/logo/nepal-govt_qpkr18l.png",
+"page": "https://doind.madhesh.gov.np/"
 },
 {
 "id": "iro-baglung",
@@ -3558,5 +3908,320 @@
 "id": "o-nepaltrust",
 "logo": "https://nepaltrust.gov.np/assets/images/logo-small.png",
 "page": "https://nepaltrust.gov.np/"
+},
+{
+"id": "park-annapurna",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/annapurna-conservation-area-office-46"
+},
+{
+"id": "park-api-nampa",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/api-nampa-conservation-area-office-55/"
+},
+{
+"id": "park-banke",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/banke-national-register-office-59"
+},
+{
+"id": "park-bardiya",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/bardia-rashtriya-kunkunj-office-60"
+},
+{
+"id": "park-chhayanath",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/chhayanath-rashtriya-kunkunj-office-70"
+},
+{
+"id": "park-dhorpatan",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/dhorpatan-hunting-reserve-office-49/"
+},
+{
+"id": "park-gaurishankar",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/gaurishankar-conservation-area-office-45"
+},
+{
+"id": "park-kanchenjunga",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/kanchenjunga-conservation-area-office/"
+},
+{
+"id": "park-khaptad",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/khaptad-rashtriya-kunkunj-office-50"
+},
+{
+"id": "park-koshitappu",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/koshitappu-wildlife-reserve-office-69"
+},
+{
+"id": "park-krishnasar",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/agricultural-conservation-area-office-57"
+},
+{
+"id": "park-langtang",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/langtang-national-immigration-office-64"
+},
+{
+"id": "park-makalu-barun",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/makalu-barun-office-of-the-national-commissioner-66"
+},
+{
+"id": "park-manaslu",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/manaslu-conservation-area-office-48"
+},
+{
+"id": "park-parsa",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/parsa-rashtriya-kunkunj-office-62"
+},
+{
+"id": "park-rara",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/rara-national-register-office-67/"
+},
+{
+"id": "park-shivapuri-nagarjun",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/shivpuri-nagarjuna-rashtriya-kunkunj-office-63"
+},
+{
+"id": "park-shuklaphanta",
+"logo": "https://giwmscdnone.gov.np/media/logo/dnpwc%20logo_fxhsrut.png",
+"page": "https://dnpwc.gov.np/pages/shuklaphanta-national-register-office-61"
+},
+{
+"id": "rdo-doti",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/doti"
+},
+{
+"id": "rdo-frsmo-damak",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/frsmo-itahari"
+},
+{
+"id": "rdo-frsmo-kathmandu",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/frsmo-kathmandu"
+},
+{
+"id": "rdo-frsmo-pokhara",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/frsmo-pokhara"
+},
+{
+"id": "rdo-frsmo-surkhet",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/frsmo-surkhet"
+},
+{
+"id": "rdo-hed-butwal",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/hed-butwal"
+},
+{
+"id": "rdo-hed-godawari",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/hed-godawari"
+},
+{
+"id": "rdo-hed-hetauda",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/hed-hetauda"
+},
+{
+"id": "rdo-hed-itahari",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/hed-itahari"
+},
+{
+"id": "rdo-hed-janakpur",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/hed-janakpur"
+},
+{
+"id": "rdo-hed-kathmandu",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/hed-kathmandu"
+},
+{
+"id": "rdo-hed-nepalgunj",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/hed-nepalgunj"
+},
+{
+"id": "rdo-hed-pokhara",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/hed-pokhara"
+},
+{
+"id": "rdo-ilam",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/ilam"
+},
+{
+"id": "rdo-kathmandu",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/kathmandu"
+},
+{
+"id": "rdo-khurkot",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/khurkot"
+},
+{
+"id": "rdo-mo-budar",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/mo-budar"
+},
+{
+"id": "rdo-mo-dang",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/mo-dang"
+},
+{
+"id": "rdo-mo-dumre",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/mo-dumre"
+},
+{
+"id": "rdo-mo-jumla",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/mo-jumla"
+},
+{
+"id": "rdo-mo-lahan",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/mo-lahan"
+},
+{
+"id": "rdo-mo-mulkot",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/mo-mulkot"
+},
+{
+"id": "rdo-mo-nuwakot",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/mo-nuwakot"
+},
+{
+"id": "rdo-mo-phidim",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/mo-phidim"
+},
+{
+"id": "rdo-pyuthan",
+"logo": "https://dor.gov.np/assets/pwa/government-emblem.png",
+"page": "https://dor.gov.np/pyuthan"
+},
+{
+"id": "sta-baglung",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scobaglung.nsonepal.gov.np"
+},
+{
+"id": "sta-dhanusha",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scodhanusha.nsonepal.gov.np/"
+},
+{
+"id": "sta-doti",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scodoti.nsonepal.gov.np/"
+},
+{
+"id": "sta-gorkha",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scogorkha.nsonepal.gov.np/"
+},
+{
+"id": "sta-ilam",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scoilam.nsonepal.gov.np/"
+},
+{
+"id": "sta-kailali",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scokailali.nsonepal.gov.np/"
+},
+{
+"id": "sta-kaski",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scokaski.nsonepal.gov.np/"
+},
+{
+"id": "sta-kathmandu",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scokathmandu.nsonepal.gov.np/"
+},
+{
+"id": "sta-khotang",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scokhotang.nsonepal.gov.np/"
+},
+{
+"id": "sta-makwanpur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scomakwanpur.nsonepal.gov.np/"
+},
+{
+"id": "sta-morang",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scomorang.nsonepal.gov.np/"
+},
+{
+"id": "sta-palpa",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scopalpa.nsonepal.gov.np"
+},
+{
+"id": "sta-parsa",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scoparsa.nsonepal.gov.np"
+},
+{
+"id": "sta-rupandehi",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scorupandehi.nsonepal.gov.np/"
+},
+{
+"id": "sta-surkhet",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://scosurkhet.nsonepal.gov.np/"
+},
+{
+"id": "tmo-baglung",
+"logo": "https://tmobaglung.gandaki.gov.np/static/nepal-government.png",
+"page": "http://tmobaglung.gandaki.gov.np"
+},
+{
+"id": "tmo-kaski-license",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://tmolkaski.gandaki.gov.np"
+},
+{
+"id": "tmo-kaski-vehicle",
+"logo": "https://tmovkaski.gandaki.gov.np/static/nepal-government.png",
+"page": "http://tmovkaski.gandaki.gov.np"
+},
+{
+"id": "tmo-nawalpur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://tmonawalpur.gandaki.gov.np"
+},
+{
+"id": "udo-kaski",
+"logo": "https://udbokaski.gandaki.gov.np/static/nepal-government.png",
+"page": "http://udbokaski.gandaki.gov.np"
 }
 ]

@@ -1316,7 +1316,7 @@ def main():
         "card_format": ["name", "name_en", "kind", "location", "location_from", "district", "province", "phone", "toll_free", "fax", "whatsapp", "email", "website",
                         "office_head", "spokesperson", "information_officer", "grievance", "status", "source", "read_on", "share_text"],
         "numbers": sum(len(o["phones"]) + len(o["toll_free"]) + sum(1 for p in o["people"] if p["phone"]) for o in offices),
-        "method": "Every contact was copied from the office's own website, opened live on the read date. Offices whose site did not open carry no contact and are marked not confirmed. Local levels, and the offices each ministry links, are listed from official pages named with each entry.",
+        "method": "Contacts come from the office's own website where it opened on the read date, and otherwise from an official list named with the entry. An office is matched when its own site was read and nothing on its card comes from a list.",
     }
     # the card of every office lives in its own file, so directory.json keeps its size
     cards = [dict({"id": o["id"], "category": o["cat"]}, **o.pop("card")) for o in offices]

@@ -132,7 +132,7 @@ def load(sub):
 def role_of(post):
     roles = []
     t = post.lower()
-    if "सूचना अधिकारी" in post or "सूचना अधिकरी" in post or "सुचना अधिकारी" in post or "information officer" in t:
+    if re.search("सूचना अधिकृत|सुचना अधिकृत", post) or "सूचना अधिकारी" in post or "सूचना अधिकरी" in post or "सुचना अधिकारी" in post or "information officer" in t:
         roles.append("information_officer")
     if "प्रवक्ता" in post or "spokes" in t:
         roles.append("spokesperson")
@@ -140,6 +140,8 @@ def role_of(post):
         roles.append("grievance_officer")
     if re.search(r"कार्यालय प्रमुख|^(का\.?मु\.?|कामू|निमित्त|नि\.?)? ?प्रमुख|प्रम[ुू]ख प्रशा[^ ]*|प्र\.भ\.|chief|office head", post) and "उप" not in post[:3]:
         roles.append("office_head")
+    if not roles and re.search("(स्र|श्र)े*(स्|ष्)तेदार|रजिष्?ट्?टा?्?रार|रजिस्ट्रार|रजिष्ट्रार|रजिष्टार|मुख्य न्यायाधिवक्ता|डिभिजन प्रमुख|डिभिजनल वन अधिकृत|Superintending Engineer", post) and not re.match("उप", post):
+        roles.append("office_head" if re.search("डिभिजन|Engineer|न्यायाधिवक्ता", post) else "other")  # a court's registrar runs its office; the judge heads the court
     return roles
 
 
@@ -173,10 +175,20 @@ def split_numbers(pairs):
         first = digits(parts[0])
         for i, n in enumerate(parts):
             d = digits(n)
-            if i and len(d) in (6, 7) and re.match(r"^\+?[\d०-९]{2,3}[- ]", parts[0]):
+            intl = re.match(r"^(\+?(?:977|९७७)[- ][\d०-९]{1,2}[- ]) ?", parts[0])
+            if i and len(d) in (6, 7) and intl:
+                n = intl.group(1) + n.strip()  # "+977-1-4212954/4212953"
+            elif i and len(d) in (6, 7) and re.match(r"^\+?[\d०-९]{2,3}[- ]", parts[0]):
                 n = re.match(r"^(\+?[\d०-९]{2,3}[- ])", parts[0]).group(1) + n.strip()  # "021-512588/512717": the second number takes the same area code
             if d:
-                out.append((label, n.strip()))
+                n = re.sub(r"^\(\+?(?:977|९७७)\)[- ]*", "", n.strip())  # "(+977)-071-418020" is dialled 071-418020 in Nepal
+                if len(digits(n)) == 6 and i == 0:  # printed without its area code beside a full number of the same office
+                    full = next((x for _, x in out if len(digits(x)) == 9 and digits(x).startswith("0")), "")
+                    if full:
+                        area = re.match(r"^[\d०-९]{3}", full)
+                        n = (area.group(0) if area else digits(full)[:3]) + "-" + n
+                if not re.search(r"(\d)\1{5}$", digits(n)):  # 444444 is a filler, not a number
+                    out.append((label, n))
     return out
 
 
@@ -241,7 +253,12 @@ def raw(l, r, live, area, dropped):
             d = digits(b)
             if d.startswith(("1660", "1800", "1810")) or len(d) in (3, 4):
                 toll.append({"label": a, "number": b})
-    note = (r.get("note") or "").strip() if live else ""
+        toll += [p for p in ph if digits(p["number"]).startswith(("1660", "1800", "1810")) and p["number"] not in [t["number"] for t in toll]]
+        ph = [p for p in ph if not digits(p["number"]).startswith(("1660", "1800", "1810"))]
+        for p in ph:
+            if p["label"] in ("Mobile", "कार्यालय जानकारी") and not digits(p["number"])[-10:].startswith("9"):
+                p["label"] = ""  # a landline under the page's "Mobile" heading
+    note = (r.get("note") or "").strip() if live and not re.search("filler|toll free", r.get("note") or "") else ""
     from_list = list(dict.fromkeys(from_list))
     if live and from_list:
         s = " and ".join([", ".join(from_list[:-1]), from_list[-1]] if len(from_list) > 1 else from_list)
@@ -252,7 +269,7 @@ def raw(l, r, live, area, dropped):
         "emails": [{"email": e} for e in dict.fromkeys(emails)], "people": people,
         "complaints": [{"label": a, "url": u} for a, u in (r["complaint_links"] if live else []) if re.match(r"https?://", u or "") and "gunaso.opmcm" not in u and "carousel-detail" not in u],
         "whatsapp": r["whatsapp"] if live else "", "viber": "",
-        "social": {k: r[k] for k in ("facebook", "x", "youtube", "instagram", "tiktok") if r.get(k)} if live else {},
+        "social": {k: r[k] for k in ("facebook", "x", "youtube", "instagram", "tiktok") if r.get(k) and "61579323450904" not in r[k]} if live else {},
         "latest_date_seen": r["newest_date"] if live else "", "read_on": ((r.get("retrieved_at") or READ_DAY)[:10] if live else (l.get("retrieved_at") or READ_DAY)[:10]),
         "pages_read": [(r.get("final_url") or r["url"])] if live else [l["source"]],
     }, note
@@ -308,7 +325,7 @@ def add_units(offices, changes, base, province_of, district_ne, area_of):
         assert key not in have, key
         r = reads.get(key) or {}
         when = (r.get("retrieved_at") or READ_DAY)[:10]
-        live = bool(r.get("opened")) and when >= OLDEST
+        live = bool(r.get("opened")) and when >= OLDEST and when[:4].isdigit() and bool(r.get("phones") or r.get("emails") or r.get("staff"))
         kind = l["kind"]
         group = GROUP_OF.get(kind, kind)
         dn = district_ne.get(l.get("district", ""), "")

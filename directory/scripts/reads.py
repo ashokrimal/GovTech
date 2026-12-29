@@ -124,6 +124,7 @@ def apply(by, changes, base, area_of, tel_href):
             en = re.sub(r"Municipality", "Rural Municipality", en, flags=re.I)  # the site's English title drops the word
         if o["name_en_source"] == "translation" and re.fullmatch(r"[A-Za-z .,'()-]{6,70}", en) and re.search(r"municipality|palika|office|trust", en, re.I):
             o["name_en"], o["name_en_source"] = en.strip(" ,") + (", " + o["district"] if o["cat"] == "local" and o["district"] and o["district"].lower() not in en.lower() else ""), "site"
+        o["name_en"] = re.sub(r"\b(\w+) \1\b", r"\1", o["name_en"])  # "Gaunpalika Gaunpalika"
         note = note.replace("comes from the parent office's list", "comes from the official list").replace("come from the parent office's list", "come from the official list")
         o["note"] = (n["note"] + " " + note).strip()
         o["keywords"] = (o.get("keywords", "") + " " + units.re.sub(r"\s+", " ", r["name_ne"] + " " + r["title"])).strip()
