@@ -356,6 +356,8 @@ def base(o, cat, group, name_en_fallback):
         for c in o.get("complaints", []):
             c2 = {"label": clean(c.get("label")), "url": norm_url(c.get("url")) if c.get("url") else "",
                   "phone": clean(c.get("phone")), "email": clean(c.get("email"))}
+            if "giwms-admin" in c2["url"]:
+                continue  # the site system's own back door, not an address for the public
             if c2["url"] or c2["phone"] or c2["email"]:
                 rec["complaints"].append(c2)
         rec["whatsapp"] = clean(o.get("whatsapp"))
@@ -1198,7 +1200,15 @@ def finalize(offices):
 
     # 4c. district-level offices of ministries and departments, from the parent bodies' own lists
     province_of = {o["district"]: o["province"] for o in offices if o["cat"] == "local" and o["district"]}
-    units.add_units(offices, changes, base, province_of)
+    dao = [o for o in offices if o["group"] == "District Administration Office"]
+    district_ne = {o["district"]: re.sub(r"^जिल्ला प्रशासन कार्यालय,?\s*", "", o["name_ne"]).strip(" ,") for o in dao}
+    area_of = {}  # the area code each district's administration office uses, such as 027
+    for o in dao:
+        for p in o["phones"]:
+            d = digits_of(p["number"])
+            if len(d) == 9 and d.startswith("0"):
+                area_of.setdefault(o["district"], "01" if o["district"] in ("Kathmandu", "Lalitpur", "Bhaktapur") else d[:3])
+    units.add_units(offices, changes, base, province_of, district_ne, area_of)
     by = {o["id"]: o for o in offices}
 
     # 5. one card for every office: the same keys in the same order, empty where nothing is confirmed

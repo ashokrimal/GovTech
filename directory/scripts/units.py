@@ -12,27 +12,62 @@ DEV = str.maketrans("०१२३४५६७८९", "0123456789")
 READ_DAY = "2026-12-29"
 OLDEST = "2026-12-22"  # an older stored copy of a page does not count as read
 
-KIND_NE = {
-    "Customs Office": "भन्सार कार्यालय",
-    "Inland Revenue Office": "आन्तरिक राजस्व कार्यालय",
-    "Large Taxpayers Office": "ठूला करदाता कार्यालय",
-    "Medium Level Taxpayers Office": "मध्यमस्तरीय करदाता कार्यालय",
-    "District Treasury and Controller Office": "कोष तथा लेखा नियन्त्रक कार्यालय",
-    "Office under the Financial Comptroller General Office": "महालेखा नियन्त्रक कार्यालय मातहतको कार्यालय",
-}
-KIND_NOTE = {
-    "Customs Office": "Customs offices at the borders, airports and dry port, from the Department of Customs.",
-    "Inland Revenue Office": "Tax and taxpayer service offices, from the Inland Revenue Department. Each has a page of its own on the department's site.",
-    "District Treasury and Controller Office": "They pay out government money in each district, from the Financial Comptroller General Office.",
-}
-# one heading for kinds that hold a single office
-GROUP_OF = {"Large Taxpayers Office": "Inland Revenue Office", "Medium Level Taxpayers Office": "Inland Revenue Office"}
-SEARCH = {
-    "Customs Office": "customs bhansar भन्सार",
-    "Inland Revenue Office": "inland revenue tax taxpayer service kar iro tso pan vat आन्तरिक राजस्व करदाता सेवा कर",
-    "District Treasury and Controller Office": "treasury dtco kolenika कोलेनिका कोष लेखा",
-}
+# group: (English, Nepali, one line about it, words people search with, kinds on the parents' lists that belong to it)
+G = [
+    ("Customs Office", "भन्सार कार्यालय", "Customs offices at the borders, airports and dry port, from the Department of Customs.", "customs bhansar भन्सार", []),
+    ("Inland Revenue Office", "आन्तरिक राजस्व कार्यालय", "Tax and taxpayer service offices, from the Inland Revenue Department. Each has a page of its own on the department's site.",
+     "inland revenue tax taxpayer service kar iro tso pan vat आन्तरिक राजस्व करदाता सेवा कर", ["Large Taxpayers Office", "Medium Level Taxpayers Office"]),
+    ("District Treasury and Controller Office", "कोष तथा लेखा नियन्त्रक कार्यालय", "They pay out government money in each district, from the Financial Comptroller General Office.", "treasury dtco kolenika कोलेनिका कोष लेखा", []),
+    ("Office under the Financial Comptroller General Office", "महालेखा नियन्त्रक कार्यालय मातहतको कार्यालय", "", "fcgo pension निवृत्तभरण", []),
+    ("Land Administration Office", "भूमि प्रशासन कार्यालय", "Land ownership, sale and transfer. Many people still call them land revenue offices (मालपोत).", "land revenue malpot lalpurja मालपोत भूमिसुधार जग्गा लालपुर्जा", ["Land Revenue Office"]),
+    ("Survey Office", "नापी कार्यालय", "Land measurement and maps, from the Survey Department.", "survey napi नापी नक्सा कित्ता", []),
+    ("Transport Management Office", "यातायात व्यवस्था कार्यालय", "Driving licences and vehicle registration, run by the provinces.", "transport driving licence license bluebook vehicle yatayat सवारी चालक अनुमतिपत्र लाइसेन्स यातायात", []),
+    ("District Court", "जिल्ला अदालत", "The 77 district courts. The names and addresses come from the courts' own pages on the Supreme Court's site.", "court adalat अदालत मुद्दा", []),
+    ("High Court", "उच्च अदालत", "The seven high courts and their benches.", "high court bench uchcha adalat अदालत इजलास", ["High Court Bench"]),
+    ("Special court or tribunal", "विशेष अदालत तथा न्यायाधिकरण", "", "special court tribunal अदालत न्यायाधिकरण", ["Special Court", "Administrative Court", "Debt Recovery Appellate Tribunal", "Labour Court", "Foreign Employment Tribunal", "Revenue Tribunal"]),
+    ("Government Attorney Office", "सरकारी वकील कार्यालय", "District, high and special government attorney offices, from the Office of the Attorney General, and the provinces' chief attorneys.", "attorney sarkari wakil सरकारी वकिल न्यायाधिवक्ता",
+     ["District Government Attorney Office", "High Government Attorney Office", "Special Government Attorney Office", "Office of the Chief Attorney (province)"]),
+    ("Police Office", "प्रहरी कार्यालय", "District, province and valley police offices, from Nepal Police. In an emergency dial 100.", "police prahari प्रहरी",
+     ["District Police Office", "Province Police Office", "District Police Range", "Police Circle", "Kathmandu Valley Police Office"]),
+    ("Traffic Police Office", "ट्राफिक प्रहरी कार्यालय", "District traffic police offices, from Nepal Police.", "traffic police ट्राफिक प्रहरी", ["District Traffic Police Office", "District Traffic Police Range", "Kathmandu Valley Traffic Police Office"]),
+    ("Prison Office", "कारागार कार्यालय", "From the Department of Prison Management.", "prison jail karagar कारागार जेल", []),
+    ("Immigration Office", "अध्यागमन कार्यालय", "Visas and entry points, from the Department of Immigration.", "immigration visa adhyagaman अध्यागमन भिसा", []),
+    ("Post Office", "हुलाक कार्यालय", "The general post office, postal directorates and district post offices, from the Department of Postal Services.", "post postal hulak हुलाक चिठी", ["District Post Office", "Postal Directorate", "General Post Office"]),
+    ("Election Office", "निर्वाचन कार्यालय", "Voter lists and voter cards, from the Election Commission.", "election voter matdata nirwachan निर्वाचन मतदाता", ["District Election Office", "Province Election Office"]),
+    ("Health Office", "स्वास्थ्य कार्यालय", "District health offices and the provinces' health bodies, from the provincial health ministries.", "health office swasthya स्वास्थ्य",
+     ["District Health Office", "Provincial Health Training Centre", "Provincial Health Supply Management Centre", "Provincial Health Directorate", "Provincial Public Health Laboratory", "Provincial Health Centre"]),
+    ("Hospital", "अस्पताल", "Government hospitals, from the lists of the health ministries.", "hospital aspatal अस्पताल", ["Federal Hospital"]),
+    ("Ayurveda hospital or health centre", "आयुर्वेद चिकित्सालय तथा स्वास्थ्य केन्द्र", "From the provincial health ministries.", "ayurveda आयुर्वेद", ["Ayurveda Hospital", "Ayurveda Health Centre"]),
+    ("Electricity Office", "विद्युत प्राधिकरण कार्यालय", "Distribution centres and provincial offices of the Nepal Electricity Authority.", "electricity nea bijuli light विद्युत प्राधिकरण बिजुली बत्ती", ["Nepal Electricity Authority distribution centre", "Nepal Electricity Authority provincial office"]),
+    ("Nepal Telecom Office", "नेपाल टेलिकम कार्यालय", "From Nepal Telecom.", "telecom ntc namaste phone internet टेलिकम दूरसञ्चार", ["Nepal Telecom office", "Nepal Telecom provincial directorate"]),
+    ("Road Office", "सडक कार्यालय", "Road divisions, supervision offices, heavy equipment divisions and mechanical offices, from the Department of Roads.", "road sadak सडक", ["Road Division Office", "Heavy Equipment Division", "Mechanical Office", "Federal Road Supervision and Monitoring Office"]),
+    ("Water Supply and Sewerage Office", "खानेपानी तथा ढल व्यवस्थापन कार्यालय", "From the Department of Water Supply and Sewerage Management.", "water khanepani खानेपानी ढल", ["Water Supply and Sewerage Management Office"]),
+    ("Urban Development Office", "शहरी विकास तथा भवन कार्यालय", "From the Department of Urban Development and Building Construction.", "urban building शहरी विकास भवन", ["Project Urban Development and Building Construction Office", "Federal Urban Development and Building Construction Office", "Urban Development and Building Office"]),
+    ("Division Forest Office", "डिभिजन वन कार्यालय", "From the provincial forest ministries and directorates. Karnali's list was not found.", "forest ban वन", []),
+    ("National park or conservation office", "राष्ट्रिय निकुञ्ज तथा संरक्षण कार्यालय", "From the Department of National Parks and Wildlife Conservation.", "national park nikunja निकुञ्ज आरक्ष संरक्षण", ["National Park Office", "Conservation Area Office", "Wildlife Reserve Office", "Hunting Reserve Office"]),
+    ("Agriculture and livestock office", "कृषि तथा पशु सेवा कार्यालय", "Agriculture knowledge centres, veterinary hospitals and plant quarantine offices.", "agriculture krishi veterinary pashu कृषि पशु भेटेरिनरी क्वारेन्टाइन",
+     ["Veterinary Hospital and Livestock Service Expert Centre", "Agriculture Knowledge Centre", "Plant Quarantine Office"]),
+    ("Food quality office", "खाद्य प्रविधि तथा गुण नियन्त्रण कार्यालय", "From the Department of Food Technology and Quality Control.", "food quality khadya खाद्य गुणस्तर",
+     ["Food Technology and Quality Control Division Office", "Food Import Export Quality Certification Office", "Food Technology and Quality Control Office"]),
+    ("Industry and commerce office", "उद्योग तथा वाणिज्य कार्यालय", "Cottage and small industry offices, integrated service offices, commerce and consumer protection offices and company registrar branches.", "industry gharelu company consumer घरेलु उद्योग वाणिज्य उपभोक्ता कम्पनी",
+     ["Cottage and Small Industry Office", "Integrated Service Office (industry and tourism)", "Commerce, Supplies and Consumer Protection Office", "Industry, Commerce and Consumer Protection Directorate", "Company Registrar branch office", "Provincial Industry Department"]),
+    ("Statistics Office", "तथ्याङ्क कार्यालय", "From the National Statistics Office.", "statistics census tathyanka तथ्याङ्क जनगणना", ["Statistics Coordination Office"]),
+    ("Regional office of a national body", "राष्ट्रिय निकायको क्षेत्रीय कार्यालय", "Offices outside Kathmandu of the Public Service Commission, the CIAA, the Human Rights Commission, Nepal Rastra Bank and the Social Security Fund.",
+     "lok sewa ciaa akhtiyar human rights rastra bank ssf लोक सेवा अख्तियार मानव अधिकार राष्ट्र बैंक सामाजिक सुरक्षा",
+     ["Public Service Commission office", "National Human Rights Commission office", "CIAA office", "Nepal Rastra Bank provincial office", "Social Security Fund branch or contact office"]),
+]
+KIND_NE = {g[0]: g[1] for g in G}
+KIND_NOTE = {g[0]: g[2] for g in G if g[2]}
+GROUP_OF = {k: g[0] for g in G for k in g[4]}
+SEARCH = {g[0]: g[3] for g in G}
+# names only on the lists, or on notices years old: left out until an official page shows that they are at work and where
+LEAVE_OUT = {"crt-labour", "crt-foreign-employment", "crt-revenue-kathmandu", "crt-revenue-biratnagar",
+             "lro-rukum"}  # the department names both Rukum and Rukum West; Rukum East has its own row
 NAME_EN = {
+    "crt-special": "Special Court", "crt-administrative": "Administrative Court", "crt-debt-appellate": "Debt Recovery Appellate Tribunal",
+    "pol-kathmandu-valley": "Kathmandu Valley Police Office", "pol-traffic-kathmandu-valley": "Kathmandu Valley Traffic Police Office", "post-general-post-office": "General Post Office, Kathmandu",
+    "gao-s-kathmandu": "Special Government Attorney Office, Kathmandu", "udo-kaski": "Urban Development and Building Office, Kaski", "ind-doind-madhesh": "Department of Industry, Madhesh Province",
+    "hos-mbahs": "Madan Bhandari Academy of Health Sciences",
     "iro-large-taxpayers": "Large Taxpayers Office", "iro-medium-taxpayers": "Medium Level Taxpayers Office",
     "cus-tia": "Customs Office, Tribhuvan International Airport", "cus-pca": "Customs Post Clearance Audit Office",
     "cus-gautambuddha": "Customs Office, Gautam Buddha International Airport", "cus-pokhara": "Customs Office, Pokhara International Airport",
@@ -43,6 +78,37 @@ NAME_EN = {
 KEEP_LISTED_HEAD = {"cus-mustang"}
 DISTRICT = {"fcgo-pension": "Kathmandu", "fcgo-kumarichowk": "Kathmandu"}  # from the address on the office's own page
 DROP_NAME_EN = {"iro-battisputali", "iro-baglung"}
+
+
+# Nepali spelling of places for bodies whose lists are in English only (our own rendering, as METHOD says)
+PLACE_NE = dict(x.split("=") for x in """illam=इलाम|bhadrapur=भद्रपुर|damak=दमक|dhankuta=धनकुटा|dharan=धरान|biratnagar=विराटनगर|duhabi=दुहबी|itahari=इटहरी|belbari=बेलबारी|anarmani=अनारमनी|rangeli=रंगेली|bhojpur=भोजपुर|khandbari=खाँदबारी|tehrathum=तेह्रथुम|terhathum=तेह्रथुम|taplejung=ताप्लेजुङ|inaruwa=इनरुवा|urlabari=उर्लाबारी|panchthar=पाँचथर|gauradaha=गौरादह|diktel=दिक्तेल|udayapur=उदयपुर|okhaldhunga=ओखलढुङ्गा|dhulabari=धुलाबारी|solukhumbu=सोलुखुम्बु|janakpur=जनकपुर|jaleshwor=जलेश्वर|malangwa=मलङ्गवा|rajbiraj=राजविराज|siraha=सिराहा|lahan=लहान|sakhuwa=सखुवा|lalbandi=लालबन्दी|mirchaiya=मिर्चैया|gaushala=गौशाला|kanchanpur=कञ्चनपुर|yadukuha=यदुकुहा|birgunj=वीरगन्ज|gaur=गौर|kalaiya=कलैया|simara=सिमरा|chandranigahpur=चन्द्रनिगाहपुर|pokhariya=पोखरिया|bode-barsaien=बोदेबरसाइन|barahathawa=बरहथवा|dhanusadham=धनुषाधाम|maulapur=मौलापुर|simrangadh=सिम्रौनगढ|hetauda=हेटौंडा|sindhuli=सिन्धुली|palung=पालुङ|bharatpur=भरतपुर|tandi=टाँडी|chanauli=चनौली|kathmandu=काठमाडौं|ratnapark=रत्नपार्क|baneshwor=बानेश्वर|kuleshwor=कुलेश्वर|maharajgunj=महाराजगन्ज|pulchwok=पुल्चोक|lagankhel=लगनखेल|bhaktapur=भक्तपुर|kirtipur=कीर्तिपुर|thimi=ठिमी|jorpati=जोरपाटी|balaju=बालाजु|nuwakot=नुवाकोट|dhading=धादिङ|sindhupalchowk=सिन्धुपाल्चोक|kavre=काभ्रे|dolakha=दोलखा|ramechhap=रामेछाप|melamchi=मेलम्ची|rasuwa=रसुवा|panchkhal=पाँचखाल|nepalgunj=नेपालगन्ज|ghorahi=घोराही|gulariya=गुलरिया|pyuthan=प्युठान|rolpa=रोल्पा|tulsipur=तुलसीपुर|kohalpur=कोहलपुर|lamahi=लमही|rajapur=राजापुर|rukum-east=रुकुम पूर्व|rukum-west=रुकुम पश्चिम|pokhara=पोखरा|kawasoti=कावासोती|lekhnath=लेखनाथ|tanahu=तनहुँ|gorkha=गोरखा|syangja=स्याङ्जा|parbat=पर्वत|arughat=आरुघाट|tatopani=तातोपानी|myagdi=म्याग्दी|baglung=बागलुङ|lamjung=लमजुङ|manang=मनाङ|attaria=अत्तरिया|attariya=अत्तरिया|mahendranagar=महेन्द्रनगर|dadeldhura=डडेल्धुरा|tikapur=टीकापुर|achham=अछाम|doti=डोटी|baitadi=बैतडी|darchula=दार्चुला|belauri=बेलौरी|bhajani=भजनी|bajura=बाजुरा|bajhang=बझाङ|dhangadi=धनगढी|dhangadhi=धनगढी|surkhet=सुर्खेत|salyan=सल्यान|dailekh=दैलेख|gamgad=गमगढी|kalikot=कालीकोट|heldung=हेल्डुङ|dolpa=डोल्पा|jajarkot=जाजरकोट|jumla=जुम्ला|butwal=बुटवल|bhairahawa=भैरहवा|parasi=परासी|taulihawa=तौलिहवा|naya-mill=नयाँ मिल|krishnanagar=कृष्णनगर|gulmi=गुल्मी|amuwa=अमुवा|palpa=पाल्पा|bardaghat=बर्दघाट|arghakhanchi=अर्घाखाँची|gandaki=गण्डकी|koshi=कोशी प्रदेश|madhesh=मधेश प्रदेश|bagmati=बागमती प्रदेश|karnali=कर्णाली प्रदेश|lumbini=लुम्बिनी प्रदेश|sudurpashchim=सुदूरपश्चिम प्रदेश|khotang=खोटाङ|siddharthanagar=सिद्धार्थनगर|jhapa=झापा|morang=मोरङ|sunsari=सुनसरी|sankhuwasabha=संखुवासभा|ilam=इलाम""".split("|"))
+FED_HOSPITAL = {"hos-fed-bir": "वीर अस्पताल", "hos-fed-kanti": "कान्ति बाल अस्पताल", "hos-fed-mental": "मानसिक अस्पताल", "hos-fed-teku": "शुक्रराज ट्रपिकल तथा सरुवा रोग अस्पताल",
+                "hos-fed-maternity": "परोपकार प्रसूति तथा स्त्रीरोग अस्पताल", "hos-fed-nardevi": "नरदेवी आयुर्वेद केन्द्रीय चिकित्सालय", "hos-fed-civil": "निजामती अस्पताल",
+                "hos-fed-birendra": "श्री वीरेन्द्र अस्पताल", "hos-fed-police": "प्रहरी अस्पताल"}
+PREFIX_NE = [("aut-nea-po-", "नेपाल विद्युत प्राधिकरण प्रादेशिक कार्यालय, {}"), ("aut-nea-", "नेपाल विद्युत प्राधिकरण वितरण केन्द्र, {}"), ("aut-ntc-pd-", "नेपाल टेलिकम प्रादेशिक निर्देशनालय, {}"),
+             ("aut-nhrc-", "राष्ट्रिय मानव अधिकार आयोगको कार्यालय, {}"), ("aut-nrb-", "नेपाल राष्ट्र बैंक, {}"), ("agr-vet-", "भेटेरिनरी अस्पताल तथा पशु सेवा केन्द्र, {}")]
+JUNK_MAIL = re.compile(r"^(j|a|x|info|test|abc)@gmail\.com$|gmail\.ocm$|gmai\.com$|gamil\.com$|neaplpost\.gov\.np$|gmil\.com$", re.I)
+
+
+def nepali_name(l, district_ne):
+    n = re.sub("[\u200b-\u200d\ufeff]", "", l["name_ne"]).strip()
+    n = re.sub(r"^भू्?\.प्र\.का\.?\s*", "भूमि प्रशासन कार्यालय, ", n)
+    n = re.sub(r"^भूमि प्रशासन कार्यालय (?=\S)", "भूमि प्रशासन कार्यालय, ", n)
+    n = re.sub(r"^ना\.का\.\s*", "नापी कार्यालय, ", n)
+    n = re.sub(r"^जि\.ट्रा\.प्र\.?\s*", "जिल्ला ट्राफिक प्रहरी ", n)
+    n = re.sub(r"^दु\.स\.का\.\s*", "दूरसञ्चार कार्यालय, ", n)
+    if l["key"].startswith("aut-ssf-") and "सामाजिक सुरक्षा" not in n:
+        n = "सामाजिक सुरक्षा कोष, " + n
+    n = re.sub(r"^वृत्त\s+", "प्रहरी वृत्त, ", n)
+    n = re.sub(r"\s+", " ", n).replace(" ,", ",").strip(" ,-")
+    if not re.search("[ऀ-ॿ]", n):
+        if l["key"] in FED_HOSPITAL:
+            return FED_HOSPITAL[l["key"]]
+        for pre, form in PREFIX_NE:
+            if l["key"].startswith(pre):
+                return form.format(PLACE_NE[l["key"][len(pre):]])
+        raise SystemExit("no Nepali name for " + l["key"])
+    return n
 
 
 def digits(s):
@@ -76,11 +142,26 @@ def role_of(post):
 
 
 def person(p, extra=""):
-    name, post, phone, email = [(x or "").strip() for x in p]
+    name, post, phone, email = [re.sub("[\u200b-\u200d\ufeff]", "", x or "").strip() for x in p]
     if not re.sub(r"[.\-\s]", "", name) and not digits(phone):
         return []
     return [{"role": r, "role_as_written": post or extra, "name": name if re.sub(r"[.\-\s]", "", name) else "", "title": "", "phone": "" if phone in ("-", "—") else phone, "email": email}
             for r in role_of(post) or ([extra] if extra else [])]
+
+
+def good_number(n, area):
+    """A number as people can dial it, or "" when the list's cell is broken. A landline that lost its first zero in a
+    spreadsheet gets it back only when it starts with the area code its own district uses."""
+    m = re.match(r"^00977-\(0\)(\d{1,2})- ?(\d{6,7})$", n)
+    if m:  # 00977-(0)21-590993 is dialled 021-590993 inside Nepal
+        return "0" + m.group(1) + "-" + m.group(2)
+    d = digits(n)
+    if d.startswith("977") and len(d) >= 11:
+        return n
+    if len(d) == 8 and area and ("0" + d).startswith(area) and not d.startswith("0"):
+        return "0" + d[:len(area) - 1] + "-" + d[len(area) - 1:]
+    ok = len(d) in (3, 4, 6) or (len(d) == 7 and area in ("", "01")) or (len(d) == 9 and d[0] == "0") or (len(d) == 10 and d[:2] in ("97", "98", "96")) or d.startswith(("1660", "1810", "1800"))
+    return n if ok else ""
 
 
 def split_numbers(pairs):
@@ -97,10 +178,12 @@ def split_numbers(pairs):
     return out
 
 
-def raw(l, r, live):
+def raw(l, r, live, area, dropped):
     """One record in the shape base() reads, from the list row and the office's own page."""
     people, phones, emails, notes = [], [], [], []
     info = "सूचना अधिकारी"
+    for p in [] if live else l.get("staff") or []:
+        people += person(p)
     if live:
         for p in r["staff"]:
             people += person(p)
@@ -111,11 +194,11 @@ def raw(l, r, live):
     roles = {p["role"] for p in people}
     if lh and any(lh) and ("office_head" not in roles or l["key"] in KEEP_LISTED_HEAD):
         people = [p for p in people if p["role"] != "office_head"] + person(lh, "office_head")[:0]
-        q = [(x or "").strip() for x in lh]
+        q = [re.sub("[\u200b-\u200d\ufeff]", "", x or "").strip() for x in lh]
         people.append({"role": "office_head", "role_as_written": q[1] or "कार्यालय प्रमुख", "name": q[0], "title": "", "phone": q[2], "email": q[3]})
         from_list.append("office head")
     if li and any(li) and "information_officer" not in roles:
-        q = [(x or "").strip() for x in li]
+        q = [re.sub("[\u200b-\u200d\ufeff]", "", x or "").strip() for x in li]
         if digits(q[2]) or re.sub(r"[.\-\s]", "", q[0]):
             people.append({"role": "information_officer", "role_as_written": info, "name": "" if q[0] in ("-", "") else q[0], "title": "", "phone": "" if q[2] == "-" else q[2].replace(" / -", ""), "email": q[3]})
             from_list.append("information officer")
@@ -127,13 +210,25 @@ def raw(l, r, live):
         emails = [e.strip(" ,") for e in l.get("listed_emails") or []]
         if emails and live:
             from_list.append("email")
+    kept = []
+    for a, b in phones:
+        g = b if live else good_number(b, area)
+        if g:
+            kept.append((a, g))
+        else:
+            dropped.append((l["key"], b))
+    phones = kept
+    emails = [e for e in emails if not JUNK_MAIL.search(e)]
+    for p in people:
+        if JUNK_MAIL.search(p["email"]):
+            p["email"] = ""
     seen, ph = set(), []
     good = [x for x in phones if len(digits(x[1])) != 9 or digits(x[1]).startswith("0")]
     if live and phones and not good and l.get("listed_phones"):  # the site writes its number one digit short: the parent's list has it whole
         phones, note_short = split_numbers(l["listed_phones"]), True
         from_list.append("phone")
     for a, b in phones:
-        a = "" if re.fullmatch(r"(सम्पर्क जानकारी|सम्पर्क|सम्पर्क ठेगाना|फोन|फोन नं\.?|कार्यालय|कार्यालयको फोन|टेलिफोन|टेलिफोन नं\.?|Phone|PHONE|Telephone|Office|Contact|Phone Number)\s*:?", a or "") else a
+        a = "" if re.fullmatch(r"(सम्पर्क जानकारी|सम्पर्क|सम्पर्क ठेगाना|फोन|फोन नं\.?|कार्यालय|सम्पर्क नं\.?|सम्पर्क नम्बर|ल्यान्डलाइन|Office Land Line|PSTN|कार्यालयको फोन|टेलिफोन|टेलिफोन नं\.?|Phone|PHONE|Telephone|Office|Contact|Phone Number)\s*:?", a or "") else a
         k = digits(b).lstrip("0")
         if k and k not in seen:
             seen.add(k)
@@ -160,28 +255,67 @@ def raw(l, r, live):
     }, note
 
 
+EN_FORM = [
+    ("lro-", "Land Administration Office, {}"), ("hc-", "High Court, {}"), ("dc-", "District Court, {}"), ("gao-d-", "District Government Attorney Office, {}"), ("gao-h-", "High Government Attorney Office, {}"),
+    ("gao-s-", "Special Government Attorney Office, {}"), ("gao-chief-", "Office of the Chief Attorney, {} Province"), ("pol-district-", "District Police Office, {}"), ("pol-traffic-", "Traffic Police Office, {}"),
+    ("pol-province-", "Province Police Office, {}"), ("pol-circle-", "Police Circle, {}"), ("post-district-", "District Post Office, {}"), ("post-directorate-", "Postal Directorate, {}"),
+    ("elo-district-", "District Election Office, {}"), ("elo-province-", "Province Election Office, {}"), ("hlt-ayu-", "Ayurveda Health Centre, {}"), ("hlt-pd-", "Health Directorate, {} Province"),
+    ("hlt-lmc-", "Health Supply Management Centre, {} Province"), ("hlt-tc-", "Health Training Centre, {} Province"), ("hlt-lab-", "Public Health Laboratory, {} Province"), ("hlt-hp-", "Health Promotion Centre, {} Province"),
+    ("hos-ayu-", "Ayurveda Hospital, {}"), ("aut-ntc-", "Nepal Telecom Office, {}"), ("aut-psc-", "Public Service Commission Office, {}"), ("aut-ciaa-", "CIAA Office, {}"), ("aut-ssf-", "Social Security Fund Office, {}"),
+    ("rdo-hed-", "Heavy Equipment Division, {}"), ("rdo-mo-", "Mechanical Office, {}"), ("rdo-frsmo-", "Federal Road Supervision and Monitoring Office, {}"), ("ind-csio-", "Cottage and Small Industry Office, {}"),
+    ("ind-iso-", "Integrated Service Office, {}"), ("ind-doc-", "Commerce, Supplies and Consumer Protection Office, {}"), ("ind-iccd-", "Industry, Commerce and Consumer Protection Directorate, {}"),
+    ("ind-ocr-", "Office of the Company Registrar, {}"), ("agr-akc-", "Agriculture Knowledge Centre, {}"), ("agr-quarantine-", "Plant Quarantine Office, {}"), ("agr-vet-", "Veterinary Hospital and Livestock Service Expert Centre, {}"),
+    ("agr-food-division-", "Food Technology and Quality Control Division Office, {}"), ("agr-food-import-", "Food Import Export Quality Certification Office, {}"), ("agr-food-", "Food Technology and Quality Control Office, {}"),
+]
+
+
 def english(key, kind, district):
     if key in NAME_EN:
         return NAME_EN[key]
+    for pre, form in EN_FORM:
+        if key.startswith(pre):
+            return form.format(" ".join(w.capitalize() for w in key[len(pre):].split("-")))
+    if key.startswith("tmo-"):
+        words = key.split("-")[1:]
+        lic = "license" in words
+        return "Transport Management Office, " + " ".join(w.capitalize() for w in words if w != "license") + (" (driving licence)" if lic else "")
     place = " ".join(w.capitalize() for w in key.split("-", 1)[1].split("-"))
     return f"{kind}, {place}"
 
 
-def add_units(offices, changes, base, province_of):
+def add_units(offices, changes, base, province_of, district_ne, area_of):
     lists, reads = load("lists"), load("read")
     have = {o["id"] for o in offices}
     added = 0
     logos = []
-    for key, l in lists.items():
+    dropped = []
+    names = {}
+    for l in lists.values():
+        names[l["name_ne"].strip()] = names.get(l["name_ne"].strip(), 0) + 1
+    order = {g[0]: i for i, g in enumerate(G)}
+    for key, l in sorted(lists.items(), key=lambda kv: order[GROUP_OF.get(kv[1]["kind"], kv[1]["kind"])]):
+        if key in LEAVE_OUT:
+            continue
+        if key.startswith("hos-fed-"):  # the ministry's page is undated and repeats one hospital's details for another: names and sites only
+            l = dict(l, listed_phones=[], listed_emails=[], listed_head=None, listed_info=None, address="")
+        if "giwms-admin" in (l.get("website") or "") or "web.archive.org" in (l.get("website") or ""):
+            l = dict(l, website="")
         assert key not in have, key
         r = reads.get(key) or {}
         when = (r.get("retrieved_at") or READ_DAY)[:10]
         live = bool(r.get("opened")) and when >= OLDEST
         kind = l["kind"]
         group = GROUP_OF.get(kind, kind)
-        rec, note = raw(l, r, live)
+        dn = district_ne.get(l.get("district", ""), "")
+        rec, note = raw(l, r, live, area_of.get(l.get("district", ""), ""), dropped)
+        rec["name_ne"] = nepali_name(l, dn)
+        if l["name_ne"] and names[l["name_ne"].strip()] > 1:
+            rec["name_ne"] += ", " + (dn or {"Bagmati": "बागमती प्रदेश"}.get(l.get("province", ""), ""))
+            rec["name_ne"] = rec["name_ne"].strip(" ,")
         o = base(rec, "district", group, english(key, kind, l.get("district", "")))
         o["name_en_source"] = "translation"
+        if l.get("name_en") and re.search("[A-Za-z]", l["name_en"]):
+            o["name_en"], o["name_en_source"] = {"aut-nea": "Nepal Electricity Authority, ", "aut-ntc": "Nepal Telecom, ", "aut-nhrc": "National Human Rights Commission, "}.get("-".join(key.split("-")[:2]), "") + l["name_en"].strip(), "site"
         site_en = (r.get("name_en") or "").strip() if live else ""
         if site_en and key not in DROP_NAME_EN and re.search(r"office", site_en, re.I) and len(site_en) < 90 and key not in NAME_EN:
             o["name_en"], o["name_en_source"] = site_en, "site"
@@ -193,10 +327,11 @@ def add_units(offices, changes, base, province_of):
         o["keywords"] = " ".join(x for x in (SEARCH.get(group, ""), l.get("parent", ""), (r.get("name_ne") or "") if live else "") if x)
         offices.append(o)
         added += 1
-        if live and l.get("listed_head") and any(l["listed_head"]):
-            pass
         if r.get("opened") and r.get("logo"):
             logos.append({"id": key, "logo": r["logo"], "page": r.get("final_url") or r["url"]})
+    if dropped:
+        with open(os.path.join(UNITS, "numbers-left-out.json"), "w", encoding="utf-8") as f:
+            json.dump([{"id": k, "written": n} for k, n in dropped], f, ensure_ascii=False, indent=1)
     return added, logos
 
 

@@ -26,13 +26,17 @@ def main():
     meta, offices = data["meta"], data["offices"]
     read_on = d.nice_date(meta["read_on"])
     n_live = sum(1 for o in offices if o["status"] == "live")
-    n_lines = len(d.phone_rows(offices))
+    n_lines = meta["numbers"]
+    kinds = meta.get("groups", {})
     poll, _ = d.poll_section()
     poll = poll.replace('id="poll"', 'id="poll" data-landing="1"')
     levels = "".join(
         f'<a class="lv" href="directory/?level={key}"><span class="ico c-{key}">{d.ICON[key]}</span><span><b>{E(short)}</b>'
-        f'<i lang="ne">{ne}</i></span><span class="n">{sum(1 for o in offices if o["cat"] == key)}</span></a>'
+        f'<i lang="ne">{ne}</i></span><span class="n">{sum(1 for o in offices if o["cat"] == key and o["group"] not in kinds)}</span></a>'
         for key, short, ne, title, desc in d.CATS)
+    n_units = sum(1 for o in offices if o["group"] in kinds)
+    levels += (f'<a class="lv" href="directory/district-offices.html"><span class="ico c-district">{d.ICON["district"]}</span><span><b>In the districts</b>'
+               f'<i lang="ne">जिल्लास्थित कार्यालय</i></span><span class="n">{n_units}</span></a>')
     desc = ("GovTech Nepal builds open-source technology for Nepal's public sector. Here: the Nepal Government Directory, "
             "with websites, phone numbers and focal persons of government offices.")
     nav_poll = '<a class="lnk" href="#poll">Poll</a>' if poll else ""

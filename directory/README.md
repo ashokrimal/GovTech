@@ -14,9 +14,9 @@ GovTech Nepal is an independent community project. This is not a Government of N
 | Authorities, regulators and services | 23 | 23 | 0 | 0 |
 | Provincial governments | 80 | 77 | 0 | 3 |
 | District and area administration offices, coordination committees | 236 | 229 | 7 | 0 |
-| Offices of ministries and departments in the districts | 171 | 98 | 73 | 0 |
+| Offices of ministries and departments in the districts | 2010 | 98 | 1912 | 0 |
 | Local governments | 753 | 36 | 717 | 0 |
-| **Total** | **1478** | **646** | **828** | **4** |
+| **Total** | **3317** | **646** | **2667** | **4** |
 
 - **Read live**: the office's own site opened on the read date and the contacts were copied from it.
 - **From an official list**: the address, and for many local levels a phone and email, come from an official page that opened: the province portal for provincial ministries, a district office's or district coordination committee's site for that district's offices and local levels, the Bagmati and Koshi lists of local levels, and a ministry's own list or links for departments. The office's own site has not been read yet.
@@ -70,7 +70,8 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Offices in the districts (since 29 Dec 2026)
 
-- `district-offices.html` and the records whose `group` is named in `meta.groups` of `data/directory.json`: district-level offices of ministries and departments. The list comes from the parent body's own page (`data/research/units/lists/`), and each office's own site or page is read where it opens (`data/research/units/read/`). First in: 40 customs offices, 48 inland revenue and taxpayer offices, 81 treasury and controller offices, and two offices of the Financial Comptroller General.
+- `district-offices.html` and the records whose `group` is named in `meta.groups` of `data/directory.json`: district-level offices of ministries and departments. The list comes from the parent body's own page (`data/research/units/lists/`), and each office's own site or page is read where it opens (`data/research/units/read/`). In so far, 2,010 offices in 32 groups: customs, inland revenue, treasury, land administration, survey, transport, courts, government attorneys, police, traffic police, prisons, immigration, post, election, health, hospitals, Ayurveda, electricity, telecom, roads, water, urban development, forests, national parks, agriculture, food quality, industry, statistics and the regional offices of national bodies.
+- Not found on an official page: education units in the districts, transport offices of Sudurpashchim, division forest offices and health offices of Karnali, and several provinces' agriculture offices.
 
 ## Read on 29 Dec 2026
 
