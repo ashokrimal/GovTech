@@ -6,7 +6,10 @@
    "province": "Bagmati",
    "district_office": "daobhaktapur",
    "coordination_committee": "d-ddcbhaktapur",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-bhaktapur",
+    "iro-bhaktapur"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -25,7 +28,10 @@
    "district_office": "daochitwan",
    "coordination_committee": "d-dccchitwan",
    "area_and_border_offices": [
-    "d-aaomadikalyanpur"
+    "d-aaomadikalyanpur",
+    "dtco-chitwan",
+    "iro-bharatpur",
+    "iro-khairahani"
    ],
    "local_levels": {
     "Metropolitan city": [
@@ -49,7 +55,10 @@
    "province": "Bagmati",
    "district_office": "daodhading",
    "coordination_committee": "d-dccdhading",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-dhading",
+    "iro-galchhi"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -79,7 +88,9 @@
    "coordination_committee": "d-dccdolakha",
    "area_and_border_offices": [
     "d-aaosingatibazar",
-    "d-baodolakha"
+    "d-baodolakha",
+    "cus-lamabagar",
+    "dtco-dolakha"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -106,7 +117,32 @@
    "coordination_committee": "d-dccktm",
    "area_and_border_offices": [
     "d-aaosankhu",
-    "d-aaopharping"
+    "d-aaopharping",
+    "cus-tia",
+    "cus-chobhar",
+    "cus-pca",
+    "dtco-babarmahal",
+    "dtco-singhadurbar",
+    "dtco-lainchaur",
+    "dtco-tripureshwor",
+    "dtco-sundhara",
+    "fcgo-pension",
+    "fcgo-kumarichowk",
+    "iro-balaju",
+    "iro-battisputali",
+    "iro-chabahil",
+    "iro-jorpati",
+    "iro-kalanki",
+    "iro-kalimati",
+    "iro-koteshwor",
+    "iro-maharajganj",
+    "iro-naya-baneshwar",
+    "iro-new-road",
+    "iro-putalisadak",
+    "iro-tangal",
+    "iro-thamel",
+    "iro-tripureshwor",
+    "iro-medium-taxpayers"
    ],
    "local_levels": {
     "Metropolitan city": [
@@ -134,7 +170,9 @@
    "district_office": "daokavrepalanchok",
    "coordination_committee": "d-dcckavre",
    "area_and_border_offices": [
-    "d-aaobanakhuchaur"
+    "d-aaobanakhuchaur",
+    "dtco-kavrepalanchok",
+    "iro-dhulikhel"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -164,7 +202,11 @@
    "district_office": "daolalitpur",
    "coordination_committee": "d-dcclalitpur",
    "area_and_border_offices": [
-    "d-iscgotikhel"
+    "d-iscgotikhel",
+    "dtco-lalitpur",
+    "iro-lalitpur-1",
+    "iro-lalitpur-2",
+    "iro-large-taxpayers"
    ],
    "local_levels": {
     "Metropolitan city": [
@@ -187,7 +229,10 @@
    "province": "Bagmati",
    "district_office": "daomakawanpur",
    "coordination_committee": "d-dccmakwanpur",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-makwanpur",
+    "iro-hetauda"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [
@@ -214,7 +259,8 @@
    "district_office": "daonuwakot",
    "coordination_committee": "d-dccnuwakot",
    "area_and_border_offices": [
-    "d-aaosatbise"
+    "d-aaosatbise",
+    "dtco-nuwakot"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -243,7 +289,8 @@
    "district_office": "daoramechhap",
    "coordination_committee": "d-dccramechhap",
    "area_and_border_offices": [
-    "d-aaolapchanepriti"
+    "d-aaolapchanepriti",
+    "dtco-ramechhap"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -267,7 +314,10 @@
    "province": "Bagmati",
    "district_office": "daorasuwa",
    "coordination_committee": "d-dccrasuwa",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "cus-rasuwa",
+    "dtco-rasuwa"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -286,7 +336,9 @@
    "province": "Bagmati",
    "district_office": "daosindhuli",
    "coordination_committee": "d-dccsindhuli",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-sindhuli"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -310,7 +362,10 @@
    "province": "Bagmati",
    "district_office": "daosindhulpalchok",
    "coordination_committee": "d-ddcsindhupalchowk",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "cus-tatopani",
+    "dtco-sindhupalchok"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -338,7 +393,9 @@
    "district_office": "daobaglung",
    "coordination_committee": "d-dccbaglung",
    "area_and_border_offices": [
-    "d-iscburtiwang"
+    "d-iscburtiwang",
+    "dtco-baglung",
+    "iro-baglung"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -365,7 +422,9 @@
    "district_office": "daogorkha",
    "coordination_committee": "d-dccgorkha",
    "area_and_border_offices": [
-    "d-iscsirdibas-moha"
+    "d-iscsirdibas-moha",
+    "cus-larke",
+    "dtco-gorkha"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -393,7 +452,10 @@
    "district_office": "daokaski",
    "coordination_committee": "d-dcckaski",
    "area_and_border_offices": [
-    "d-aaolekhnaath-moha"
+    "d-aaolekhnaath-moha",
+    "cus-pokhara",
+    "dtco-kaski",
+    "iro-pokhara"
    ],
    "local_levels": {
     "Metropolitan city": [
@@ -414,7 +476,9 @@
    "province": "Gandaki",
    "district_office": "daolamjung",
    "coordination_committee": "d-dcclamjung",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-lamjung"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -437,7 +501,9 @@
    "province": "Gandaki",
    "district_office": "daomanang",
    "coordination_committee": "d-dccmanang",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-manang"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -456,7 +522,9 @@
    "district_office": "daomustang",
    "coordination_committee": "d-dccmustang",
    "area_and_border_offices": [
-    "d-aaolomanthang"
+    "d-aaolomanthang",
+    "cus-mustang",
+    "dtco-mustang"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -476,7 +544,9 @@
    "province": "Gandaki",
    "district_office": "daomyagdi",
    "coordination_committee": "d-dccmyagdi",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-myagdi"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -497,7 +567,11 @@
    "province": "Gandaki",
    "district_office": "daonawalparasieast",
    "coordination_committee": "d-dccnawalparasieast",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "cus-triveni",
+    "dtco-nawalparasi-east",
+    "iro-kawasoti"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -521,7 +595,8 @@
    "district_office": "daoparbat",
    "coordination_committee": "d-dccparbat",
    "area_and_border_offices": [
-    "d-aaohuwas"
+    "d-aaohuwas",
+    "dtco-parbat"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -545,7 +620,8 @@
    "district_office": "daosyangja",
    "coordination_committee": "d-dccsyangja",
    "area_and_border_offices": [
-    "d-aaowaling-moha"
+    "d-aaowaling-moha",
+    "dtco-syangja"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -572,7 +648,10 @@
    "province": "Gandaki",
    "district_office": "daotanahu",
    "coordination_committee": "d-dcctanahun",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-tanahun",
+    "iro-damauli"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -598,7 +677,8 @@
    "district_office": "daodailekh",
    "coordination_committee": "d-dccdailekh",
    "area_and_border_offices": [
-    "d-aaodullu"
+    "d-aaodullu",
+    "dtco-dailekh"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -627,7 +707,8 @@
    "coordination_committee": "d-dccdolpa",
    "area_and_border_offices": [
     "d-aaoilanarku",
-    "d-aaodho"
+    "d-aaodho",
+    "dtco-dolpa"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -653,7 +734,9 @@
    "coordination_committee": "d-dcchumla",
    "area_and_border_offices": [
     "d-aaosarkeghat-moha",
-    "d-aaosarkegad"
+    "d-aaosarkegad",
+    "cus-yarinaka",
+    "dtco-humla"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -676,7 +759,8 @@
    "district_office": "daojajarkot",
    "coordination_committee": "d-dccjajarkot",
    "area_and_border_offices": [
-    "d-aaochankheli-moha"
+    "d-aaochankheli-moha",
+    "dtco-jajarkot"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -699,7 +783,10 @@
    "province": "Karnali",
    "district_office": "daojumla",
    "coordination_committee": "d-dccjumla",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-jumla",
+    "iro-jumla"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -722,7 +809,9 @@
    "province": "Karnali",
    "district_office": "daokalikot",
    "coordination_committee": "d-dcckalikot",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-kalikot"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -748,7 +837,9 @@
    "coordination_committee": "d-dccmugu",
    "area_and_border_offices": [
     "d-aaosorukot",
-    "d-aaokhatyad"
+    "d-aaokhatyad",
+    "cus-mugu",
+    "dtco-mugu"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -769,7 +860,8 @@
    "district_office": "daorukumwest",
    "coordination_committee": "d-ddcrukum",
    "area_and_border_offices": [
-    "d-aaochaurjahari-moha"
+    "d-aaochaurjahari-moha",
+    "dtco-rukum-west"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -792,7 +884,8 @@
    "district_office": "daosalyan",
    "coordination_committee": "d-dccsalyan",
    "area_and_border_offices": [
-    "d-aaotharmare"
+    "d-aaotharmare",
+    "dtco-salyan"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -819,7 +912,9 @@
    "district_office": "daosurkhet",
    "coordination_committee": "d-ddcsurkhet",
    "area_and_border_offices": [
-    "d-aaobabiyachour"
+    "d-aaobabiyachour",
+    "dtco-surkhet",
+    "iro-surkhet"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -845,7 +940,8 @@
    "district_office": "daobhojpur",
    "coordination_committee": "d-dccbhojpur",
    "area_and_border_offices": [
-    "d-aaodingla"
+    "d-aaodingla",
+    "dtco-bhojpur"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -871,7 +967,8 @@
    "district_office": "daodhankuta",
    "coordination_committee": "d-dccdhankuta",
    "area_and_border_offices": [
-    "d-aaorajarani"
+    "d-aaorajarani",
+    "dtco-dhankuta"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -896,7 +993,9 @@
    "coordination_committee": "d-dccilam",
    "area_and_border_offices": [
     "d-aaomangalbare-moha",
-    "d-baoilam"
+    "d-baoilam",
+    "cus-pashupatinagar",
+    "dtco-ilam"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -924,7 +1023,12 @@
    "coordination_committee": "d-dccjhapa",
    "area_and_border_offices": [
     "d-aaogauriganj-moha",
-    "d-aaodamak"
+    "d-aaodamak",
+    "cus-mechi",
+    "cus-bhadrapur",
+    "dtco-jhapa",
+    "iro-bhadrapur",
+    "iro-damak"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -957,7 +1061,8 @@
    "coordination_committee": "d-dcckhotang",
    "area_and_border_offices": [
     "d-aaokhotangbazar-moha",
-    "d-aaoyenselukharka-moha"
+    "d-aaoyenselukharka-moha",
+    "dtco-khotang"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -985,7 +1090,10 @@
    "coordination_committee": "d-dccmorang",
    "area_and_border_offices": [
     "d-aaorangeli",
-    "d-aaourlabari"
+    "d-aaourlabari",
+    "cus-biratnagar",
+    "dtco-morang",
+    "iro-biratnagar"
    ],
    "local_levels": {
     "Metropolitan city": [
@@ -1020,7 +1128,8 @@
    "district_office": "daookhaldhunga",
    "coordination_committee": "d-dccokhaldhunga",
    "area_and_border_offices": [
-    "d-aaokhinjiphalate"
+    "d-aaokhinjiphalate",
+    "dtco-okhaldhunga"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1045,7 +1154,8 @@
    "district_office": "daopanchthar",
    "coordination_committee": "d-ddcpanchthar",
    "area_and_border_offices": [
-    "d-baopanchthar"
+    "d-baopanchthar",
+    "dtco-panchthar"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1071,7 +1181,9 @@
    "coordination_committee": "d-dccsankhuwasabha",
    "area_and_border_offices": [
     "d-aaochainpur",
-    "d-baosankhuwasabha"
+    "d-baosankhuwasabha",
+    "cus-kimathanka",
+    "dtco-sankhuwasabha"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1099,7 +1211,8 @@
    "coordination_committee": "d-dccsolukhumbu",
    "area_and_border_offices": [
     "d-aaosotangbazar",
-    "d-baosolukhumbu"
+    "d-baosolukhumbu",
+    "dtco-solukhumbu"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1125,7 +1238,11 @@
    "coordination_committee": "",
    "area_and_border_offices": [
     "d-aaodharan-moha",
-    "d-aaoharinagara-moha"
+    "d-aaoharinagara-moha",
+    "cus-sunsari",
+    "dtco-sunsari",
+    "iro-dharan",
+    "iro-itahari"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1155,7 +1272,9 @@
    "district_office": "daotaplejung",
    "coordination_committee": "d-ddctaplejung",
    "area_and_border_offices": [
-    "d-baotaplejung"
+    "d-baotaplejung",
+    "cus-olangchungola",
+    "dtco-taplejung"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1181,7 +1300,8 @@
    "district_office": "daoterathum",
    "coordination_committee": "d-dcctehrathum",
    "area_and_border_offices": [
-    "d-aaosankrantibazar"
+    "d-aaosankrantibazar",
+    "dtco-terhathum"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1204,7 +1324,8 @@
    "district_office": "daoudayapur",
    "coordination_committee": "d-dccudayapur",
    "area_and_border_offices": [
-    "d-aaokatari"
+    "d-aaokatari",
+    "dtco-udayapur"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1228,7 +1349,9 @@
    "province": "Lumbini",
    "district_office": "daoarghakhanchi",
    "coordination_committee": "",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-arghakhanchi"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -1251,7 +1374,10 @@
    "coordination_committee": "d-dccbanke",
    "area_and_border_offices": [
     "d-aaokohalpur-moha",
-    "d-aaonarainapur-moha"
+    "d-aaonarainapur-moha",
+    "cus-nepalgunj",
+    "dtco-banke",
+    "iro-nepalgunj"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1278,7 +1404,9 @@
    "coordination_committee": "d-ddcbardiya",
    "area_and_border_offices": [
     "d-aaorajapur",
-    "d-aaobansgadhi"
+    "d-aaobansgadhi",
+    "cus-rajapur",
+    "dtco-bardiya"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1304,7 +1432,10 @@
    "coordination_committee": "d-dccdang",
    "area_and_border_offices": [
     "d-aaotulsipur",
-    "d-aaolamahi"
+    "d-aaolamahi",
+    "cus-koilabash",
+    "dtco-dang",
+    "iro-dang"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1331,7 +1462,9 @@
    "province": "Lumbini",
    "district_office": "daogulmi",
    "coordination_committee": "d-dccgulmi",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-gulmi"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -1360,7 +1493,11 @@
    "coordination_committee": "",
    "area_and_border_offices": [
     "d-aaochandrauta",
-    "d-aaobanganga"
+    "d-aaobanganga",
+    "cus-krishnanagar",
+    "cus-suthauli",
+    "dtco-kapilvastu",
+    "iro-krishnanagar"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1387,7 +1524,9 @@
    "district_office": "daonawalparasiwest",
    "coordination_committee": "d-dccnawalparasiwest",
    "area_and_border_offices": [
-    "d-aaosemari"
+    "d-aaosemari",
+    "cus-maheshpur",
+    "dtco-nawalparasi-west"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1411,7 +1550,8 @@
    "district_office": "daopalpa",
    "coordination_committee": "d-dccpalpa",
    "area_and_border_offices": [
-    "d-aaorampur-moha"
+    "d-aaorampur-moha",
+    "dtco-palpa"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1438,7 +1578,8 @@
    "district_office": "daopyuthan",
    "coordination_committee": "d-dccpyuthan",
    "area_and_border_offices": [
-    "d-aaojaspur-moha"
+    "d-aaojaspur-moha",
+    "dtco-pyuthan"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1464,7 +1605,8 @@
    "district_office": "daorolpa",
    "coordination_committee": "d-dccrolpa",
    "area_and_border_offices": [
-    "d-aaoghartigaun"
+    "d-aaoghartigaun",
+    "dtco-rolpa"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1490,7 +1632,9 @@
    "province": "Lumbini",
    "district_office": "daorukumeast",
    "coordination_committee": "d-dccrukumeast",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-rukum-east"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -1509,7 +1653,12 @@
    "coordination_committee": "d-dccrupandehi",
    "area_and_border_offices": [
     "d-aaomajgawa",
-    "d-aaobutwal"
+    "d-aaobutwal",
+    "cus-bhairahawa",
+    "cus-gautambuddha",
+    "dtco-rupandehi",
+    "iro-bhairahawa",
+    "iro-butwal"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1544,7 +1693,9 @@
    "coordination_committee": "d-dccbara",
    "area_and_border_offices": [
     "d-aaokolbi",
-    "d-aaosimara"
+    "d-aaosimara",
+    "dtco-bara",
+    "iro-simara"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1578,7 +1729,10 @@
    "district_office": "daodhanusha",
    "coordination_committee": "d-dccdhanusha",
    "area_and_border_offices": [
-    "d-aaoyadukuwa"
+    "d-aaoyadukuwa",
+    "cus-janakpur",
+    "dtco-dhanusha",
+    "iro-janakpur"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1616,7 +1770,10 @@
    "area_and_border_offices": [
     "d-aaoramgopalpur",
     "d-aaobardibas",
-    "d-aaogaushala"
+    "d-aaogaushala",
+    "cus-jaleswor",
+    "dtco-mahottari",
+    "iro-bardibas"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1648,7 +1805,10 @@
    "district_office": "daoparsa",
    "coordination_committee": "d-dccparsa",
    "area_and_border_offices": [
-    "d-aaosupouli"
+    "d-aaosupouli",
+    "cus-birgunj",
+    "dtco-parsa",
+    "iro-birgunj"
    ],
    "local_levels": {
     "Metropolitan city": [
@@ -1681,7 +1841,9 @@
    "coordination_committee": "d-dccrautahat",
    "area_and_border_offices": [
     "d-aaochandranigahapur-moha",
-    "d-aaogaruda-moha"
+    "d-aaogaruda-moha",
+    "cus-gaur",
+    "dtco-rautahat"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1716,7 +1878,9 @@
    "district_office": "daosaptari",
    "coordination_committee": "d-dccsaptari",
    "area_and_border_offices": [
-    "d-aaobodebarsayan"
+    "d-aaobodebarsayan",
+    "cus-rajbiraj",
+    "dtco-saptari"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1752,7 +1916,9 @@
    "coordination_committee": "d-dccsarlahi",
    "area_and_border_offices": [
     "d-aaobarhathwa",
-    "d-aaohariwan"
+    "d-aaohariwan",
+    "cus-sarlahi",
+    "dtco-sarlahi"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1789,7 +1955,11 @@
    "district_office": "daosiraha",
    "coordination_committee": "d-dccsiraha",
    "area_and_border_offices": [
-    "d-aaolahan"
+    "d-aaolahan",
+    "cus-siraha",
+    "cus-thadhi",
+    "dtco-siraha",
+    "iro-lahan"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1823,7 +1993,8 @@
    "district_office": "daoachham",
    "coordination_committee": "d-dccachham",
    "area_and_border_offices": [
-    "d-aaobinayak"
+    "d-aaobinayak",
+    "dtco-achham"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1851,7 +2022,9 @@
    "coordination_committee": "d-dccbaitadi",
    "area_and_border_offices": [
     "d-aaopurchaudi",
-    "d-aaomelauli"
+    "d-aaomelauli",
+    "cus-mahakali",
+    "dtco-baitadi"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1877,7 +2050,9 @@
    "province": "Sudurpashchim",
    "district_office": "daobajhang",
    "coordination_committee": "",
-   "area_and_border_offices": [],
+   "area_and_border_offices": [
+    "dtco-bajhang"
+   ],
    "local_levels": {
     "Metropolitan city": [],
     "Sub-metropolitan city": [],
@@ -1905,7 +2080,8 @@
    "district_office": "daobajura",
    "coordination_committee": "d-dccbajura",
    "area_and_border_offices": [
-    "d-aaokolti"
+    "d-aaokolti",
+    "dtco-bajura"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1931,7 +2107,9 @@
    "district_office": "daodadeldhura",
    "coordination_committee": "d-dccdadeldhura",
    "area_and_border_offices": [
-    "d-aaojogbudha-moha"
+    "d-aaojogbudha-moha",
+    "dtco-dadeldhura",
+    "iro-dadeldhura"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1956,7 +2134,9 @@
    "coordination_committee": "d-ddcdarchula",
    "area_and_border_offices": [
     "d-aaogokuleshwor",
-    "d-baodarchula"
+    "d-baodarchula",
+    "cus-darchula",
+    "dtco-darchula"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -1982,7 +2162,8 @@
    "district_office": "daodoti",
    "coordination_committee": "d-dccdoti",
    "area_and_border_offices": [
-    "d-aaobipinagar"
+    "d-aaobipinagar",
+    "dtco-doti"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -2009,7 +2190,11 @@
    "coordination_committee": "d-dcckailali",
    "area_and_border_offices": [
     "d-aaosukhad",
-    "d-aaotikapur"
+    "d-aaotikapur",
+    "cus-sati",
+    "cus-kailali",
+    "dtco-kailali",
+    "iro-dhangadhi"
    ],
    "local_levels": {
     "Metropolitan city": [],
@@ -2040,7 +2225,10 @@
    "district_office": "daokanchanpur",
    "coordination_committee": "d-dcckanchanpur",
    "area_and_border_offices": [
-    "d-aaotribhuwanbasti"
+    "d-aaotribhuwanbasti",
+    "cus-kanchanpur",
+    "dtco-kanchanpur",
+    "iro-mahendranagar"
    ],
    "local_levels": {
     "Metropolitan city": [],

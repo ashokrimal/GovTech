@@ -17,6 +17,8 @@ Rules kept here on purpose:
 """
 import csv, glob, json, os, re, sys
 
+import units  # noqa: E402  (same folder)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 R = os.path.join(ROOT, "data", "research")
@@ -1194,6 +1196,11 @@ def finalize(offices):
         by["o-spc"]["formerly"] = ["सुरक्षण मुद्रण विकास समिति"]
         by["o-spc"]["keywords"] = (by["o-spc"].get("keywords", "") + " सुरक्षण मुद्रण विकास समिति").strip()
 
+    # 4c. district-level offices of ministries and departments, from the parent bodies' own lists
+    province_of = {o["district"]: o["province"] for o in offices if o["cat"] == "local" and o["district"]}
+    units.add_units(offices, changes, base, province_of)
+    by = {o["id"]: o for o in offices}
+
     # 5. one card for every office: the same keys in the same order, empty where nothing is confirmed
     def who(o, role):
         if role == "office_head" and o["cat"] == "local":  # the chief administrative officer runs a local level's office
@@ -1287,6 +1294,8 @@ def main():
         "title": "Nepal Government Directory",
         "read_on": max(o["read_on"] for o in offices),
         "read_from": READ_ON,
+        "groups": units.group_names(),  # English group name: [English, Nepali]
+        "group_notes": units.group_notes(),
         "counts": counts,
         "total": len(offices),
         "people": sum(len(o["people"]) for o in offices),

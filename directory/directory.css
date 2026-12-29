@@ -272,3 +272,6 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 @media (max-width:700px){.foot .muted{margin-left:0;width:100%}}
 
 @media print{.find,.top .tools,.quick,.legend,.hero-art{display:none}.card{break-inside:avoid;box-shadow:none}.js .phones-view{display:block}}
+
+.jump{margin:14px 0 0}.jump a{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}.jump svg{width:20px;height:20px;flex:none}
+#cards .card{content-visibility:auto;contain-intrinsic-size:auto 320px}

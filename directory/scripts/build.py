@@ -97,7 +97,7 @@ CATS = [
     ("authority", "Authorities", "प्राधिकरण", "Authorities, regulators and services", "Nepal Rastra Bank, SEBON, other regulators, funds, and the departments people contact most."),
     ("office", "Departments", "विभाग", "Departments and offices", "Departments, offices, boards, companies and missions abroad. A group named Under a ministry comes from that ministry's own list of its bodies. A group named Linked by comes from links on a home page, which does not always mean the office works under that ministry."),
     ("province", "Provinces", "प्रदेश", "Provincial governments", "Chief Minister's Office, ministries, assembly and public service commission of each of the seven provinces."),
-    ("district", "Districts", "जिल्ला", "District offices", "The 77 District Administration Offices, each read on its own site, with the coordination committees and area offices they link. Grouped by province."),
+    ("district", "Districts", "जिल्ला", "District offices", "The 77 District Administration Offices, each read on its own site, with the coordination committees and area offices they link. Grouped by province. Offices of other ministries in the districts have a page of their own, linked at the top."),
     ("local", "Local", "स्थानीय तह", "Local governments", "All 753 metropolitan cities, municipalities and rural municipalities. Larger cities were read on their own sites. The rest come from official lists: Bagmati and Koshi provinces, district coordination committees and district offices, with the phone and email those lists give."),
 ]
 CAT_WORDS = {"office": "department office विभाग कार्यालय", "federal": "federal संघ", "commission": "commission आयोग", "authority": "authority regulator प्राधिकरण", "province": "province provincial प्रदेश",
@@ -256,7 +256,7 @@ def card(o, read_on):
 def group_blocks(cat, offices):
     """Split a category's offices into titled groups."""
     out = []
-    if cat in ("province", "district", "local"):
+    if cat in ("province", "district", "local") or cat not in CAT_WORDS:
         for p in PROVINCES:
             sub = [o for o in offices if o["province"] == p]
             if not sub:
@@ -343,11 +343,32 @@ def poll_section():
 
 
 def main():
+    render(False)
+    if not (INLINE_ICONS or ARTIFACT):
+        render(True)
+
+
+def render(units):
+    """units False: the directory. units True: district-offices.html, the ministries' and departments' offices in the districts."""
+    global CATS
     POLL, POLL_TEASER = poll_section()
     POLL_JS = '<script src="poll.js" defer></script>' if POLL else ""
     with open(os.path.join(ROOT, "data", "directory.json"), encoding="utf-8") as f:
         data = json.load(f)
-    meta, offices = data["meta"], data["offices"]
+    meta, everything = data["meta"], data["offices"]
+    kinds = meta.get("groups", {})  # English name of each kind of district-level office: [English, Nepali]
+    offices = [o for o in everything if (o["group"] in kinds) == units]
+    n_units = len(everything) - len(offices) if not units else len(offices)
+    n_all_live = sum(1 for o in everything if o["status"] == "live")
+    cats = CATS
+    if units:
+        cats = []
+        slug = {k: re.sub(r"[^a-z]+", "-", k.lower()).strip("-") for k in kinds}
+        offices = [dict(o, cat=slug[o["group"]]) for o in offices]
+        for k, (en, ne) in kinds.items():
+            if any(o["cat"] == slug[k] for o in offices):
+                cats.append((slug[k], en, ne, GROUP_PLURAL.get(k, k + "s" if k.endswith("Office") or k.endswith("Court") else k), meta["group_notes"].get(k, "")))
+                ICON[slug[k]] = ICON["district"]
     read_on = nice_date(meta["read_on"])
     if meta.get("read_from") and meta["read_from"] != meta["read_on"]:
         read_on = str(int(meta["read_from"][8:])) + " and " + read_on  # both days fall in December 2026
@@ -358,7 +379,7 @@ def main():
     n_local = sum(1 for o in offices if o["cat"] == "local")
     n_local_nocontact = sum(1 for o in offices if o["cat"] == "local" and not o["phones"] and not o["emails"])
     n_off_listed = sum(1 for o in offices if o["cat"] == "office" and o["status"] != "live")
-    n_area_closed = sum(1 for o in offices if o["cat"] == "district" and o["group"] != "District Coordination Committee" and o["status"] != "live")
+    n_area_closed = sum(1 for o in offices if o["cat"] == "district" and o["group"] in ("Area Administration Office", "Border Administration Office") and o["status"] != "live")
     _dcc = {o["district"]: o for o in offices if o["group"] == "District Coordination Committee"}
     _closed = sorted(d for d, o in _dcc.items() if o["status"] != "live")
     dcc_closed = ", ".join(_closed[:-1]) + (" and " if len(_closed) > 1 else "") + _closed[-1] if _closed else "none"
@@ -369,7 +390,7 @@ def main():
 
     chips = [f'<button type="button" class="chip on" data-cat="all" aria-pressed="true">All <span class="n">{len(offices)}</span></button>']
     sections = []
-    for key, short, ne, title, desc in CATS:
+    for key, short, ne, title, desc in cats:
         sub = [o for o in offices if o["cat"] == key]
         chips.append(f'<button type="button" class="chip" data-cat="{key}" aria-pressed="false">{ICON[key]}{short} <span lang="ne">{ne}</span> '
                      f'<span class="n">{len(sub)}</span></button>')
@@ -382,7 +403,7 @@ def main():
     quick = "".join(
         f'<li><a href="tel:{E(p["tel"])}"><b>{E(p["number"].translate(DEV))}</b><span lang="ne">{E(o["name_ne"])}</span>'
         f'<i>{E(o["name_en"].split(" (")[0])}</i></a></li>' for o, p in quick_lines(offices))
-    hs = next(o for o in offices if o["id"] == "hello-sarkar")
+    hs = next(o for o in everything if o["id"] == "hello-sarkar")
     hs_extra = ""
     if hs["whatsapp"]:
         hs_extra = (f'<p class="hs">Hello Sarkar also takes complaints on WhatsApp and Viber at '
@@ -396,7 +417,7 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{TITLE}</title>
+<title>{"Government offices in the districts of Nepal · GovTech Nepal" if units else TITLE}</title>
 {SEARCH_META}<meta name="description" content="{E(desc)}">
 <meta property="og:site_name" content="GovTech Nepal"><meta property="og:title" content="Nepal Government Directory"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
 <meta property="og:image" content="https://nirajbhusal.github.io/GovTech/directory/assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="GovTech Nepal: Government directory of Nepal"><meta name="twitter:card" content="summary_large_image">
@@ -419,10 +440,11 @@ def main():
 <section class="hero"><div class="wrap hero-in">
   <div class="hero-text">
     <p class="eyebrow">Open directory <span lang="ne">खुला निर्देशिका</span></p>
-    <h1>Nepal Government Directory</h1>
-    <p class="h1-ne" lang="ne">नेपाल सरकारका कार्यालय, सम्पर्क व्यक्ति र टेलिफोन निर्देशिका</p>
+    <h1>{"Government offices in the districts" if units else "Nepal Government Directory"}</h1>
+    <p class="h1-ne" lang="ne">{"जिल्लामा रहेका सरकारी कार्यालय, सम्पर्क र टेलिफोन" if units else "नेपाल सरकारका कार्यालय, सम्पर्क व्यक्ति र टेलिफोन निर्देशिका"}</p>
     <p class="lead">Websites, phone numbers, spokespersons, information officers, complaint channels and social media of government offices, copied from each office's own site.</p>
     <p class="checked">{ICON["check"]}Checked on {read_on}. Officers change often, so confirm on the office's site before you rely on a name.</p>
+    <p class="jump"><a href="{"./" if units else "district-offices.html"}">{ICON["district"]}{"All other offices: ministries, commissions, provinces and local governments" if units else f"{n_units} offices of ministries and departments in the districts"}</a></p>
     {POLL_TEASER}
   </div>
   <div class="hero-art" aria-hidden="true">
@@ -438,13 +460,13 @@ def main():
   </div>
 </div>
 <div class="wrap"><ul class="stats">
-  <li><b>{len(offices)}</b><span>offices listed</span></li>
-  <li><b>{n_live}</b><span>read live on their own site</span></li>
-  <li><b>{meta["people"]}</b><span>named focal persons</span></li>
-  <li><b>{len(prows)}</b><span>phone lines</span></li>
+  <li><b>{len(offices) if units else len(everything)}</b><span>offices listed</span></li>
+  <li><b>{n_live if units else n_all_live}</b><span>read live on their own site</span></li>
+  <li><b>{sum(1 for o in offices for x in o["people"] if x["name"]) if units else meta["people"]}</b><span>named focal persons</span></li>
+  <li><b>{len(prows) if units else meta["numbers"]}</b><span>phone lines</span></li>
 </ul></div></section>
 
-<section class="quick"><div class="wrap">
+<section class="quick"{" hidden" if units else ""}><div class="wrap">
   <h2 class="qh">{ICON["phone"]}Short numbers to remember <span lang="ne">छिटो सम्पर्क</span></h2>
   <ul class="ql">{quick}</ul>{hs_extra}
 </div></section>
@@ -481,12 +503,13 @@ def main():
   <div><h2>How this directory was made</h2>
   <p>Each contact here was copied from the office's own website, opened live on {read_on}. Nothing was filled in from memory or from unofficial directories. Where an office's site did not open, the office is still listed, marked <b>Not confirmed</b>, and shows no contact.</p>
   <p>Names in Nepali are as the office writes them. An English name with a star is our own translation, because the office's site shows none.</p>
+  <p>Offices of ministries and departments in the districts come from the parent body's own list, named on each card. Where the office has its own site or page and it opened, its contacts were read there, and the card says so.</p>
   <p>Ministry names follow the national portal, nepal.gov.np, as read on {read_on}. District offices follow the Ministry of Home Affairs list, and each was read on its own staff page. Entries marked <b>From official list</b> come from an official page named on the card: a district office, a province or a ministry.</p></div>
   <div><h2>What is not in yet</h2>
   <ul class="todo"><li>Contacts of the {n_unc} offices whose sites did not open: {unc_names}.</li>
   <li>Contacts of {n_local_nocontact} local levels, whose official list gives none or whose own site shows a certificate warning. All 753 local levels are listed with a website, {n_local_contact} with a phone or email.</li>
   <li>Contacts of {n_off_listed} departments, offices and missions abroad whose own sites did not open or could not be read safely.</li>
-  <li>Bodies that a ministry names on its list without a website, such as land revenue offices and child correction homes, and the offices under the ministries whose sites show no list of their bodies.</li>
+  <li>Bodies that a ministry names on its list without a website, such as child correction homes, and the offices under the ministries whose sites show no list of their bodies.</li>
   <li>Karnali's province portal did not open, so the seven Karnali ministries found by search may not be the full set.</li>
   <li>Contacts of {n_area_closed} area administration offices whose own sites did not open. The district coordination committees of Sunsari, Kapilvastu, Arghakhanchi, Rukum West and Bajhang, whose sites answer with an error.</li></ul>
   <p class="disc">GovTech Nepal is an independent community project. This is not a Government of Nepal website. Found a mistake or a change? Tell us on <a href="{GITHUB}" rel="noopener" target="_blank">GovTech Nepal's GitHub</a>.</p></div>
@@ -508,7 +531,7 @@ def main():
 </body>
 </html>
 '''
-    out = os.path.join(ROOT, "preview.html" if INLINE_ICONS else ("artifact.html" if ARTIFACT else "index.html"))
+    out = os.path.join(ROOT, "preview.html" if INLINE_ICONS else ("artifact.html" if ARTIFACT else ("district-offices.html" if units else "index.html")))
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
     print("wrote", out, len(page), "bytes;", len(offices), "offices;", len(prows), "phone rows")
