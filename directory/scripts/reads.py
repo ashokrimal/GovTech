@@ -135,6 +135,8 @@ def apply(by, changes, base, area_of, tel_href):
     for oid, en in (("o-dofe", "Department of Foreign Employment"), ("o-fmtc", "Food Management and Trading Company Limited")):
         if oid in by:
             by[oid]["name_en"] = en  # the site's own title has a slip, or is all in capitals
+    if "hos-tanahun" in by:
+        by["hos-tanahun"]["read_on"] = "2026-12-29"  # opened again that day: phone, email and both officers are the same
     for o in by.values():
         # matched: read on the office's own site, and nothing on the card comes from a list
         o["matched"] = bool(o["status"] == "live" and o["id"] not in NOT_OWN and "official list" not in o["note"] and "parent office's list" not in o["note"]
