@@ -9,14 +9,14 @@ GovTech Nepal is an independent community project. This is not a Government of N
 | Level | Listed | Read live | From an official list | Not confirmed |
 |---|---|---|---|---|
 | Federal government | 25 | 25 | 0 | 0 |
-| Departments, offices and missions abroad | 172 | 141 | 31 | 0 |
+| Departments, offices and missions abroad | 172 | 142 | 30 | 0 |
 | Commissions and constitutional bodies | 18 | 17 | 0 | 1 |
 | Authorities, regulators and services | 23 | 23 | 0 | 0 |
 | Provincial governments | 80 | 77 | 0 | 3 |
 | District and area administration offices, coordination committees | 236 | 229 | 7 | 0 |
-| Offices of ministries and departments in the districts | 2010 | 98 | 1912 | 0 |
-| Local governments | 753 | 36 | 717 | 0 |
-| **Total** | **3317** | **646** | **2667** | **4** |
+| Offices of ministries and departments in the districts | 2010 | 106 | 1904 | 0 |
+| Local governments | 753 | 375 | 378 | 0 |
+| **Total** | **3317** | **994** | **2319** | **4** |
 
 - **Read live**: the office's own site opened on the read date and the contacts were copied from it.
 - **From an official list**: the address, and for many local levels a phone and email, come from an official page that opened: the province portal for provincial ministries, a district office's or district coordination committee's site for that district's offices and local levels, the Bagmati and Koshi lists of local levels, and a ministry's own list or links for departments. The office's own site has not been read yet.
@@ -35,7 +35,7 @@ Ministry names follow the national portal, nepal.gov.np, as read on 28 Dec 2026.
 - `data/offices.csv`, `data/people.csv`, `data/phones.csv`: the same data as tables. `phones.csv` is the telephone directory.
 - `data/cards.json`, `data/cards.csv`: one card per office, every card with the same fields in the same order (see "One card for every office" below).
 - `data/districts.json`: for each of the 77 districts, its province, its district office, its coordination committee, its area and border administration offices and its local levels by kind. Use it for filters by district.
-- `data/changes.json`: offices that merged, moved to a new address, were renamed or changed an officer, each with the page that shows it.
+- `data/changes.json`: offices that merged, moved to a new address, were renamed, changed an officer, or whose own site shows another phone or email than the official list, each with the page that shows it.
 - `data/research/*.json`, `data/research/dao/*.jsonl`, `data/research/prov/*.jsonl`: what was read from each site, with the exact text each value came from. `spotcheck.json` is a second, independent read of 12 offices; all 12 matched.
 - `scripts/merge.py`: builds `data/` from `data/research/`.
 - `scripts/build.py`: builds `index.html` from `data/directory.json`.
@@ -82,8 +82,8 @@ python3 -m http.server 8000   # then open http://localhost:8000
 ## Not in yet
 
 - Contacts of 4 offices whose sites did not open: Muslim Commission; Office of the Province Head, Karnali Province; Ministry of Industry, Tourism, Forest and Environment, Karnali Province; Ministry of Internal Affairs and Law, Karnali Province.
-- Contacts of 13 local levels, whose official list gives none or whose own site shows a certificate warning. All 753 local levels are listed with a website, 740 with a phone or email.
-- Contacts of 31 departments, offices and missions abroad whose own sites did not open or could not be read safely.
+- Contacts of 7 local levels, whose official list gives none or whose own site shows a certificate warning. All 753 local levels are listed with a website, 746 with a phone or email.
+- Contacts of 30 departments, offices and missions abroad whose own sites did not open or could not be read safely.
 - Bodies that a ministry names without a website, such as child correction homes, and the offices under ministries whose sites show no list of their bodies.
 - Karnali's province portal did not open, so the seven Karnali ministries found by search may not be the full set. Contacts of 2 provincial ministries are missing.
 - Contacts of 6 area administration offices whose own sites did not open. The district coordination committees of 5 districts, whose sites answer with an error: Arghakhanchi, Bajhang, Kapilvastu, Rukum West, Sunsari.

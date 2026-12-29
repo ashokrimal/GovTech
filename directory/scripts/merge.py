@@ -17,6 +17,7 @@ Rules kept here on purpose:
 """
 import csv, glob, json, os, re, sys
 
+import reads as own_site  # noqa: E402  (same folder)
 import units  # noqa: E402  (same folder)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1210,6 +1211,8 @@ def finalize(offices):
                 area_of.setdefault(o["district"], "01" if o["district"] in ("Kathmandu", "Lalitpur", "Bhaktapur") else d[:3])
     units.add_units(offices, changes, base, province_of, district_ne, area_of)
     by = {o["id"]: o for o in offices}
+    # 4d. offices known from a list only, read on their own website since
+    own_site.apply(by, changes, base, area_of, tel_href)
 
     # 5. one card for every office: the same keys in the same order, empty where nothing is confirmed
     def who(o, role):

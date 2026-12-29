@@ -97,6 +97,8 @@ def nepali_name(l, district_ne):
     n = re.sub(r"^ना\.का\.\s*", "नापी कार्यालय, ", n)
     n = re.sub(r"^जि\.ट्रा\.प्र\.?\s*", "जिल्ला ट्राफिक प्रहरी ", n)
     n = re.sub(r"^दु\.स\.का\.\s*", "दूरसञ्चार कार्यालय, ", n)
+    if l["key"] == "hos-bhim":
+        return "भिम अस्पताल, सिद्धार्थनगर"  # the list says Taulihawa; the hospital's own site says Siddharthanagar 13, Rupandehi
     if l["key"].startswith("aut-ssf-") and "सामाजिक सुरक्षा" not in n:
         n = "सामाजिक सुरक्षा कोष, " + n
     n = re.sub(r"^वृत्त\s+", "प्रहरी वृत्त, ", n)
@@ -130,7 +132,7 @@ def load(sub):
 def role_of(post):
     roles = []
     t = post.lower()
-    if "सूचना अधिकारी" in post or "सुचना अधिकारी" in post or "information officer" in t:
+    if "सूचना अधिकारी" in post or "सूचना अधिकरी" in post or "सुचना अधिकारी" in post or "information officer" in t:
         roles.append("information_officer")
     if "प्रवक्ता" in post or "spokes" in t:
         roles.append("spokesperson")
@@ -240,6 +242,7 @@ def raw(l, r, live, area, dropped):
             if d.startswith(("1660", "1800", "1810")) or len(d) in (3, 4):
                 toll.append({"label": a, "number": b})
     note = (r.get("note") or "").strip() if live else ""
+    from_list = list(dict.fromkeys(from_list))
     if live and from_list:
         s = " and ".join([", ".join(from_list[:-1]), from_list[-1]] if len(from_list) > 1 else from_list)
         note = (note + f" The {s} on this card {'comes' if len(from_list) == 1 else 'come'} from the parent office's list.").strip()
@@ -285,6 +288,8 @@ def english(key, kind, district):
 
 def add_units(offices, changes, base, province_of, district_ne, area_of):
     lists, reads = load("lists"), load("read")
+    with open(os.path.join(UNITS, "districts-found.json"), encoding="utf-8") as f:
+        found = {r["key"]: r["district"] for r in json.load(f)}  # read on official pages, source beside each
     have = {o["id"] for o in offices}
     added = 0
     logos = []
@@ -319,7 +324,7 @@ def add_units(offices, changes, base, province_of, district_ne, area_of):
         site_en = (r.get("name_en") or "").strip() if live else ""
         if site_en and key not in DROP_NAME_EN and re.search(r"office", site_en, re.I) and len(site_en) < 90 and key not in NAME_EN:
             o["name_en"], o["name_en_source"] = site_en, "site"
-        o["district"] = l.get("district", "") or DISTRICT.get(key, "")
+        o["district"] = l.get("district", "") or DISTRICT.get(key, "") or found.get(key, "")
         o["province"] = province_of.get(o["district"], "") or l.get("province", "")
         o["status"] = "live" if live else "listed"
         o["found_via"] = "listed on " + l["source"]

@@ -1,0 +1,2272 @@
+[
+{
+"id": "cus-bhadrapur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://bhadrapur.customs.gov.np"
+},
+{
+"id": "cus-bhairahawa",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://bhairahawa.customs.gov.np",
+"emblem": true
+},
+{
+"id": "cus-chobhar",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://chobhar.customs.gov.np"
+},
+{
+"id": "cus-gautambuddha",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://gautambuddha.customs.gov.np"
+},
+{
+"id": "cus-jaleswor",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://jaleswor.customs.gov.np"
+},
+{
+"id": "cus-janakpur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://janakpur.customs.gov.np"
+},
+{
+"id": "cus-kailali",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://kailali.customs.gov.np"
+},
+{
+"id": "cus-krishnanagar",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://krishnanagar.customs.gov.np"
+},
+{
+"id": "cus-maheshpur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://maheshpur.customs.gov.np"
+},
+{
+"id": "cus-mechi",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://mechi.customs.gov.np"
+},
+{
+"id": "cus-mustang",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://mustang.customs.gov.np"
+},
+{
+"id": "cus-nepalgunj",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://nepalgunj.customs.gov.np",
+"emblem": true
+},
+{
+"id": "cus-pashupatinagar",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://pashupatinagar.customs.gov.np"
+},
+{
+"id": "cus-pca",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://pca.customs.gov.np"
+},
+{
+"id": "cus-pokhara",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://pokhara.customs.gov.np"
+},
+{
+"id": "cus-rajapur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://rajapur.customs.gov.np"
+},
+{
+"id": "cus-rajbiraj",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://rajbiraj.customs.gov.np"
+},
+{
+"id": "cus-rasuwa",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://rasuwa.customs.gov.np"
+},
+{
+"id": "cus-sarlahi",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://sarlahi.customs.gov.np"
+},
+{
+"id": "cus-siraha",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://siraha.customs.gov.np"
+},
+{
+"id": "cus-sunsari",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://sunsari.customs.gov.np",
+"emblem": true
+},
+{
+"id": "cus-suthauli",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://suthauli.customs.gov.np"
+},
+{
+"id": "cus-tatopani",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://tatopani.customs.gov.np"
+},
+{
+"id": "cus-thadhi",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://thadhi.customs.gov.np",
+"emblem": true
+},
+{
+"id": "cus-tia",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://tia.customs.gov.np",
+"emblem": true
+},
+{
+"id": "cus-triveni",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://triveni.customs.gov.np",
+"emblem": true
+},
+{
+"id": "dtco-arghakhanchi",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcoarghakhanchi.fcgo.gov.np"
+},
+{
+"id": "dtco-babarmahal",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcobabarmahal.fcgo.gov.np"
+},
+{
+"id": "dtco-baitadi",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcobaitadi.fcgo.gov.np/"
+},
+{
+"id": "dtco-bajura",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcobajura.fcgo.gov.np"
+},
+{
+"id": "dtco-banke",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcobanke.fcgo.gov.np",
+"emblem": true
+},
+{
+"id": "dtco-bara",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcobara.fcgo.gov.np/"
+},
+{
+"id": "dtco-bhojpur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcobhojpur.fcgo.gov.np/"
+},
+{
+"id": "dtco-dang",
+"logo": "https://giwmscdnone.gov.np/media/logo/np-gov-logo_mgyoicd.png",
+"page": "https://dtcodang.fcgo.gov.np"
+},
+{
+"id": "dtco-darchula",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcodarchula.fcgo.gov.np"
+},
+{
+"id": "dtco-dhading",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcodhading.fcgo.gov.np"
+},
+{
+"id": "dtco-dhankuta",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcodhankuta.fcgo.gov.np/"
+},
+{
+"id": "dtco-dolakha",
+"logo": "https://giwmscdnone.gov.np/media/logo/unnamed_l3fyxpi.png",
+"page": "https://dtcodolakha.fcgo.gov.np"
+},
+{
+"id": "dtco-humla",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcohumla.fcgo.gov.np"
+},
+{
+"id": "dtco-ilam",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcoilam.fcgo.gov.np/"
+},
+{
+"id": "dtco-jajarkot",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcojajarkot.fcgo.gov.np"
+},
+{
+"id": "dtco-jumla",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcojumla.fcgo.gov.np"
+},
+{
+"id": "dtco-kalikot",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcokalikot.fcgo.gov.np"
+},
+{
+"id": "dtco-lalitpur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcolalitpur.fcgo.gov.np/"
+},
+{
+"id": "dtco-makwanpur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcomakawanpur.fcgo.gov.np"
+},
+{
+"id": "dtco-mugu",
+"logo": "https://giwmscdnone.gov.np/media/logo/Emblem_of_Nepal_xgnffvq.png",
+"page": "https://dtcomugu.fcgo.gov.np"
+},
+{
+"id": "dtco-nawalparasi-west",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtconawalparasiwest.fcgo.gov.np"
+},
+{
+"id": "dtco-parsa",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcoparsa.fcgo.gov.np"
+},
+{
+"id": "dtco-pyuthan",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcopyuthan.fcgo.gov.np"
+},
+{
+"id": "dtco-ramechhap",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcoramechhap.fcgo.gov.np"
+},
+{
+"id": "dtco-rasuwa",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcorasuwa.fcgo.gov.np"
+},
+{
+"id": "dtco-sankhuwasabha",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcosankhuwasabha.fcgo.gov.np/"
+},
+{
+"id": "dtco-sindhuli",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcosindhuli.fcgo.gov.np",
+"emblem": true
+},
+{
+"id": "dtco-sindhupalchok",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcosindhupalchok.fcgo.gov.np"
+},
+{
+"id": "dtco-sundhara",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcosundhara.fcgo.gov.np"
+},
+{
+"id": "dtco-surkhet",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcosurkhet.fcgo.gov.np"
+},
+{
+"id": "dtco-syangja",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcosyangja.fcgo.gov.np/"
+},
+{
+"id": "dtco-tripureshwor",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dtcotripureshwor.fcgo.gov.np"
+},
+{
+"id": "fcgo-kumarichowk",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://kumarichowk.fcgo.gov.np"
+},
+{
+"id": "fcgo-pension",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://pension.fcgo.gov.np/"
+},
+{
+"id": "iro-baglung",
+"logo": "https://giwmscdnone.gov.np/media/logo/Emblem_of_Nepal_mlgx7qm.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficebaglung"
+},
+{
+"id": "iro-balaju",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficebalaju"
+},
+{
+"id": "iro-bardibas",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficebardibas"
+},
+{
+"id": "iro-battisputali",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficebattisputali"
+},
+{
+"id": "iro-bhadrapur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficebhadrapur",
+"emblem": true
+},
+{
+"id": "iro-bhairahawa",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficebhairahawa"
+},
+{
+"id": "iro-bhaktapur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficebhaktapur"
+},
+{
+"id": "iro-bharatpur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficebharatpur"
+},
+{
+"id": "iro-biratnagar",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficebiratnagar"
+},
+{
+"id": "iro-birgunj",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficebirgunj",
+"emblem": true
+},
+{
+"id": "iro-butwal",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inland-revenue-office-butwal"
+},
+{
+"id": "iro-chabahil",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficechabahil"
+},
+{
+"id": "iro-dadeldhura",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficedadeldhura"
+},
+{
+"id": "iro-damak",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/irodamak"
+},
+{
+"id": "iro-damauli",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficedamauli"
+},
+{
+"id": "iro-dang",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/irodang"
+},
+{
+"id": "iro-dhangadhi",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficedhangadhi"
+},
+{
+"id": "iro-dharan",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficedharan"
+},
+{
+"id": "iro-dhulikhel",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficedhulikhel"
+},
+{
+"id": "iro-galchhi",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficegalchhi"
+},
+{
+"id": "iro-hetauda",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficehetauda"
+},
+{
+"id": "iro-itahari",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficeitahari"
+},
+{
+"id": "iro-janakpur",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficejanakpur"
+},
+{
+"id": "iro-jorpati",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficejorpati"
+},
+{
+"id": "iro-jumla",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficejumla"
+},
+{
+"id": "iro-kalanki",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficekalanki"
+},
+{
+"id": "iro-kalimati",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/irokalimati"
+},
+{
+"id": "iro-kawasoti",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficekawasoti"
+},
+{
+"id": "iro-khairahani",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficekhairahani"
+},
+{
+"id": "iro-koteshwor",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficekoteshwor"
+},
+{
+"id": "iro-krishnanagar",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficekrishnanagar"
+},
+{
+"id": "iro-lahan",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficelahan"
+},
+{
+"id": "iro-lalitpur-1",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficelalitpur1"
+},
+{
+"id": "iro-lalitpur-2",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficelalitpur2"
+},
+{
+"id": "iro-large-taxpayers",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/largetaxpayersoffice"
+},
+{
+"id": "iro-maharajganj",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficemaharajganj"
+},
+{
+"id": "iro-mahendranagar",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficemahendranagar"
+},
+{
+"id": "iro-medium-taxpayers",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/mediumleveltaxpayeroffice"
+},
+{
+"id": "iro-naya-baneshwar",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficenayabaneshwar"
+},
+{
+"id": "iro-nepalgunj",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficenepalgunj"
+},
+{
+"id": "iro-new-road",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficenewroad"
+},
+{
+"id": "iro-pokhara",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficepokhara"
+},
+{
+"id": "iro-putalisadak",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficeputalisadak"
+},
+{
+"id": "iro-simara",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficesimara"
+},
+{
+"id": "iro-surkhet",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficesurkhet"
+},
+{
+"id": "iro-tangal",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficetangal"
+},
+{
+"id": "iro-thamel",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficethamel"
+},
+{
+"id": "iro-tripureshwor",
+"logo": "https://giwmscdnone.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://ird.gov.np/office/inlandrevenueofficetripureswor"
+},
+{
+"id": "lalitpur",
+"logo": "https://lmc.gov.np/wp-content/uploads/2024/04/cropped-LMC-LOGO-fro-website_1_0.png",
+"page": "http://lmc.gov.np/"
+},
+{
+"id": "lg-aamachhodingmomun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/rm%20logo_flvgesy.jpeg",
+"page": "http://aamachhodingmomun.gov.np/"
+},
+{
+"id": "lg-aamchowkmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/67_zgc7hwj.png",
+"page": "http://aamchowkmun.gov.np/"
+},
+{
+"id": "lg-aanbookhairenimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://aanbookhairenimun.gov.np/"
+},
+{
+"id": "lg-aandhikholamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://aandhikholamun.gov.np/"
+},
+{
+"id": "lg-aarughatmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://aarughatmun.gov.np/"
+},
+{
+"id": "lg-aathabismun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://aathabismun.gov.np/"
+},
+{
+"id": "lg-aathbiskotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://aathbiskotmun.gov.np/"
+},
+{
+"id": "lg-adanchulimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal.svg%20logo_7xcylxu.webp",
+"page": "http://adanchulimun.gov.np/"
+},
+{
+"id": "lg-aiselukharkamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://aiselukharkamun.gov.np/"
+},
+{
+"id": "lg-ajirkotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://ajirkotmun.gov.np/"
+},
+{
+"id": "lg-annapurnamunmyagdi",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/image-removebg-preview%20(2)_w1lbwon.png",
+"page": "http://annapurnamunmyagdi.gov.np/"
+},
+{
+"id": "lg-arjunchauparimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/emblem_lusgqkw.jpg",
+"page": "http://arjunchauparimun.gov.np/"
+},
+{
+"id": "lg-arjundharamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal%20(2)_hqjuxfr.jpg",
+"page": "http://arjundharamun.gov.np/"
+},
+{
+"id": "lg-arunmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://arunmun.gov.np/"
+},
+{
+"id": "lg-badigadmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo-removebg-preview_itnul8f.png",
+"page": "https://badigadmun.gov.np/"
+},
+{
+"id": "lg-bagchaurmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://bagchaurmun.gov.np/"
+},
+{
+"id": "lg-baglungmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/PalikaLogoTransparent_9s4pobf.png",
+"page": "https://baglungmun.gov.np/"
+},
+{
+"id": "lg-bagmatimunlalitpur",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/nepal%20government%20logo_u18niae.png",
+"page": "http://bagmatimunlalitpur.gov.np/"
+},
+{
+"id": "lg-bagmatimunmakawanpur",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://bagmatimunmakawanpur.gov.np/"
+},
+{
+"id": "lg-bahradashimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/nepal%20log_medchmv.jpg",
+"page": "http://bahradashimun.gov.np/"
+},
+{
+"id": "lg-baiteshwormun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://baiteshwormun.gov.np/"
+},
+{
+"id": "lg-bakaiyamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/images_p2eneqg.jpg",
+"page": "http://bakaiyamun.gov.np/"
+},
+{
+"id": "lg-balephimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal_8pmcyql.png",
+"page": "http://balephimun.gov.np/"
+},
+{
+"id": "lg-bandipurmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://bandipurmun.gov.np/"
+},
+{
+"id": "lg-banepamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo%20nepal%20new_kdsw67u.png",
+"page": "https://banepamun.gov.np/"
+},
+{
+"id": "lg-bangadkupindemun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://bangadkupindemun.gov.np/"
+},
+{
+"id": "lg-banphikotmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo_ydz5f57.jpg",
+"page": "http://banphikotmun.gov.np/"
+},
+{
+"id": "lg-barahamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://barahamun.gov.np/"
+},
+{
+"id": "lg-barahapokharimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://barahapokharimun.gov.np/"
+},
+{
+"id": "lg-barahatalmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://barahatalmun.gov.np/"
+},
+{
+"id": "lg-barekotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://barekotmun.gov.np/"
+},
+{
+"id": "lg-barengmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/%E0%A4%A8%E0%A4%BF%E0%A4%B8%E0%A4%BE%E0%A4%A8%20%E0%A4%9B%E0%A4%BE%E0%A4%AA_hf5s4nd.jpg",
+"page": "https://barengmun.gov.np/"
+},
+{
+"id": "lg-barpaksulikotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://barpaksulikotmun.gov.np/"
+},
+{
+"id": "lg-baudikalimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://baudikalimun.gov.np/"
+},
+{
+"id": "lg-belbarimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://belbarimun.gov.np/"
+},
+{
+"id": "lg-belkotgadhimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal_cjsinkh.png",
+"page": "http://belkotgadhimun.gov.np/"
+},
+{
+"id": "lg-benighatrorangmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo_brrm_c5f2qr0.png",
+"page": "http://benighatrorangmun.gov.np/"
+},
+{
+"id": "lg-benimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/New_Emblem_of_Nepal.svg_m82lksy.png",
+"page": "http://benimun.gov.np/"
+},
+{
+"id": "lg-besishaharmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://besishaharmun.gov.np/"
+},
+{
+"id": "lg-bethanchowkmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/%E0%A4%A8%E0%A4%BF%E0%A4%B6%E0%A4%BE%E0%A4%A8%20%E0%A4%9B%E0%A4%BE%E0%A4%AA_ttzgoqp.jpg",
+"page": "http://bethanchowkmun.gov.np/"
+},
+{
+"id": "lg-bhadrapurmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/bdp_logo_rfb4jfx.jpeg",
+"page": "http://bhadrapurmun.gov.np/"
+},
+{
+"id": "lg-bhagawatimaimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://bhagawatimaimun.gov.np/"
+},
+{
+"id": "lg-bhairabimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/bhairabi%20logo_x87ytgt.jpg",
+"page": "https://www.bhairabimun.gov.np/"
+},
+{
+"id": "lg-bhanumun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://bhanumun.gov.np/"
+},
+{
+"id": "lg-bheerkotmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/new_logo-removebg_kunbyjd.png",
+"page": "https://bheerkotmun.gov.np/"
+},
+{
+"id": "lg-bherigangamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://bherigangamun.gov.np/"
+},
+{
+"id": "lg-bherimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://bherimun.gov.np/"
+},
+{
+"id": "lg-bhimadmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/mun%20logo_k2zxbxg.png",
+"page": "http://bhimadmun.gov.np/"
+},
+{
+"id": "lg-bhimeshwormun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://bhimeshwormun.gov.np/"
+},
+{
+"id": "lg-bhimphedimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://bhimphedimun.gov.np/"
+},
+{
+"id": "lg-bhimsenthapamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Palika%20Logo_wnlbifo.png",
+"page": "http://bhimsenthapamun.gov.np/"
+},
+{
+"id": "lg-bhokrahamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://bhokrahamun.gov.np/"
+},
+{
+"id": "lg-bhotekoshimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://bhotekoshimun.gov.np/"
+},
+{
+"id": "lg-bhotkholamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://bhotkholamun.gov.np/"
+},
+{
+"id": "lg-bhumlumun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/gaupalika_logo-small%20file-01_kjp1i7w.jpg",
+"page": "http://bhumlumun.gov.np/"
+},
+{
+"id": "lg-bidurmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://bidurmun.gov.np/"
+},
+{
+"id": "lg-bigumun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal_zzve9rg.png",
+"page": "http://bigumun.gov.np/"
+},
+{
+"id": "lg-binayitribenimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://binayitribenimun.gov.np/"
+},
+{
+"id": "lg-birendranagarmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://birendranagarmun.gov.np/"
+},
+{
+"id": "lg-birtamodmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://birtamodmun.gov.np/"
+},
+{
+"id": "lg-biruwamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://biruwamun.gov.np/"
+},
+{
+"id": "lg-buddhashantimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo%20gaupalika%20(1)_lewvbr7.png",
+"page": "http://buddhashantimun.gov.np/"
+},
+{
+"id": "lg-budhanilkanthamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://budhanilkanthamun.gov.np/"
+},
+{
+"id": "lg-bulingtarmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://bulingtarmun.gov.np/"
+},
+{
+"id": "lg-chainpurmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://chainpurmun.gov.np/"
+},
+{
+"id": "lg-chamemun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/chame%20mun%20final_ncd84bw.png",
+"page": "https://chamemun.gov.np/"
+},
+{
+"id": "lg-chamundabindrasainimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://chamundabindrasainimun.gov.np/"
+},
+{
+"id": "lg-chandannathmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://chandannathmun.gov.np/"
+},
+{
+"id": "lg-chandragirimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Logo%20Chandragiri%20Final_bm453tr.jpg",
+"page": "http://chandragirimun.gov.np/"
+},
+{
+"id": "lg-changunarayanmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/500px-Emblem_of_Nepal.svg_v7irwgc.webp",
+"page": "http://www.changunarayanmun.gov.np"
+},
+{
+"id": "lg-chankhelimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://chankhelimun.gov.np/"
+},
+{
+"id": "lg-chapakotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://chapakotmun.gov.np/"
+},
+{
+"id": "lg-chaukunemun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://chaukunemun.gov.np/"
+},
+{
+"id": "lg-chaurideuralimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://chaurideuralimun.gov.np/"
+},
+{
+"id": "lg-chaurjaharimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo_x6t7vce.png",
+"page": "http://chaurjaharimun.gov.np/"
+},
+{
+"id": "lg-chautarasangachowkgadhimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Final_Logo-removebg-preview_nkyyajt.png",
+"page": "http://chautarasangachowkgadhimun.gov.np/"
+},
+{
+"id": "lg-chharkatangsongmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Logo%20Final_ayjqrkr.png",
+"page": "https://chharkatangsongmun.gov.np/"
+},
+{
+"id": "lg-chhatreshworimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://chhatreshworimun.gov.np/"
+},
+{
+"id": "lg-chhayanathraramun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://chhayanathraramun.gov.np/"
+},
+{
+"id": "lg-chhedagadmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://chhedagadmun.gov.np/"
+},
+{
+"id": "lg-chichilamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://chichilamun.gov.np/"
+},
+{
+"id": "lg-chingadmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal_ibz3izh.png",
+"page": "http://chingadmun.gov.np/"
+},
+{
+"id": "lg-chishankhugadhimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/new_Emblem_logo_auto_x2_y6iujxu.png",
+"page": "http://chishankhugadhimun.gov.np/"
+},
+{
+"id": "lg-chulachulimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/palika%20logo%20new%20updated_8mcrjss.jpg",
+"page": "http://chulachulimun.gov.np/"
+},
+{
+"id": "lg-chumanuwrimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://chumanuwrimun.gov.np/"
+},
+{
+"id": "lg-dakshinkalimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://dakshinkalimun.gov.np/"
+},
+{
+"id": "lg-damakmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/MUN%20color%20Logo_upbpopn.png",
+"page": "http://damakmun.gov.np/"
+},
+{
+"id": "lg-darmamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://darmamun.gov.np/"
+},
+{
+"id": "lg-deumaimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://deumaimun.gov.np/"
+},
+{
+"id": "lg-devchulimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://devchulimun.gov.np/"
+},
+{
+"id": "lg-devghatmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://devghatmun.gov.np/"
+},
+{
+"id": "lg-dhanapalthanmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/pngwing.com_c29oimq.png",
+"page": "http://dhanapalthanmun.gov.np/"
+},
+{
+"id": "lg-dharchemun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://dharchemun.gov.np/"
+},
+{
+"id": "lg-dharmadevimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://www.dharmadevimun.gov.np/"
+},
+{
+"id": "lg-dhawalagirimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://dhawalagirimun.gov.np/"
+},
+{
+"id": "lg-dhorpatanmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/main%20logo_cmbwhm6.jpg",
+"page": "https://dhorpatanmun.gov.np/"
+},
+{
+"id": "lg-dhulikhelmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/dhulikhel%20mun%20logo%20(3)_lsv98hx.jpg",
+"page": "https://www.dhulikhelmun.gov.np/"
+},
+{
+"id": "lg-dhunibeshimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo%20edited%20dhunibesi-1_3z7rgpr.jpg",
+"page": "http://dhunibeshimun.gov.np/"
+},
+{
+"id": "lg-dolpobuddhamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dolpobuddhamun.gov.np/"
+},
+{
+"id": "lg-dorambamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://dorambamun.gov.np/"
+},
+{
+"id": "lg-dordimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://dordimun.gov.np/"
+},
+{
+"id": "lg-dudhaulimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal.svg_9boyzwx.png",
+"page": "https://dudhaulimun.gov.np/"
+},
+{
+"id": "lg-dudhpokharimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://dudhpokharimun.gov.np/"
+},
+{
+"id": "lg-dullumun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://dullumun.gov.np/"
+},
+{
+"id": "lg-dungeshwormun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://dungeshwormun.gov.np/"
+},
+{
+"id": "lg-dupcheshwormun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal.svg_ylm3gxq.png",
+"page": "http://dupcheshwormun.gov.np/"
+},
+{
+"id": "lg-gaindakotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://gaindakotmun.gov.np/"
+},
+{
+"id": "lg-gajurimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Gajuri%20gaunpalika%20final%20logo_ldklogk.png",
+"page": "http://gajurimun.gov.np/"
+},
+{
+"id": "lg-galchhimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/coat%20of%20arms%20-%20nepal_j6n8z6b.png",
+"page": "http://galchhimun.gov.np/"
+},
+{
+"id": "lg-galkotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://galkotmun.gov.np/"
+},
+{
+"id": "lg-galyangmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://galyangmun.gov.np/"
+},
+{
+"id": "lg-gandakimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://gandakimun.gov.np/"
+},
+{
+"id": "lg-gangajamunamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/gangajamuna%20logo_stblpgt.jpg",
+"page": "http://gangajamunamun.gov.np/"
+},
+{
+"id": "lg-gauradahamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://gauradahamun.gov.np/"
+},
+{
+"id": "lg-gaurigunjmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://gaurigunjmun.gov.np/"
+},
+{
+"id": "lg-gaurishankarmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo-gauri-removebg-preview_nve1bqu.png",
+"page": "http://gaurishankarmun.gov.np/"
+},
+{
+"id": "lg-gharapjhongmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/1_8pqspo9.png",
+"page": "http://gharapjhongmun.gov.np/"
+},
+{
+"id": "lg-ghiringmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://ghiringmun.gov.np/"
+},
+{
+"id": "lg-ghyanglekhmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Ghyanglekh%20Rural%20Municipality%20-%20Logo%20Selected_qqqcscq.jpg",
+"page": "http://ghyanglekhmun.gov.np/"
+},
+{
+"id": "lg-godawarimunlalitpur",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/pnn%20logo%20of%20gonapa_qmgm7w1.png",
+"page": "http://godawarimunlalitpur.gov.np/"
+},
+{
+"id": "lg-gokulgangamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/gokulganga_logo2_ggx0kwu.gif",
+"page": "http://gokulgangamun.gov.np/"
+},
+{
+"id": "lg-golanjormun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/1200px_New_Emblem_of_Nepal.svg(1)_f7uf9sa.png",
+"page": "http://golanjormun.gov.np/"
+},
+{
+"id": "lg-gorkhamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://gorkhamun.gov.np/"
+},
+{
+"id": "lg-gosaikundamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://gosaikundamun.gov.np/"
+},
+{
+"id": "lg-guransmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://guransmun.gov.np/"
+},
+{
+"id": "lg-gurbhakotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://gurbhakotmun.gov.np/"
+},
+{
+"id": "lg-guthichaurmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://guthichaurmun.gov.np/"
+},
+{
+"id": "lg-haldibarimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://haldibarimun.gov.np/"
+},
+{
+"id": "lg-hariharpurgadhimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal_(2020).svg_yzdywsi.png",
+"page": "http://hariharpurgadhimun.gov.np/"
+},
+{
+"id": "lg-harinasmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/harinas%20logo_wsfgqal.png",
+"page": "https://harinasmun.gov.np/"
+},
+{
+"id": "lg-hatuwagadhimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://hatuwagadhimun.gov.np/"
+},
+{
+"id": "lg-helambumun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://helambumun.gov.np/"
+},
+{
+"id": "lg-hilihangmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://hilihangmun.gov.np/"
+},
+{
+"id": "lg-himamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://himamun.gov.np/"
+},
+{
+"id": "lg-hupsekotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://hupsekotmun.gov.np/"
+},
+{
+"id": "lg-ichchhakamanamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://ichchhakamanamun.gov.np/"
+},
+{
+"id": "lg-inaruwamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo%20inaruwa_s4jbwaj.jpg",
+"page": "https://inaruwamun.gov.np/"
+},
+{
+"id": "lg-indrasarowarmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Notices-20200619133531113_rc8pocw.png",
+"page": "http://indrasarowarmun.gov.np/"
+},
+{
+"id": "lg-indrawatimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/gaaupalika%20logo_ljzhtlh.jpg",
+"page": "http://indrawatimun.gov.np/"
+},
+{
+"id": "lg-jagdullamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://jagdullamun.gov.np/"
+},
+{
+"id": "lg-jahadamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://jahadamun.gov.np/"
+},
+{
+"id": "lg-jaiminimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/images_sicaih9.jpg",
+"page": "https://jaiminimun.gov.np/"
+},
+{
+"id": "lg-jaljalamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/unnamed__2_-removebg-preview_jdvi5z0.png",
+"page": "http://www.jaljalamun.gov.np"
+},
+{
+"id": "lg-jantedhungamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://jantedhungamun.gov.np/"
+},
+{
+"id": "lg-jhapamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo_jrm_small_qlxdcbf.jpg",
+"page": "http://jhapamun.gov.np/"
+},
+{
+"id": "lg-jirimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://jirimun.gov.np/"
+},
+{
+"id": "lg-jugalmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal_6bcmkus.png",
+"page": "http://jugalmun.gov.np/"
+},
+{
+"id": "lg-junichaandemun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://junichaandemun.gov.np/"
+},
+{
+"id": "lg-jwalamukhimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo%20jwalamukhi_zaz1bsk.jpg",
+"page": "http://jwalamukhimun.gov.np/"
+},
+{
+"id": "lg-kachankawalmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo%20municipality_hymx0n3.png",
+"page": "http://kachankawalmun.gov.np/"
+},
+{
+"id": "lg-kageshworimanoharamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kageshworimanoharamun.gov.np"
+},
+{
+"id": "lg-kaikemun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://kaikemun.gov.np/"
+},
+{
+"id": "lg-kailashmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/kailash%20logo_79s7evu.png",
+"page": "http://kailashmun.gov.np/"
+},
+{
+"id": "lg-kakanimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kakanimun.gov.np/"
+},
+{
+"id": "lg-kaligandakimunsyangja",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://kaligandakimunsyangja.gov.np/"
+},
+{
+"id": "lg-kalikamunchitwan",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kalikamunchitwan.gov.np/"
+},
+{
+"id": "lg-kalikamunrasuwa",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/kalikalogo_snm6ni8.png",
+"page": "http://kalikamunrasuwa.gov.np/"
+},
+{
+"id": "lg-kalimatimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal.svg_wabtbfe.webp",
+"page": "http://kalimatimun.gov.np/"
+},
+{
+"id": "lg-kalinchowkmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/0f8734d50aae23bb16bb122ee2ead7bf-removebg-preview_7b1utq6.png",
+"page": "http://kalinchowkmun.gov.np/"
+},
+{
+"id": "lg-kamalamaimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal.svg_rhatsaw.png",
+"page": "http://kamalamaimun.gov.np/"
+},
+{
+"id": "lg-kamalmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kamalmun.gov.np/"
+},
+{
+"id": "lg-kanepokharimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal_udiuo83.png",
+"page": "http://kanepokharimun.gov.np/"
+},
+{
+"id": "lg-kankaimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/kankailogo_vzzzzfw.jpg",
+"page": "http://kankaimun.gov.np/"
+},
+{
+"id": "lg-kankasundarimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kankasundarimun.gov.np/"
+},
+{
+"id": "lg-kapurkotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kapurkotmun.gov.np/"
+},
+{
+"id": "lg-kataharimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kataharimun.gov.np/"
+},
+{
+"id": "lg-kathekholamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kathekholamun.gov.np/"
+},
+{
+"id": "lg-kawasotimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kawasotimun.gov.np/"
+},
+{
+"id": "lg-kepilasgadhimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kepilasgadhimun.gov.np/"
+},
+{
+"id": "lg-kerabarimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kerabarimun.gov.np/"
+},
+{
+"id": "lg-khairahanimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://khairahanimun.gov.np/"
+},
+{
+"id": "lg-khandachakramun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://khandachakramun.gov.np"
+},
+{
+"id": "lg-khandadevimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/%E0%A4%A7%E0%A4%96%E0%A5%A5%E0%A4%8A_srth7i0.png",
+"page": "http://khandadevimun.gov.np/"
+},
+{
+"id": "lg-khandbarimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://khandbarimun.gov.np/"
+},
+{
+"id": "lg-khanikholamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Logo%20Nepal_js2weaq.jfif",
+"page": "http://khanikholamun.gov.np/"
+},
+{
+"id": "lg-khaniyabasmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://khaniyabasmun.gov.np/"
+},
+{
+"id": "lg-kharpunathmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kharpunathmun.gov.np/"
+},
+{
+"id": "lg-khatyadmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://khatyadmun.gov.np/"
+},
+{
+"id": "lg-khijidembamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/images_p5ufl3p.jpg",
+"page": "http://khijidembamun.gov.np/"
+},
+{
+"id": "lg-khotehangmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://khotehangmun.gov.np/"
+},
+{
+"id": "lg-khumbupasanglhamumun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal_v19w7pr.png",
+"page": "https://khumbupasanglhamumun.gov.np/"
+},
+{
+"id": "lg-kirtipurmun",
+"logo": "https://kirtipurmun.gov.np/images/kirtipur-mun.webp",
+"page": "http://kirtipurmun.gov.np/"
+},
+{
+"id": "lg-kispangmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kispangmun.gov.np/"
+},
+{
+"id": "lg-konjyosommun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://konjyosommun.gov.np/"
+},
+{
+"id": "lg-koshimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://koshimun.gov.np/"
+},
+{
+"id": "lg-kummayakmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kummayakmun.gov.np/"
+},
+{
+"id": "lg-kushemun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal.svg_hbkt1ci.webp",
+"page": "http://kushemun.gov.np/"
+},
+{
+"id": "lg-kushmamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://www.kushmamun.gov.np/"
+},
+{
+"id": "lg-kwholasotharmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://kwholasotharmun.gov.np/"
+},
+{
+"id": "lg-lekbeshimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo_of%20nepa-500kb_0ye2qpg.jpg",
+"page": "http://lekbeshimun.gov.np/"
+},
+{
+"id": "lg-letangmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/images_fpgi9e2.jpg",
+"page": "http://letangmun.gov.np/"
+},
+{
+"id": "lg-likhumunnuwakot",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://likhumunnuwakot.gov.np/"
+},
+{
+"id": "lg-likhumunokhaldhunga",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/new_logo_xrxprnl.png",
+"page": "http://likhumunokhaldhunga.gov.np/"
+},
+{
+"id": "lg-likhumunramechhap",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://likhumunramechhap.gov.np/"
+},
+{
+"id": "lg-likhupikemun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://likhupikemun.gov.np/"
+},
+{
+"id": "lg-lisankhupakharmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://lisankhupakharmun.gov.np/"
+},
+{
+"id": "lg-loghekardamodarkundamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://loghekardamodarkundamun.gov.np/"
+},
+{
+"id": "lg-lomanthangmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://lomanthangmun.gov.np/"
+},
+{
+"id": "lg-machhapuchhremun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://machhapuchhremun.gov.np/"
+},
+{
+"id": "lg-madhyabindumun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/palika-logo_l2fhmz7.png",
+"page": "http://madhyabindumun.gov.np/"
+},
+{
+"id": "lg-madhyanepalmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://madhyanepalmun.gov.np/"
+},
+{
+"id": "lg-madhyapurthimimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/municipality_logo_new__-removebg-preview_un7r43f.png",
+"page": "http://www.madhyapurthimimun.gov.np"
+},
+{
+"id": "lg-madimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://madimun.gov.np/"
+},
+{
+"id": "lg-madimunchitwan",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/nagarpalika%20logo_knugfh6.jpeg",
+"page": "http://madimunchitwan.gov.np/"
+},
+{
+"id": "lg-madimunkaski",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/madi%20logo_u2dzxpp.png",
+"page": "http://madimunkaski.gov.np/"
+},
+{
+"id": "lg-mahabharatmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://mahabharatmun.gov.np/"
+},
+{
+"id": "lg-mahabumun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://mahabumun.gov.np/"
+},
+{
+"id": "lg-mahakulungmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal_fdxrwwu.png",
+"page": "https://mahakulungmun.gov.np/"
+},
+{
+"id": "lg-mahalaxmimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Mahalaxmi%20Municipality%20logo_wjlrftv.png",
+"page": "http://mahalaxmimun.gov.np"
+},
+{
+"id": "lg-mahalaxmimundhankuta",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://mahalaxmimundhankuta.gov.np/"
+},
+{
+"id": "lg-mahankalmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Mahankal%20RM%20Logo_yreppa7.png",
+"page": "http://mahankalmun.gov.np/"
+},
+{
+"id": "lg-mahashilamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Mhalishila%20Rural%20Municipality%20Em_dt64mif.png",
+"page": "http://mahashilamun.gov.np/"
+},
+{
+"id": "lg-mahawaimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://mahawaimun.gov.np"
+},
+{
+"id": "lg-maimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://maimun.gov.np/"
+},
+{
+"id": "lg-makawanpurgadhimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://makawanpurgadhimun.gov.np/"
+},
+{
+"id": "lg-malikamunmyagdi",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://malikamunmyagdi.gov.np/"
+},
+{
+"id": "lg-manaharimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/canvas_khqogxs.png",
+"page": "http://manaharimun.gov.np/"
+},
+{
+"id": "lg-manangngisyangmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/441018435_1425739808302589_3193508539750683124_n%20(3)_f5j0nku.jpg",
+"page": "https://manangngisyangmun.gov.np/"
+},
+{
+"id": "lg-mandandeupurmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Untitled-1_fjvlxkh.gif",
+"page": "https://mandandeupurmun.gov.np/"
+},
+{
+"id": "lg-manebhanjyangmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/palika%20logo_nbebig5.PNG",
+"page": "http://manebhanjyangmun.gov.np/"
+},
+{
+"id": "lg-mangalamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://mangalamun.gov.np/"
+},
+{
+"id": "lg-mansebungmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://mansebungmun.gov.np/"
+},
+{
+"id": "lg-manthalimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://manthalimun.gov.np/"
+},
+{
+"id": "lg-marinmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Marin_Gaupalika_Logo-removebg-preview__1_-removebg-preview_2svbmc7.png",
+"page": "http://marinmun.gov.np/"
+},
+{
+"id": "lg-marsyangdimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/emblem_fjpgbmc.png",
+"page": "http://marsyangdimun.gov.np/"
+},
+{
+"id": "lg-mechinagarmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://mechinagarmun.gov.np/"
+},
+{
+"id": "lg-melamchimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://www.melamchimun.gov.np/"
+},
+{
+"id": "lg-melungmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://melungmun.gov.np/"
+},
+{
+"id": "lg-miklajungmunmorang",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://miklajungmunmorang.gov.np/"
+},
+{
+"id": "lg-miklajungmunpanchthar",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Nepal%20Gov_wwssvw8.png",
+"page": "http://miklajungmunpanchthar.gov.np/"
+},
+{
+"id": "lg-modimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/MODI%20LOGO_aosv0tm.jpg",
+"page": "http://modimun.gov.np/"
+},
+{
+"id": "lg-molungmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://molungmun.gov.np/"
+},
+{
+"id": "lg-mudkechulamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://mudkechulamun.gov.np/"
+},
+{
+"id": "lg-mugumkarmarongmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://mugumkarmarongmun.gov.np/"
+},
+{
+"id": "lg-musikotmunrukum",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo%20musikot_cfpnsd8.jpeg",
+"page": "http://musikotmunrukum.gov.np/"
+},
+{
+"id": "lg-myagangmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://myagangmun.gov.np/"
+},
+{
+"id": "lg-myagdemun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/palika%20logo_gc6l4hh.png",
+"page": "http://myagdemun.gov.np/"
+},
+{
+"id": "lg-nagarjunmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/284bf354-8da5-4660-a456-bd7216cbbc4c%20(2)_wwxubkm.jpeg",
+"page": "http://nagarjunmun.gov.np/"
+},
+{
+"id": "lg-namkhamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://namkhamun.gov.np/"
+},
+{
+"id": "lg-namobuddhamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Namobuddha%20Municipality%20Emblem_klj6sfo.png",
+"page": "https://namobuddhamun.gov.np/"
+},
+{
+"id": "lg-naraharinathmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://naraharinathmun.gov.np/"
+},
+{
+"id": "lg-narayanmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://narayanmun.gov.np/"
+},
+{
+"id": "lg-narpabhumimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://narpabhumimun.gov.np/"
+},
+{
+"id": "lg-nasonmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://nasonmun.gov.np/"
+},
+{
+"id": "lg-neelakanthamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/palika%20logo_qf6v2eq.jpg",
+"page": "http://neelakanthamun.gov.np/"
+},
+{
+"id": "lg-nisikholamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal.svg_uekzckq.webp",
+"page": "https://nisikholamun.gov.np/"
+},
+{
+"id": "lg-pachaljharanamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://pachaljharanamun.gov.np"
+},
+{
+"id": "lg-paiyunmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal.svg_aebgrl6.webp",
+"page": "http://paiyunmun.gov.np/"
+},
+{
+"id": "lg-pakhribasmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://pakhribasmun.gov.np/"
+},
+{
+"id": "lg-palatamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Palata%20RM%20Logo%20_sy0smdp.png",
+"page": "http://palatamun.gov.np"
+},
+{
+"id": "lg-palungtarmun",
+"logo": "https://palungtarmun.gov.np/public/images/logo.png",
+"page": "http://palungtarmun.gov.np/"
+},
+{
+"id": "lg-panautimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://panautimun.gov.np/"
+},
+{
+"id": "lg-panchakanyamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://panchakanyamun.gov.np/"
+},
+{
+"id": "lg-panchkhalmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/goverment%20logo_dtwzydd.jpg",
+"page": "http://panchkhalmun.gov.np/"
+},
+{
+"id": "lg-panchkhapanmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://panchkhapanmun.gov.np/"
+},
+{
+"id": "lg-panchpokharithangpalmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://panchpokharithangpalmun.gov.np/"
+},
+{
+"id": "lg-patarasimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://patarasimun.gov.np"
+},
+{
+"id": "lg-patharishanishcharemun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/ps%20logo_i5igsnv.jpeg",
+"page": "http://patharishanishcharemun.gov.np/"
+},
+{
+"id": "lg-pauwadungmamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal_hmu2iew.png",
+"page": "http://pauwadungmamun.gov.np/"
+},
+{
+"id": "lg-phakphokthummun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://phakphokthummun.gov.np/"
+},
+{
+"id": "lg-phalewasmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal_xzgeyjd.png",
+"page": "http://phalewasmun.gov.np/"
+},
+{
+"id": "lg-phalgunandamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://phalgunandamun.gov.np/"
+},
+{
+"id": "lg-phedikholamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/phedikhola_logo-removebg-preview_jou4hxw.png",
+"page": "http://phedikholamun.gov.np/"
+},
+{
+"id": "lg-phidimmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal.svg-removebg-preview_hgvk5z2.png",
+"page": "http://phidimmun.gov.np/"
+},
+{
+"id": "lg-phikkalmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal.svg_kl9rpye.webp",
+"page": "http://phikkalmun.gov.np/"
+},
+{
+"id": "lg-putalibazarmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://putalibazarmun.gov.np/"
+},
+{
+"id": "lg-raghugangamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://raghugangamun.gov.np/"
+},
+{
+"id": "lg-rainasmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://rainasmun.gov.np/"
+},
+{
+"id": "lg-raksirangmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://raksirangmun.gov.np/"
+},
+{
+"id": "lg-ramdhunimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/0f8734d50aae23bb16bb122ee2ead7bf_qtsai1g.jpg",
+"page": "https://www.ramdhunimun.gov.np/"
+},
+{
+"id": "lg-ramechhapmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/nishan%20chhap.svg_crygij0.png",
+"page": "http://ramechhapmun.gov.np/"
+},
+{
+"id": "lg-ramprasadraimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/gapa_logo-removebg-preview_kwfegsg.png",
+"page": "http://ramprasadraimun.gov.np/"
+},
+{
+"id": "lg-rangelimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://rangelimun.gov.np/"
+},
+{
+"id": "lg-raptimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://raptimun.gov.np/"
+},
+{
+"id": "lg-raskotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://raskotmun.gov.np"
+},
+{
+"id": "lg-ratnanagarmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://ratnanagarmun.gov.np/"
+},
+{
+"id": "lg-ratuwamaimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Nepal%20Logo_kxbhgbj.png",
+"page": "http://ratuwamaimun.gov.np/"
+},
+{
+"id": "lg-rawabesimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://rawabesimun.gov.np/"
+},
+{
+"id": "lg-rishingmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://rishingmun.gov.np/"
+},
+{
+"id": "lg-rongmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://rongmun.gov.np/"
+},
+{
+"id": "lg-roshimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://roshimun.gov.np/"
+},
+{
+"id": "lg-rubivalleymun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/FinalLogoRubyValley_jtuosvg.png",
+"page": "http://rubivalleymun.gov.np/"
+},
+{
+"id": "lg-rupakotmajhuwagadhimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://rupakotmajhuwagadhimun.gov.np/"
+},
+{
+"id": "lg-rupamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://rupamun.gov.np/"
+},
+{
+"id": "lg-sandakpurmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://sandakpurmun.gov.np/"
+},
+{
+"id": "lg-sangurigadhimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo%20sangurigadhi_bnpas7p.png",
+"page": "https://sangurigadhimun.gov.np/"
+},
+{
+"id": "lg-sanibherimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/a1_yywoc2k.jpeg",
+"page": "http://sanibherimun.gov.np/"
+},
+{
+"id": "lg-sannitrivenimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://sannitrivenimun.gov.np"
+},
+{
+"id": "lg-shaaradamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/sharada%20logo_xbcfoi0.png",
+"page": "http://shaaradamun.gov.np/"
+},
+{
+"id": "lg-shahidlakhanmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal_0cgbqwv.png",
+"page": "http://shahidlakhanmun.gov.np/"
+},
+{
+"id": "lg-shailungmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://shailungmun.gov.np/"
+},
+{
+"id": "lg-shankharapurmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/nepal-govt_60ltzb5.png",
+"page": "http://shankharapurmun.gov.np/"
+},
+{
+"id": "lg-shephoksundomun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://shephoksundomun.gov.np/"
+},
+{
+"id": "lg-shibalayamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://shibalayamun.gov.np/"
+},
+{
+"id": "lg-shivapurimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://shivapurimun.gov.np/"
+},
+{
+"id": "lg-shivasatakshimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://shivasatakshimun.gov.np/"
+},
+{
+"id": "lg-shuklagandakimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://shuklagandakimun.gov.np/"
+},
+{
+"id": "lg-siddhakumakhmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo%20of%20nepal_dnib0kb.jpeg",
+"page": "http://siddhakumakhmun.gov.np/"
+},
+{
+"id": "lg-siddhalekmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Siddhalekh_Gaupalika-Logo_iahz6wd.png",
+"page": "http://siddhalekmun.gov.np/"
+},
+{
+"id": "lg-siddhicharanmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://www.siddhicharanmun.gov.np/"
+},
+{
+"id": "lg-simkotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://simkotmun.gov.np/"
+},
+{
+"id": "lg-simtamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/IMG-20261208-WA0001_mme6dap.jpg",
+"page": "http://simtamun.gov.np/"
+},
+{
+"id": "lg-sinjamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://sinjamun.gov.np/"
+},
+{
+"id": "lg-siranchowkmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal%20(1)_gx4f2gw.png",
+"page": "http://siranchowkmun.gov.np/"
+},
+{
+"id": "lg-solududhkundamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://solududhkundamun.gov.np/"
+},
+{
+"id": "lg-sunapatimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://sunapatimun.gov.np/"
+},
+{
+"id": "lg-sunawarshimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://sunawarshimun.gov.np/"
+},
+{
+"id": "lg-sundarbazarmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://sundarbazarmun.gov.np/"
+},
+{
+"id": "lg-sundarharaichamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/new_logo_zu49cfe.png",
+"page": "http://sundarharaichamun.gov.np/"
+},
+{
+"id": "lg-sunkoshimunokhaldhunga",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Logo_zbb7hwz.png",
+"page": "http://sunkoshimunokhaldhunga.gov.np/"
+},
+{
+"id": "lg-sunkoshimunsindhuli",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/sunkoshi%20logo_syzk4iu.png",
+"page": "http://sunkoshimunsindhuli.gov.np/"
+},
+{
+"id": "lg-sunkoshimunsindhupalchowk",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://sunkoshimunsindhupalchowk.gov.np/"
+},
+{
+"id": "lg-suryabinayakmun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Suryabinayak%20Municipality%20Logo_ptwcqug.png",
+"page": "http://www.suryabinayakmun.gov.np/"
+},
+{
+"id": "lg-suryagadhimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://suryagadhimun.gov.np/"
+},
+{
+"id": "lg-tadimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo%20palika_xhll1uj.png",
+"page": "http://tadimun.gov.np/"
+},
+{
+"id": "lg-tajakotmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://tajakotmun.gov.np/"
+},
+{
+"id": "lg-tamakoshimun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/gov%20logo_vxq1nsy.png",
+"page": "http://tamakoshimun.gov.np/"
+},
+{
+"id": "lg-tamankholamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://tamankholamun.gov.np/"
+},
+{
+"id": "lg-tarakeshwormun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal.svg_fwpfvob.png",
+"page": "http://tarakeshwormun.gov.np/"
+},
+{
+"id": "lg-tarakeshwormunnuwakot",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://tarakeshwormunnuwakot.gov.np/"
+},
+{
+"id": "lg-tarakholamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Tarakhola%20RM%20Logo%20Final(1)(1)_7sdos8e.JPG",
+"page": "http://tarakholamun.gov.np/"
+},
+{
+"id": "lg-temalmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://temalmun.gov.np/"
+},
+{
+"id": "lg-thahamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/1280px-Emblem_of_Nepal.svg%20(1)_jvgk5f8.webp",
+"page": "http://thahamun.gov.np/"
+},
+{
+"id": "lg-thakremun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/images_w6qhfht.jpg",
+"page": "http://thakremun.gov.np/"
+},
+{
+"id": "lg-thantikandhmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://thantikandhmun.gov.np/"
+},
+{
+"id": "lg-thasangmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://thasangmun.gov.np/"
+},
+{
+"id": "lg-thulibherimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://www.thulibherimun.gov.np/"
+},
+{
+"id": "lg-thulungdudhkoshimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "https://thulungdudhkoshimun.gov.np/"
+},
+{
+"id": "lg-tilamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://tilamun.gov.np/"
+},
+{
+"id": "lg-tinpatanmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://tinpatanmun.gov.np/"
+},
+{
+"id": "lg-tokhamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/tokha-logo_buk7t4a.png",
+"page": "http://tokhamun.gov.np/"
+},
+{
+"id": "lg-tripurasundarimundhading",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal%20(1)_1kbusf5.png",
+"page": "http://tripurasundarimundhading.gov.np/"
+},
+{
+"id": "lg-tripurasundarimundolpa",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/logo-removebg-preview_tabr5db.png",
+"page": "https://tripurasundarimundolpa.gov.np/"
+},
+{
+"id": "lg-tripurasundarimunsindhupalchowk",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://tripurasundarimunsindhupalchowk.gov.np/"
+},
+{
+"id": "lg-trivenimunrukum",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://trivenimunrukum.gov.np/"
+},
+{
+"id": "lg-trivenimunsalyan",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/triveni%20logo%20new%20photo%20233%20copy%20(1)_ibnriui.png",
+"page": "http://trivenimunsalyan.gov.np/"
+},
+{
+"id": "lg-tumwewamun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://tumwewamun.gov.np/"
+},
+{
+"id": "lg-tyamkemaiyummun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://tyamkemaiyummun.gov.np/"
+},
+{
+"id": "lg-umakundamun",
+"logo": "https://lgwebprimarycdn.gov.np/media/logo/Emblem_of_Nepal%20(1)_slclfhp.png",
+"page": "http://umakundamun.gov.np/"
+},
+{
+"id": "lg-urlabarimun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://urlabarimun.gov.np/"
+},
+{
+"id": "lg-varagungmuktichhetramun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://varagungmuktichhetramun.gov.np/"
+},
+{
+"id": "lg-vyasmun",
+"logo": "https://lgwebprimarycdn.gov.np/static/assets/image/Emblem_of_Nepal.png",
+"page": "http://vyasmun.gov.np/"
+},
+{
+"id": "o-nepaltrust",
+"logo": "https://nepaltrust.gov.np/assets/images/logo-small.png",
+"page": "https://nepaltrust.gov.np/"
+}
+]
