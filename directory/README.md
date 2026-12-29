@@ -4,18 +4,18 @@ An open directory of Nepal government offices by GovTech Nepal: websites, phone 
 
 GovTech Nepal is an independent community project. This is not a Government of Nepal website.
 
-## What is in it (checked 28 Dec 2026)
+## What is in it (checked 28 and 29 Dec 2026)
 
 | Level | Listed | Read live | From an official list | Not confirmed |
 |---|---|---|---|---|
 | Federal government | 25 | 25 | 0 | 0 |
-| Departments, offices and missions abroad | 175 | 59 | 116 | 0 |
+| Departments, offices and missions abroad | 172 | 141 | 31 | 0 |
 | Commissions and constitutional bodies | 18 | 17 | 0 | 1 |
 | Authorities, regulators and services | 23 | 23 | 0 | 0 |
 | Provincial governments | 80 | 77 | 0 | 3 |
 | District offices | 236 | 229 | 7 | 0 |
-| Local governments | 753 | 14 | 739 | 0 |
-| **Total** | **1310** | **444** | **862** | **4** |
+| Local governments | 753 | 36 | 717 | 0 |
+| **Total** | **1307** | **548** | **755** | **4** |
 
 - **Read live**: the office's own site opened on the read date and the contacts were copied from it.
 - **From an official list**: the address, and for many local levels a phone and email, come from an official page that opened: the province portal for provincial ministries, a district office's or district coordination committee's site for that district's offices and local levels, the Bagmati and Koshi lists of local levels, and a ministry's own list or links for departments. The office's own site has not been read yet.
@@ -67,11 +67,17 @@ python3 -m http.server 8000   # then open http://localhost:8000
 - Added in the same pass: the own contact block of 72 district coordination committees (13 of them had no entry or no contact before), the staff pages of 80 area and border administration offices, and the fax line of the district offices that show one.
 - The numbers of each check are in `meta.second_read` in `data/directory.json`; what was read is in `data/research/verify/` and `data/research/aao/`.
 
+## Read on 29 Dec 2026
+
+- 82 more departments, companies, embassies and consulates were read on their own sites, and 22 of the 28 local levels in Kapilvastu, Arghakhanchi and Bajhang that were known by name only. 23 of these records were then compared with the live pages a second time: no stored phone or email was wrong.
+- Taken off the list: the embassy in South Africa and the consulate in San Francisco, which closed, and the Nepal Intermodal Transport Development Board, which was merged into Nepal Transit and Warehousing. `data/changes.json` gives the notice for each.
+- No link is shown for two offices: one listed address now leads to an unrelated site, and one site carries a stranger's message.
+
 ## Not in yet
 
 - Contacts of 4 offices whose sites did not open: Muslim Commission; Office of the Province Head, Karnali Province; Ministry of Industry, Tourism, Forest and Environment, Karnali Province; Ministry of Internal Affairs and Law, Karnali Province.
-- Websites and contacts of 28 local levels in Kapilvastu, Arghakhanchi and Bajhang, listed by name from the district office's page. All 753 local levels are listed, 718 with a phone or email.
-- Contacts of 116 departments, offices and missions abroad whose own sites were not read or did not open. They are listed with their websites.
+- Contacts of 13 local levels, whose official list gives none or whose own site shows a certificate warning. All 753 local levels are listed with a website, 740 with a phone or email.
+- Contacts of 31 departments, offices and missions abroad whose own sites did not open or could not be read safely.
 - Bodies that a ministry names without a website, such as land revenue offices and child correction homes, and the offices under ministries whose sites show no list of their bodies.
 - Karnali's province portal did not open, so the seven Karnali ministries found by search may not be the full set. Contacts of 2 provincial ministries are missing.
 - Contacts of 6 area administration offices whose own sites did not open. The district coordination committees of 5 districts, whose sites answer with an error: Arghakhanchi, Bajhang, Kapilvastu, Rukum West, Sunsari.

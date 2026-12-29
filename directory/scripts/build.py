@@ -347,12 +347,14 @@ def main():
         data = json.load(f)
     meta, offices = data["meta"], data["offices"]
     read_on = nice_date(meta["read_on"])
+    if meta.get("read_from") and meta["read_from"] != meta["read_on"]:
+        read_on = str(int(meta["read_from"][8:])) + " and " + read_on  # both days fall in December 2026
     n_live = sum(1 for o in offices if o["status"] == "live")
     n_listed = sum(1 for o in offices if o["status"] == "listed")
     n_unc = sum(1 for o in offices if o["status"] == "unconfirmed")
     prows = phone_rows(offices)
     n_local = sum(1 for o in offices if o["cat"] == "local")
-    n_local_nosite = sum(1 for o in offices if o["cat"] == "local" and not o["website"])
+    n_local_nocontact = sum(1 for o in offices if o["cat"] == "local" and not o["phones"] and not o["emails"])
     n_off_listed = sum(1 for o in offices if o["cat"] == "office" and o["status"] != "live")
     n_area_closed = sum(1 for o in offices if o["cat"] == "district" and o["group"] != "District Coordination Committee" and o["status"] != "live")
     _dcc = {o["district"]: o for o in offices if o["group"] == "District Coordination Committee"}
@@ -479,8 +481,8 @@ def main():
   <p>Ministry names follow the national portal, nepal.gov.np, as read on {read_on}. District offices follow the Ministry of Home Affairs list, and each was read on its own staff page. Entries marked <b>From official list</b> come from an official page named on the card: a district office, a province or a ministry.</p></div>
   <div><h2>What is not in yet</h2>
   <ul class="todo"><li>Contacts of the {n_unc} offices whose sites did not open: {unc_names}.</li>
-  <li>Websites and contacts of {n_local_nosite} local levels in Kapilvastu, Arghakhanchi and Bajhang. Their district coordination committee lists did not open, so they are listed by name from the district office's page. All 753 local levels are listed, {n_local_contact} with a phone or email.</li>
-  <li>Contacts of {n_off_listed} departments, offices and missions abroad whose own sites were not read or did not open. They are listed with their websites.</li>
+  <li>Contacts of {n_local_nocontact} local levels, whose official list gives none or whose own site shows a certificate warning. All 753 local levels are listed with a website, {n_local_contact} with a phone or email.</li>
+  <li>Contacts of {n_off_listed} departments, offices and missions abroad whose own sites did not open or could not be read safely.</li>
   <li>Bodies that a ministry names on its list without a website, such as land revenue offices and child correction homes, and the offices under the ministries whose sites show no list of their bodies.</li>
   <li>Karnali's province portal did not open, so the seven Karnali ministries found by search may not be the full set.</li>
   <li>Contacts of {n_area_closed} area administration offices whose own sites did not open. The district coordination committees of Sunsari, Kapilvastu, Arghakhanchi, Rukum West and Bajhang, whose sites answer with an error.</li></ul>

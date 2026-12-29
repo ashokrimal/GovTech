@@ -1,5 +1,5 @@
 {
- "read_on": "2026-12-28",
+ "read_on": "2026-12-29",
  "changes": [
   {
    "id": "daoramechhap",
@@ -90,6 +90,48 @@
    "kind": "renamed",
    "detail": "The ministry's list still calls it प्लाण्ट क्वारेन्टिन एवं विषादी व्यवस्थापन केन्द्र; the office's own site names it राष्ट्रिय प्लाण्ट क्वारेन्टाइन तथा बायोसेक्युरिटी केन्द्र, which is shown.",
    "seen_on": "https://npponepal.gov.np/"
+  },
+  {
+   "id": "o-hetaudacement",
+   "kind": "link removed",
+   "detail": "The address on the ministry's list now leads to an unrelated site, so no link is shown.",
+   "seen_on": "https://moics.gov.np/pages/1152311696/"
+  },
+  {
+   "id": "o-monastery",
+   "kind": "link removed",
+   "detail": "The office's site carried a stranger's message on 29 December 2026, so no link or contact is shown until it is repaired.",
+   "seen_on": "https://tourism.gov.np/pages/development-committees/"
+  },
+  {
+   "id": "o-nepaltransit",
+   "kind": "merged",
+   "detail": "The Nepal Intermodal Transport Development Board was merged into Nepal Transit and Warehousing by a government decision of 2083/4/20, says its own notice of 22 Asoj 2083. Its separate record (o-nitdb) is gone.",
+   "seen_on": "https://nitdb.gov.np/content/115/regarding-the-merger/"
+  },
+  {
+   "id": "o-za-nepalembassy",
+   "kind": "closed",
+   "detail": "Embassy of Nepal, South Africa: its own notice of 20 Saun 2083 says all services stop from 31 August 2026 as the embassy closes. The record is taken off the list.",
+   "seen_on": "https://za.nepalembassy.gov.np/content/20/notice-regarding-discontinuance-of-service/"
+  },
+  {
+   "id": "o-sf-nepalconsulate",
+   "kind": "closed",
+   "detail": "Consulate General of Nepal, San Francisco: its own notice is titled \"Notice on permanent closure of the Services of the Consulate General\" and its address no longer opens. The record is taken off the list.",
+   "seen_on": "https://sf.nepalconsulate.gov.np/content/58/notice-regarding-closure-of-consulate-general-services/"
+  },
+  {
+   "id": "o-iedi",
+   "kind": "moved",
+   "detail": "The older address says the official site has moved to iedi.gov.np, which is shown.",
+   "seen_on": "https://iedi.gov.np/"
+  },
+  {
+   "id": "o-spc",
+   "kind": "renamed",
+   "detail": "The ministry's list still calls it सुरक्षण मुद्रण विकास समिति; the office's own site names it सुरक्षण मुद्रण केन्द्र, which is shown.",
+   "seen_on": "https://www.spc.gov.np/"
   }
  ]
 }
