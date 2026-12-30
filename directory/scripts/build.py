@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SITE = "https://govtechnepal.github.io/ne"  # the landing page address NB gave on 28 Dec 2026
+SITE = "https://govtechnepal.com"  # the project home page
 GITHUB = "https://github.com/nirajbhusal/GovTech"
 DEV = str.maketrans("०१२३४५६७८९", "0123456789")
 E = lambda s: html.escape(s or "", quote=True)
@@ -425,8 +425,9 @@ def render(units):
 <title>{"Government offices in the districts of Nepal · GovTech Nepal" if units else TITLE}</title>
 {SEARCH_META}<meta name="description" content="{E(desc)}">
 <meta property="og:site_name" content="GovTech Nepal"><meta property="og:title" content="Nepal Government Directory"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
-<meta property="og:image" content="https://nirajbhusal.github.io/GovTech/directory/assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="GovTech Nepal: Government directory of Nepal"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://govtechnepal.com/directory/assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="GovTech Nepal: Government directory of Nepal"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1530">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self'">
 <link rel="icon" href="assets/mark.svg?v=p1" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Mukta-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="directory.css?v=p1">
@@ -437,7 +438,8 @@ def render(units):
 <a class="skip" href="#find">Skip to the directory</a>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="{SITE}/" aria-label="GovTech Nepal, home">{LOGO}</a>
-  <div class="tools"><a class="lnk" href="#about">How it was made</a><a class="lnk" href="#data">Data</a>
+  <div class="tools"><nav class="nav-links"><a class="lnk" href="#about">How it was made</a><a class="lnk" href="#data">Data</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">&#9776;</button>
   <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode" title="Toggle dark mode">{ICON["moon"]}</button></div>
 </div></header>
 
@@ -530,7 +532,7 @@ def render(units):
 <footer class="foot"><div class="wrap fbar">
   <a class="brand sm" href="{SITE}/" aria-label="GovTech Nepal">{LOGO}</a>
   <p>GovTech Nepal <span class="sep">|</span> Niraj Bhusal</p>
-  <p class="muted">Checked {read_on}. Open-source technology for public service.</p>
+  <p class="muted">Checked {read_on}. Open-source technology for public service. <a href="https://github.com/nirajbhusal/GovTech/graphs/contributors" rel="noopener" target="_blank">Contributors</a></p>
 </div></footer>
 <script src="directory.js" defer></script>{POLL_JS}
 </body>

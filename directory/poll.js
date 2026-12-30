@@ -19,7 +19,12 @@
       if (seen !== opts.length) throw new Error('some options were not found');
       opts.forEach(function (li) {
         var n = by[li.getAttribute('data-issue')];
-        li.querySelector('.pcount').innerHTML = n + '<small>' + (n === 1 ? 'vote' : 'votes') + '</small>';
+        var countEl = li.querySelector('.pcount');
+        countEl.textContent = '';
+        countEl.appendChild(document.createTextNode(n));
+        var small = document.createElement('small');
+        small.textContent = (n === 1 ? 'vote' : 'votes');
+        countEl.appendChild(small);
         li.querySelector('.pbar i').style.width = (total ? Math.round(100 * n / total) : 0) + '%';
       });
       poll.classList.add('loaded');
