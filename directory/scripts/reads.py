@@ -2,10 +2,11 @@
 
 data/research/local/read-2026-12-29.jsonl        one line per office whose own website was read
 data/research/local/read-2026-12-30.jsonl        offices read again after a visitor sent a correction; this reading replaces the earlier one
+data/research/local/english-names.csv            English names of local levels whose site shows none, from official lists
 data/research/local/not-opened-2026-12-29.jsonl  the ones that did not open, with the reason
 The office's own site wins over the list. What the site does not show stays from the list, and the card says so.
 """
-import json, os, re
+import csv, json, os, re
 import units
 
 R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "research", "local")
@@ -127,7 +128,7 @@ def apply(by, changes, base, area_of, tel_href):
         if "गाउँपालिका" in o["name_ne"] and "municipality" in en.lower() and "rural" not in en.lower():
             en = re.sub(r"Municipality", "Rural Municipality", en, flags=re.I)  # the site's English title drops the word
         if o["name_en_source"] == "translation" and re.fullmatch(r"[A-Za-z .,'()-]{6,70}", en) and re.search(r"municipality|metropolitan|palika|office|trust", en, re.I):
-            o["name_en"], o["name_en_source"] = en.strip(" ,") + (", " + o["district"] if o["cat"] == "local" and o["district"] and o["district"].lower() not in en.lower() else ""), "site"
+            o["name_en"], o["name_en_source"] = en.strip(" ,") + (", " + o["district"] if o["cat"] == "local" and o["district"] and "etropolitan" not in o["group"] and not re.search(r"\b" + o["district"] + r"\b", en, re.I) else ""), "site"
         o["name_en"] = re.sub(r"\b(\w+) \1\b", r"\1", o["name_en"])  # "Gaunpalika Gaunpalika"
         note = note.replace("comes from the parent office's list", "comes from the official list").replace("come from the parent office's list", "come from the official list")
         o["note"] = (n["note"] + " " + note).strip()
@@ -136,6 +137,14 @@ def apply(by, changes, base, area_of, tel_href):
         o = by.get(f["key"])
         if o and f["key"] not in again and o["status"] != "live" and "29 December" not in o["note"] and "certificate warning" not in o["note"]:
             o["note"] = (o["note"] + " " + WHY[f["why"]]).strip()
+    # a local level without an English name of its own: the federal affairs ministry's list, matched by Nepali name, kind and district
+    with open(os.path.join(R, "english-names.csv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            o = by.get(r["id"])
+            if o and o["name_en_source"] == "translation":
+                if (o["name_ne"], o["district"], o["group"]) != (r["name_ne"], r["district"], r["kind"]):
+                    raise SystemExit(f"english-names.csv no longer fits {o['id']}: {o['name_ne']}, {o['district']}, {o['group']}")
+                o["name_en"], o["name_en_source"] = r["name_en"] + ("" if "etropolitan" in o["group"] or re.search(r"\b" + o["district"] + r"\b", r["name_en"]) else ", " + o["district"]), "list"
     for oid, en in (("o-dofe", "Department of Foreign Employment"), ("o-fmtc", "Food Management and Trading Company Limited")):
         if oid in by:
             by[oid]["name_en"] = en  # the site's own title has a slip, or is all in capitals

@@ -13,7 +13,7 @@ Rules kept here on purpose:
 - status: "live"   = the office's own site opened and was read on READ_ON
           "listed" = the address, and sometimes a phone and email, come from an official page that opened (named in found_via); the office's own site was not opened
           "unconfirmed" = the address comes from a web search only; the site did not open from our reader, so no contact is shown
-- English names: taken from the site when it shows one (name_en_source "site"); otherwise an unofficial translation ("translation").
+- English names: taken from the site when it shows one (name_en_source "site"); otherwise from an official list ("list", local levels) or an unofficial translation ("translation").
 """
 import csv, glob, json, os, re, sys
 

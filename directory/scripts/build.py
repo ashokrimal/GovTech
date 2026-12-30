@@ -140,6 +140,18 @@ def check_dial(page, offices):
         raise SystemExit(f"numbers to tap that are not whole: {bad[:8]} {abroad[:5]}")
 
 
+def check_names(offices):
+    """Stops the build when a local level has no English name of its own, only its kind and district."""
+    bare = [o["id"] for o in offices if o["cat"] == "local" and (not o["name_en"] or re.search(r" in .* district$|\(city government\)", o["name_en"]))]
+    seen = {}
+    for o in offices:
+        if o["cat"] == "local":
+            seen.setdefault((o["name_en"].lower(), o["district"]), []).append(o["id"])
+    twice = [v for v in seen.values() if len(v) > 1]
+    if bare or twice:
+        raise SystemExit(f"local levels without a name of their own: {bare[:8]} {twice[:5]}")
+
+
 def check_heads(page, offices):
     """Stops the build when a card calls anyone a Chief District Officer whose own post does not say so."""
     tags = re.findall(r'<span class="tag t-(\w+)">([^<]*)</span>(?=(?:<span class="tag[^>]*>[^<]*</span>)*<span class="aw">([^<]*)</span>)', page)
@@ -192,7 +204,7 @@ def viber_text(v):
 
 def card(o, read_on):
     st_label, st_icon = STATUS[st(o)]
-    tr = "" if o["name_en_source"] == "site" or not o["name_en"] else '<abbr class="tr" title="Unofficial English translation. The office\'s site shows no English name.">*</abbr>'
+    tr = "" if o["name_en_source"] in ("site", "list") or not o["name_en"] else '<abbr class="tr" title="Unofficial English translation. The office\'s site shows no English name.">*</abbr>'
     parts = []
     w = safe_href(o["website"])
     if w:
@@ -406,6 +418,7 @@ def render(units):
     read_on = nice_date(meta["read_on"])
     if meta.get("read_from") and meta["read_from"] != meta["read_on"]:
         read_on = str(int(meta["read_from"][8:])) + " to " + read_on  # all days fall in December 2026
+    n_en_list = sum(1 for o in offices if o["name_en_source"] == "list")
     n_live = sum(1 for o in offices if o["matched"])
     n_listed = sum(1 for o in offices if o["status"] == "listed" or (o["status"] == "live" and not o["matched"]))
     n_unc = sum(1 for o in offices if o["status"] == "unconfirmed")
@@ -536,7 +549,7 @@ def render(units):
 <section class="about" id="about"><div class="wrap cols">
   <div><h2>How this directory was made</h2>
   <p>Each contact was copied from the office's own website where it opened, and otherwise from the official list named on the card. Nothing was filled in from memory or from unofficial directories. Where an office's site did not open, the office is still listed, marked <b>Not confirmed</b>, and shows no contact.</p>
-  <p>Names in Nepali are as the office writes them. An English name with a star is our own translation, because the office's site shows none.</p>
+  <p>Names in Nepali are as the office writes them. An English name with a star is our own translation, because the office's site shows none. {n_en_list} local levels whose sites show none carry the English name from the federal affairs ministry's list of local levels.</p>
   <p>Offices of ministries and departments in the districts come from the parent body's own list, named on each card. Where the office has its own site or page and it opened, its contacts were read there, and the card says so.</p>
   <p>Ministry names follow the national portal, nepal.gov.np, as read on {read_on}. District offices follow the Ministry of Home Affairs list, and each was read on its own staff page. Entries marked <b>From official list</b> come from an official page named on the card: a district office, a province or a ministry.</p></div>
   <div><h2>What is not in yet</h2>
@@ -568,6 +581,7 @@ def render(units):
     out = os.path.join(ROOT, "preview.html" if INLINE_ICONS else ("artifact.html" if ARTIFACT else ("district-offices.html" if units else "index.html")))
     check_heads(page, offices)
     check_dial(page, offices)
+    check_names(offices)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
     print("wrote", out, len(page), "bytes;", len(offices), "offices;", len(prows), "phone rows")
