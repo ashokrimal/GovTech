@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Nepal Government Directory",
-  "read_on": "2026-12-29",
+  "read_on": "2026-12-30",
   "read_from": "2026-12-28",
   "groups": {
    "Customs Office": [
@@ -198,8 +198,8 @@
    },
    "local": {
     "total": 753,
-    "live": 630,
-    "listed": 123,
+    "live": 632,
+    "listed": 121,
     "unconfirmed": 0
    },
    "office": {
@@ -210,7 +210,7 @@
    }
   },
   "total": 3317,
-  "people": 4324,
+  "people": 4329,
   "second_read": {
    "district_offices": {
     "pages": 77,
@@ -270,7 +270,7 @@
    "read_on",
    "share_text"
   ],
-  "numbers": 7904,
+  "numbers": 7907,
   "method": "Contacts come from the office's own website where it opened on the read date, and otherwise from an official list named with the entry. An office is matched when its own site was read and nothing on its card comes from a list."
  },
  "offices": [
@@ -16156,7 +16156,7 @@
     {
      "label": "",
      "number": "०१-६२०१०२",
-     "tel": "01620102"
+     "tel": ""
     }
    ],
    "fax": "",
@@ -17547,7 +17547,7 @@
     {
      "label": "सम्पर्क नं.",
      "number": "००९७७-०७१-५७०१५९",
-     "tel": ""
+     "tel": "+97771570159"
     },
     {
      "label": "प्रमुख जिल्ला अधिकारी",
@@ -21541,7 +21541,7 @@
     {
      "label": "नागरिकता अभिलेख/नागरिकता प्रतिलिपि शाखा",
      "number": "०९५५१३३",
-     "tel": "0955133"
+     "tel": ""
     }
    ],
    "fax": "",
@@ -22468,19 +22468,19 @@
    "cat": "local",
    "group": "Metropolitan city",
    "name_ne": "भरतपुर महानगरपालिका",
-   "name_en": "Bharatpur (city government)",
-   "name_en_source": "translation",
+   "name_en": "Bharatpur Metropolitan City, Chitwan",
+   "name_en_source": "site",
    "province": "Bagmati",
    "district": "Chitwan",
-   "website": "http://bharatpurmun.gov.np/",
-   "status": "listed",
+   "website": "https://bharatpur.gov.np/",
+   "status": "live",
    "found_via": "listed on https://ocmcm.bagamati.gov.np/pages/local-level-details/",
-   "address": "",
+   "address": "नगर कार्यपालिकाको कार्यालय, भरतपुर, चितवन, बागमती प्रदेश, नेपाल",
    "phones": [
     {
      "label": "",
-     "number": "056-525879",
-     "tel": "056525879"
+     "number": "०५६-५१०१६७",
+     "tel": "056510167"
     }
    ],
    "fax": "",
@@ -22488,24 +22488,69 @@
    "emails": [
     {
      "label": "",
-     "email": "bmc@ntc.net.np"
+     "email": "info@bharatpurmun.gov.np"
     }
    ],
-   "people": [],
-   "complaints": [],
+   "people": [
+    {
+     "roles": [
+      "office_head"
+     ],
+     "role_as_written": "प्रमुख प्रशासकीय अधिकृत",
+     "name": "बीरेन्द्रदेव भारती",
+     "title": "",
+     "phone": "",
+     "tel": "",
+     "email": "info@bharatpurmun.gov.np"
+    },
+    {
+     "roles": [
+      "information_officer"
+     ],
+     "role_as_written": "सूचना अधिकारी",
+     "name": "मेनका पण्डित",
+     "title": "",
+     "phone": "9855092201",
+     "tel": "9855092201",
+     "email": "info@bharatpurmun.gov.np"
+    },
+    {
+     "roles": [
+      "grievance_officer"
+     ],
+     "role_as_written": "गुनासो सुन्ने अधिकारी",
+     "name": "राजन सापकोटा",
+     "title": "",
+     "phone": "9845088325",
+     "tel": "9845088325",
+     "email": "gunaso@bharatpurmun.gov.np"
+    }
+   ],
+   "complaints": [
+    {
+     "label": "गुनासो दर्ता",
+     "url": "https://bharatpur.gov.np/feedback/complaints",
+     "phone": "",
+     "email": ""
+    }
+   ],
    "whatsapp": "",
    "viber": "",
-   "social": {},
-   "latest_date_seen": "",
+   "social": {
+    "facebook": "https://www.facebook.com/Bharatpurmetro/",
+    "x": "https://x.com/Bharatpurmetro",
+    "youtube": "https://www.youtube.com/@bharatpurmetro"
+   },
+   "latest_date_seen": "१४ पुष, २०८३",
    "sources": [
-    "https://ocmcm.bagamati.gov.np/pages/local-level-details/"
+    "https://bharatpur.gov.np/"
    ],
-   "read_on": "2026-12-28",
-   "note": "The office's site did not open on 29 December 2026.",
-   "keywords": "",
-   "matched": false,
-   "formerly": [],
-   "second_read": false
+   "read_on": "2026-12-30",
+   "note": "",
+   "keywords": "भरतपुर महानगरपालिका Bharatpur Metropolitan City",
+   "second_read": true,
+   "matched": true,
+   "formerly": []
   },
   {
    "id": "biratnagar",
@@ -29264,14 +29309,14 @@
    "cat": "local",
    "group": "Municipality",
    "name_ne": "गाेकर्णेश्वर नगरपालिका",
-   "name_en": "Municipality in Kathmandu district",
-   "name_en_source": "translation",
+   "name_en": "Gokarneshwor Nagarpalika, Kathmandu",
+   "name_en_source": "site",
    "province": "Bagmati",
    "district": "Kathmandu",
-   "website": "http://gokarneshwormun.gov.np/ne",
-   "status": "listed",
+   "website": "https://gokarneshwormun.gov.np/",
+   "status": "live",
    "found_via": "listed on https://ocmcm.bagamati.gov.np/pages/local-level-details/",
-   "address": "",
+   "address": "बेसिगाउँ-८, जोरपाटी",
    "phones": [
     {
      "label": "",
@@ -29284,24 +29329,47 @@
    "emails": [
     {
      "label": "",
+     "email": "info@gokarneshwormun.gov.np"
+    },
+    {
+     "label": "",
      "email": "gokarneshwormun@gmail.com"
     }
    ],
-   "people": [],
-   "complaints": [],
+   "people": [
+    {
+     "roles": [
+      "office_head"
+     ],
+     "role_as_written": "प्र.प्र.अ.",
+     "name": "नेव बहादुर वली",
+     "title": "",
+     "phone": "",
+     "tel": "",
+     "email": ""
+    }
+   ],
+   "complaints": [
+    {
+     "label": "गुनासो दर्ता",
+     "url": "https://gokarneshwormun.gov.np/feedback/complaints",
+     "phone": "",
+     "email": ""
+    }
+   ],
    "whatsapp": "",
    "viber": "",
    "social": {},
-   "latest_date_seen": "",
+   "latest_date_seen": "१४ पुष, २०८३, १५:४२ बजे",
    "sources": [
-    "https://ocmcm.bagamati.gov.np/pages/local-level-details/"
+    "https://gokarneshwormun.gov.np/"
    ],
-   "read_on": "2026-12-28",
-   "note": "The address on the official list showed an error page on 29 December 2026.",
-   "keywords": "",
+   "read_on": "2026-12-30",
+   "note": "The phone on this card comes from the official list.",
+   "keywords": "गोकर्णेश्वर नगरपालिका Gokarneshwor Nagarpalika",
+   "second_read": true,
    "matched": false,
-   "formerly": [],
-   "second_read": false
+   "formerly": []
   },
   {
    "id": "lg-kirtipurmun",
@@ -32696,6 +32764,17 @@
     },
     {
      "roles": [
+      "spokesperson"
+     ],
+     "role_as_written": "प्रवक्ता",
+     "name": "लालकृष्ण शर्मा",
+     "title": "",
+     "phone": "9857620528",
+     "tel": "9857620528",
+     "email": "spokesperson@kushmamun.gov.np"
+    },
+    {
+     "roles": [
       "information_officer"
      ],
      "role_as_written": "सुचना अधिकारी",
@@ -32735,7 +32814,7 @@
    "sources": [
     "http://www.kushmamun.gov.np/"
    ],
-   "read_on": "2026-12-29",
+   "read_on": "2026-12-30",
    "note": "",
    "keywords": "कुश्मा नगरपालिका Kushma Municipality",
    "second_read": true,
@@ -40629,7 +40708,7 @@
     {
      "label": "टोल फ्रि नम्बर",
      "number": "१८१० ५०००० १६३",
-     "tel": "181050000163"
+     "tel": ""
     }
    ],
    "emails": [
@@ -50991,7 +51070,7 @@
     {
      "label": "",
      "number": "०२७-५२०००५२",
-     "tel": "0275200052"
+     "tel": ""
     }
    ],
    "fax": "",
@@ -52229,12 +52308,12 @@
     {
      "label": "",
      "number": "+977-560044",
-     "tel": "+977560044"
+     "tel": ""
     },
     {
      "label": "",
      "number": "+977-560666",
-     "tel": "+977560666"
+     "tel": ""
     }
    ],
    "fax": "",
@@ -78188,7 +78267,7 @@
     {
      "label": "",
      "number": "095-52171",
-     "tel": "09552171"
+     "tel": ""
     }
    ],
    "fax": "",
@@ -82097,7 +82176,7 @@
     {
      "label": "",
      "number": "1065321795",
-     "tel": "1065321795"
+     "tel": ""
     }
    ],
    "fax": "",
@@ -82235,7 +82314,7 @@
      "name": "रितेश शाह",
      "title": "द्वितीय सचिव/ सूचना अधिकारी",
      "phone": "01031919338",
-     "tel": "01031919338",
+     "tel": "",
      "email": "ritesh.shah@mofa.gov.np"
     }
    ],
@@ -82394,7 +82473,7 @@
     {
      "label": "General",
      "number": "011-23476200",
-     "tel": "01123476200"
+     "tel": ""
     },
     {
      "label": "",
@@ -82419,7 +82498,7 @@
      "name": "Mr. Ambika Joshi",
      "title": "Minister Counsellor - Spokesperson",
      "phone": "01123476215",
-     "tel": "01123476215",
+     "tel": "",
      "email": "consularnepalembassy@gmail.com"
     },
     {
@@ -82489,7 +82568,7 @@
      "name": "Mr. Om Kumar Bhandari",
      "title": "Chargé d’Affaires a.i. / Counsellor",
      "phone": "035100111",
-     "tel": "035100111",
+     "tel": "",
      "email": "telaviv@nepalembassyil.com"
     }
    ],
@@ -82548,7 +82627,7 @@
      "name": "Mr. Biswash Bhatta",
      "title": "First Secretary/Information Officer",
      "phone": "080-61499754",
-     "tel": "08061499754",
+     "tel": "",
      "email": "eontokyo@mofa.gov.np"
     }
    ],
@@ -82900,7 +82979,7 @@
     {
      "label": "Office",
      "number": "+92-51-2610317-18",
-     "tel": "+9251261031718"
+     "tel": "+92512610317"
     }
    ],
    "fax": "",
@@ -83463,7 +83542,7 @@
      "name": "श्री विपिन दुवाडी",
      "title": "कार्यवाहक राजदूत",
      "phone": "020 7229 1594",
-     "tel": "02072291594",
+     "tel": "",
      "email": "eon@nepembassy.org.uk"
     },
     {
@@ -83963,7 +84042,7 @@
      "name": "Saroj Bhattarai",
      "title": "Consul",
      "phone": "13310884880",
-     "tel": "13310884880",
+     "tel": "",
      "email": "cgnguangzhou@mofa.gov.np"
     }
    ],
@@ -84100,7 +84179,7 @@
      "name": "Yagya Raj Poudyal",
      "title": "Deputy Consul General",
      "phone": "0531254099",
-     "tel": "0531254099",
+     "tel": "",
      "email": "dcg@cgnjeddah.com"
     }
    ],
@@ -84229,7 +84308,7 @@
      "name": "लक्ष्मीप्रसाद निरौला",
      "title": "महावाणिज्यदूत",
      "phone": "13908996945",
-     "tel": "13908996945",
+     "tel": "",
      "email": "niraulalaxmi766@gmail.com"
     }
    ],
@@ -84286,7 +84365,7 @@
      "name": "दधिराम भण्डारी",
      "title": "महावाणिज्यदूत",
      "phone": "914-447-8548",
-     "tel": "9144478548",
+     "tel": "",
      "email": "cgnnewyork@mofa.gov.np"
     },
     {
@@ -84308,7 +84387,7 @@
      "name": "प्रेम बहादुर बुढथापा",
      "title": "वाणिज्यदूत",
      "phone": "917 723 0005",
-     "tel": "9177230005",
+     "tel": "",
      "email": "cgnnewyork@mofa.gov.np"
     }
    ],
@@ -84351,7 +84430,7 @@
     {
      "label": "महानिर्देशक",
      "number": "+९७७ ५३६१७१२",
-     "tel": "+9775361712"
+     "tel": ""
     },
     {
      "label": "हेलो हेल्थ - स्वास्थ्य सेवा विभाग सँग सम्बन्धित कुनै गुनासो, सल्लाह सुझाव भएमा",
@@ -87715,7 +87794,7 @@
     {
      "label": "टोल फ्री नं.",
      "number": "1660013544",
-     "tel": "1660013544"
+     "tel": ""
     }
    ],
    "emails": [
@@ -88111,7 +88190,7 @@
     {
      "label": "ctrc.gov.np",
      "number": "+९७७- ४११५६७८",
-     "tel": "+9774115678"
+     "tel": ""
     },
     {
      "label": "ctrc.gov.np",
@@ -92685,7 +92764,7 @@
     {
      "label": "",
      "number": "०६८-४१०९९",
-     "tel": "06841099"
+     "tel": ""
     }
    ],
    "fax": "०६८-४१००९९",
@@ -97045,7 +97124,7 @@
     {
      "label": "",
      "number": "२४७",
-     "tel": "247"
+     "tel": ""
     }
    ],
    "fax": "",
@@ -100195,7 +100274,7 @@
     {
      "label": "",
      "number": "०१-४११७१९२-१९९",
-     "tel": "014117192199"
+     "tel": "014117192"
     }
    ],
    "fax": "",
@@ -105497,7 +105576,7 @@
     {
      "label": "",
      "number": "०१-५६०११०",
-     "tel": "01560110"
+     "tel": ""
     }
    ],
    "fax": "",
@@ -193192,7 +193271,7 @@
     {
      "label": "टोल फ्री नं.",
      "number": "1810500019",
-     "tel": "1810500019"
+     "tel": ""
     }
    ],
    "emails": [
@@ -208747,7 +208826,7 @@
     {
      "label": "",
      "number": "082591175-76",
-     "tel": "08259117576"
+     "tel": "082591175"
     },
     {
      "label": "NHRC Hotline",
@@ -208828,7 +208907,7 @@
     {
      "label": "",
      "number": "00977-91-525621",
-     "tel": "0097791525621"
+     "tel": "+97791525621"
     },
     {
      "label": "",

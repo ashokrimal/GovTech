@@ -130,6 +130,16 @@ def role_label(role, post):
     return CDO if role == "office_head" and CDO_POST.match(post or "") else ROLE[role][0]
 
 
+def check_dial(page, offices):
+    """Stops the build when a number to tap is not one whole number: it would ring somewhere else."""
+    ok = re.compile(r"\+977([1-9]\d{7}|9[678]\d{8})|\+(?!977)\d{9,13}|0[1-9]\d{7}|9[678]\d{8}|1(66|80|81)0\d{7}|16180[1-9]\d{7}|\d{3,5}")
+    bad = sorted({t for t in re.findall(r'href="tel:([^"]*)"', page) if not ok.fullmatch(t)})
+    abroad = [(o["id"], p["tel"]) for o in offices if re.search("nepalembassy|nepalconsulate|nepalmission", o["id"])
+              for p in o["phones"] + o["toll_free"] + o["people"] if p["tel"] and not p["tel"].startswith("+")]
+    if bad or abroad:
+        raise SystemExit(f"numbers to tap that are not whole: {bad[:8]} {abroad[:5]}")
+
+
 def check_heads(page, offices):
     """Stops the build when a card calls anyone a Chief District Officer whose own post does not say so."""
     tags = re.findall(r'<span class="tag t-(\w+)">([^<]*)</span>(?=(?:<span class="tag[^>]*>[^<]*</span>)*<span class="aw">([^<]*)</span>)', page)
@@ -395,7 +405,7 @@ def render(units):
                 ICON[slug[k]] = ICON["district"]
     read_on = nice_date(meta["read_on"])
     if meta.get("read_from") and meta["read_from"] != meta["read_on"]:
-        read_on = str(int(meta["read_from"][8:])) + " and " + read_on  # both days fall in December 2026
+        read_on = str(int(meta["read_from"][8:])) + " to " + read_on  # all days fall in December 2026
     n_live = sum(1 for o in offices if o["matched"])
     n_listed = sum(1 for o in offices if o["status"] == "listed" or (o["status"] == "live" and not o["matched"]))
     n_unc = sum(1 for o in offices if o["status"] == "unconfirmed")
@@ -557,6 +567,7 @@ def render(units):
 '''
     out = os.path.join(ROOT, "preview.html" if INLINE_ICONS else ("artifact.html" if ARTIFACT else ("district-offices.html" if units else "index.html")))
     check_heads(page, offices)
+    check_dial(page, offices)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
     print("wrote", out, len(page), "bytes;", len(offices), "offices;", len(prows), "phone rows")

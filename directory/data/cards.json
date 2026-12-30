@@ -1,5 +1,5 @@
 {
-"read_on": "2026-12-29",
+"read_on": "2026-12-30",
 "format": [
 "id",
 "category",
@@ -11760,23 +11760,23 @@
 "id": "bharatpur",
 "category": "local",
 "name": "भरतपुर महानगरपालिका",
-"name_en": "Bharatpur (city government)",
+"name_en": "Bharatpur Metropolitan City, Chitwan",
 "kind": "Metropolitan city",
-"location": "Chitwan, Bagmati Province",
-"location_from": "list",
+"location": "नगर कार्यपालिकाको कार्यालय, भरतपुर, चितवन, बागमती प्रदेश, नेपाल",
+"location_from": "site",
 "district": "Chitwan",
 "province": "Bagmati",
-"phone": "056-525879",
+"phone": "०५६-५१०१६७",
 "toll_free": "",
 "fax": "",
 "whatsapp": "",
-"email": "bmc@ntc.net.np",
-"website": "http://bharatpurmun.gov.np/",
+"email": "info@bharatpurmun.gov.np",
+"website": "https://bharatpur.gov.np/",
 "office_head": {
-"name": "",
-"title": "",
+"name": "बीरेन्द्रदेव भारती",
+"title": "प्रमुख प्रशासकीय अधिकृत",
 "phone": "",
-"email": ""
+"email": "info@bharatpurmun.gov.np"
 },
 "spokesperson": {
 "name": "",
@@ -11785,22 +11785,22 @@
 "email": ""
 },
 "information_officer": {
-"name": "",
-"title": "",
-"phone": "",
-"email": ""
+"name": "मेनका पण्डित",
+"title": "सूचना अधिकारी",
+"phone": "9855092201",
+"email": "info@bharatpurmun.gov.np"
 },
 "grievance": {
-"name": "",
-"title": "",
-"phone": "",
-"email": "",
-"url": ""
+"name": "राजन सापकोटा",
+"title": "गुनासो सुन्ने अधिकारी",
+"phone": "9845088325",
+"email": "gunaso@bharatpurmun.gov.np",
+"url": "https://bharatpur.gov.np/feedback/complaints"
 },
-"status": "listed",
-"source": "https://ocmcm.bagamati.gov.np/pages/local-level-details/",
-"read_on": "2026-12-28",
-"share_text": "भरतपुर महानगरपालिका (Bharatpur (city government))\nठेगाना: Chitwan, Bagmati Province\nफोन: 056-525879\nइमेल: bmc@ntc.net.np\nवेबसाइट: http://bharatpurmun.gov.np/\nस्रोत: आधिकारिक सूची, २०२६-१२-२८ मा पढिएको। GovTech Nepal निर्देशिका"
+"status": "live",
+"source": "https://bharatpur.gov.np/",
+"read_on": "2026-12-30",
+"share_text": "भरतपुर महानगरपालिका (Bharatpur Metropolitan City, Chitwan)\nठेगाना: नगर कार्यपालिकाको कार्यालय, भरतपुर, चितवन, बागमती प्रदेश, नेपाल\nफोन: ०५६-५१०१६७\nइमेल: info@bharatpurmun.gov.np\nवेबसाइट: https://bharatpur.gov.np/\nकार्यालय प्रमुख: बीरेन्द्रदेव भारती, info@bharatpurmun.gov.np\nसूचना अधिकारी: मेनका पण्डित, 9855092201, info@bharatpurmun.gov.np\nगुनासो: राजन सापकोटा, 9845088325, gunaso@bharatpurmun.gov.np, https://bharatpur.gov.np/feedback/complaints\nस्रोत: कार्यालयको आफ्नै वेबसाइट, २०२६-१२-३० मा पढिएको। GovTech Nepal निर्देशिका"
 },
 {
 "id": "biratnagar",
@@ -16130,21 +16130,21 @@
 "id": "lg-gokarneshwormun",
 "category": "local",
 "name": "गाेकर्णेश्वर नगरपालिका",
-"name_en": "Municipality in Kathmandu district",
+"name_en": "Gokarneshwor Nagarpalika, Kathmandu",
 "kind": "Municipality",
-"location": "Kathmandu, Bagmati Province",
-"location_from": "list",
+"location": "बेसिगाउँ-८, जोरपाटी",
+"location_from": "site",
 "district": "Kathmandu",
 "province": "Bagmati",
 "phone": "01-4914114",
 "toll_free": "",
 "fax": "",
 "whatsapp": "",
-"email": "gokarneshwormun@gmail.com",
-"website": "http://gokarneshwormun.gov.np/ne",
+"email": "info@gokarneshwormun.gov.np | gokarneshwormun@gmail.com",
+"website": "https://gokarneshwormun.gov.np/",
 "office_head": {
-"name": "",
-"title": "",
+"name": "नेव बहादुर वली",
+"title": "प्र.प्र.अ.",
 "phone": "",
 "email": ""
 },
@@ -16162,15 +16162,15 @@
 },
 "grievance": {
 "name": "",
-"title": "",
+"title": "गुनासो दर्ता",
 "phone": "",
 "email": "",
-"url": ""
+"url": "https://gokarneshwormun.gov.np/feedback/complaints"
 },
-"status": "listed",
-"source": "https://ocmcm.bagamati.gov.np/pages/local-level-details/",
-"read_on": "2026-12-28",
-"share_text": "गाेकर्णेश्वर नगरपालिका (Municipality in Kathmandu district)\nठेगाना: Kathmandu, Bagmati Province\nफोन: 01-4914114\nइमेल: gokarneshwormun@gmail.com\nवेबसाइट: http://gokarneshwormun.gov.np/ne\nस्रोत: आधिकारिक सूची, २०२६-१२-२८ मा पढिएको। GovTech Nepal निर्देशिका"
+"status": "live",
+"source": "https://gokarneshwormun.gov.np/",
+"read_on": "2026-12-30",
+"share_text": "गाेकर्णेश्वर नगरपालिका (Gokarneshwor Nagarpalika, Kathmandu)\nठेगाना: बेसिगाउँ-८, जोरपाटी\nफोन: 01-4914114\nइमेल: info@gokarneshwormun.gov.np | gokarneshwormun@gmail.com\nवेबसाइट: https://gokarneshwormun.gov.np/\nकार्यालय प्रमुख: नेव बहादुर वली\nगुनासो: https://gokarneshwormun.gov.np/feedback/complaints\nस्रोत: कार्यालयको आफ्नै वेबसाइट, २०२६-१२-३० मा पढिएको। GovTech Nepal निर्देशिका"
 },
 {
 "id": "lg-kirtipurmun",
@@ -18081,10 +18081,10 @@
 "email": "cao@kushmamun.gov.np"
 },
 "spokesperson": {
-"name": "",
-"title": "",
-"phone": "",
-"email": ""
+"name": "लालकृष्ण शर्मा",
+"title": "प्रवक्ता",
+"phone": "9857620528",
+"email": "spokesperson@kushmamun.gov.np"
 },
 "information_officer": {
 "name": "धुर्वराज पौडेल",
@@ -18101,8 +18101,8 @@
 },
 "status": "live",
 "source": "http://www.kushmamun.gov.np/",
-"read_on": "2026-12-29",
-"share_text": "कुश्मा नगरपालिका (Kushma Municipality, Parbat)\nठेगाना: पर्वत जिल्ला, गण्डकी प्रदेश ।\nफोन: 067-420141\nइमेल: kushmamun@gmail.com | info@kushmamun.gov.np\nवेबसाइट: http://www.kushmamun.gov.np/\nकार्यालय प्रमुख: किरण पौडेल, 067420141, cao@kushmamun.gov.np\nसूचना अधिकारी: धुर्वराज पौडेल, 067420141, dhurbarp@gmail.com\nगुनासो: विष्णु प्रसाद तिवारी, 9857620824, info@kushmamun.gov.np, https://www.kushmamun.gov.np/feedback/complaints\nस्रोत: कार्यालयको आफ्नै वेबसाइट, २०२६-१२-२९ मा पढिएको। GovTech Nepal निर्देशिका"
+"read_on": "2026-12-30",
+"share_text": "कुश्मा नगरपालिका (Kushma Municipality, Parbat)\nठेगाना: पर्वत जिल्ला, गण्डकी प्रदेश ।\nफोन: 067-420141\nइमेल: kushmamun@gmail.com | info@kushmamun.gov.np\nवेबसाइट: http://www.kushmamun.gov.np/\nकार्यालय प्रमुख: किरण पौडेल, 067420141, cao@kushmamun.gov.np\nप्रवक्ता: लालकृष्ण शर्मा, 9857620528, spokesperson@kushmamun.gov.np\nसूचना अधिकारी: धुर्वराज पौडेल, 067420141, dhurbarp@gmail.com\nगुनासो: विष्णु प्रसाद तिवारी, 9857620824, info@kushmamun.gov.np, https://www.kushmamun.gov.np/feedback/complaints\nस्रोत: कार्यालयको आफ्नै वेबसाइट, २०२६-१२-३० मा पढिएको। GovTech Nepal निर्देशिका"
 },
 {
 "id": "lg-lamahimun",

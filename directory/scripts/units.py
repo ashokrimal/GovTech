@@ -139,7 +139,7 @@ def role_of(post):
         roles.append("spokesperson")
     if "गुनासो" in post or "नोडल" in post or "grievance" in t or "complaint" in t:
         roles.append("grievance_officer")
-    if re.search(r"कार्यालय प्रमुख|^(का\.?मु\.?|कामू|निमित्त|नि\.?)? ?प्रमुख|प्रम[ुू]ख प्रशा[^ ]*|प्र\.भ\.|chief|office head", post) and "उप" not in post[:3]:
+    if re.search(r"कार्यालय प्रमुख|^(का\.?मु\.?|कामू|निमित्त|नि\.?)? ?प्रमुख|प्रम[ुू]ख प्रशा[^ ]*|^प्र\.प्र\.अ|प्र\.भ\.|chief|office head", post) and "उप" not in post[:3]:
         roles.append("office_head")
     if not roles and re.search("(स्र|श्र)े*(स्|ष्)तेदार|रजिष्?ट्?टा?्?रार|रजिस्ट्रार|रजिष्ट्रार|रजिष्टार|मुख्य न्यायाधिवक्ता|डिभिजन प्रमुख|डिभिजनल वन अधिकृत|Superintending Engineer|सुपरिट|सुपरिन्ट|Superinten|Superitend|निर्देशक|Director|महानिरीक्षक|प्रमुख (?:नापी|उद्योग|कोष)|आयोजना प्रमुख|कारागार प्रशासक|अस्पताल प्रमुख|Joint Secretary|वन अधिकृत", post) and not re.match("उप", post):
         roles.append("other" if re.search("तेदार|रजिष्|रजिस्", post) else "office_head")  # a court's registrar runs its office; the judge heads the court
