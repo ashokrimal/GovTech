@@ -73,6 +73,20 @@
     q.value = ''; prov.value = ''; live.checked = false; setCat('all'); setView('cards'); apply();
   });
 
+  // mobile menu toggle
+  var mb = doc.querySelector('.menu-btn');
+  var tools = doc.querySelector('.tools');
+  if (mb && tools) {
+    mb.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = tools.classList.toggle('open');
+      mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    doc.addEventListener('click', function (e) {
+      if (!tools.contains(e.target)) { tools.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
   // theme button, same storage key as the rest of the site
   var tb = doc.querySelector('.theme-btn');
   if (tb) {
