@@ -135,6 +135,10 @@ def apply(by, changes, base, area_of, tel_href):
     for oid, en in (("o-dofe", "Department of Foreign Employment"), ("o-fmtc", "Food Management and Trading Company Limited")):
         if oid in by:
             by[oid]["name_en"] = en  # the site's own title has a slip, or is all in capitals
+    for oid in ("lg-aathbiskotmun", "iro-large-taxpayers", "iro-medium-taxpayers"):
+        for q in (by[oid]["people"] if oid in by else []):  # a chief tax or education officer under the office's own head
+            if "office_head" in q["roles"] and not re.search("प्रशास|प्रसाश", q["role_as_written"]):
+                q["roles"] = [x for x in q["roles"] if x != "office_head"] or ["grievance_officer"]
     if "hos-tanahun" in by:
         by["hos-tanahun"]["read_on"] = "2026-12-29"  # opened again that day: phone, email and both officers are the same
     for o in by.values():

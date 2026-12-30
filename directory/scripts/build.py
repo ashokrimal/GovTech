@@ -101,7 +101,7 @@ CATS = [
     ("local", "Local", "स्थानीय तह", "Local governments", "All 753 metropolitan cities, municipalities and rural municipalities. More than 600 were read on their own sites. Where a site shows no phone or email, or did not open, the card carries what the official list of the district or province gives, and says so."),
 ]
 CAT_WORDS = {"office": "department office विभाग कार्यालय", "federal": "federal संघ", "commission": "commission आयोग", "authority": "authority regulator प्राधिकरण", "province": "province provincial प्रदेश",
-             "district": "district जिल्ला dao cdo", "local": "local city municipality नगरपालिका स्थानीय"}
+             "district": "district जिल्ला", "local": "local city municipality नगरपालिका स्थानीय"}
 PROVINCES = ["Koshi", "Madhesh", "Bagmati", "Gandaki", "Lumbini", "Karnali", "Sudurpashchim"]
 PROVINCE_NE = {"Koshi": "कोशी", "Madhesh": "मधेश", "Bagmati": "बागमती", "Gandaki": "गण्डकी", "Lumbini": "लुम्बिनी",
                "Karnali": "कर्णाली", "Sudurpashchim": "सुदूरपश्चिम"}
@@ -119,7 +119,26 @@ GROUP_PLURAL = {"Ministry": "Ministries", "Constitutional body": "Constitutional
                 "City (type not confirmed)": "Cities whose site did not open"}
 ROLE = {"spokesperson": ("Spokesperson", "megaphone"), "assistant_spokesperson": ("Assistant spokesperson", "megaphone"),
         "information_officer": ("Information officer", "info"), "grievance_officer": ("Complaints officer", "chat"), "other": ("Focal person", "user"),
-        "office_head": ("Chief District Officer", "user")}
+        "office_head": ("Head of office", "user")}
+# Only a district administration office is headed by a Chief District Officer. The label is used where the post, as the
+# office itself writes it, says exactly that; every other head is "Head of office", with the post as written beside it.
+CDO = "Chief District Officer"
+CDO_POST = re.compile(r"^\s*(प्रमुख जिल्ला अधिकारी|chief district officer)(?![\w\u0900-\u097f])", re.I)
+
+
+def role_label(role, post):
+    return CDO if role == "office_head" and CDO_POST.match(post or "") else ROLE[role][0]
+
+
+def check_heads(page, offices):
+    """Stops the build when a card calls anyone a Chief District Officer whose own post does not say so."""
+    tags = re.findall(r'<span class="tag t-(\w+)">([^<]*)</span>(?=(?:<span class="tag[^>]*>[^<]*</span>)*<span class="aw">([^<]*)</span>)', page)
+    wrong = [t for t in tags if (t[1] == CDO) != (t[0] == "office_head" and bool(CDO_POST.match(html.unescape(t[2]))))]
+    want = sum(1 for o in offices for p in o["people"] for r in p["roles"] if r == "office_head" and CDO_POST.match(p["role_as_written"]))
+    not_dao = [o["id"] for o in offices if not o["id"].startswith("dao") and any(CDO_POST.match(p["role_as_written"]) for p in o["people"])]
+    heads = sum(len(p["roles"]) for o in offices for p in o["people"])
+    if wrong or not_dao or page.count(CDO + "</span>") != want or len(tags) != heads:
+        raise SystemExit(f"office head labels are wrong: {wrong[:5]} {not_dao[:5]} {page.count(CDO + '</span>')} of {want}, {len(tags)} of {heads}")
 SOCIAL = [("facebook", "Facebook"), ("x", "X"), ("youtube", "YouTube"), ("instagram", "Instagram"), ("tiktok", "TikTok"),
           ("linkedin", "LinkedIn"), ("telegram", "Telegram")]
 def st(o):
@@ -205,7 +224,7 @@ def card(o, read_on):
         for p in o["people"]:
             role = next((r for r in p["roles"] if r != "other"), "other")
             label, icon = ROLE[role]
-            tags = "".join(f'<span class="tag t-{r}">{E(ROLE[r][0])}</span>' for r in p["roles"])
+            tags = "".join(f'<span class="tag t-{r}">{E(role_label(r, p["role_as_written"]))}</span>' for r in p["roles"])
             bits = []
             if p["phone"]:
                 bits.append(f'<span>{ICON["phone"]}{tel({"number": p["phone"], "tel": p["tel"]})}</span>')
@@ -246,7 +265,7 @@ def card(o, read_on):
     if o["status"] == "live":
         parts.append(f'<p class="src">Read on the office\'s own site, {nice_date(o["read_on"])}.</p>')
     # extra search words that are not in the card's own text (directory.js searches the card text plus these)
-    blob = " ".join(x for x in [o["group"], o["province"], PROVINCE_NE.get(o["province"], ""), o["district"], CAT_WORDS.get(o["cat"], ""), o.get("keywords", "")] if x).lower()
+    blob = " ".join(x for x in [o["group"], o["province"], PROVINCE_NE.get(o["province"], ""), o["district"], CAT_WORDS.get(o["cat"], ""), "dao cdo" if o["id"].startswith("dao") else "", o.get("keywords", "")] if x).lower()
     if o["name_ne"] == o["name_en"]:  # the office's site gives its name in English only
         names = f'<h4>{E(o["name_en"])}</h4>'
     else:
@@ -537,6 +556,7 @@ def render(units):
 </html>
 '''
     out = os.path.join(ROOT, "preview.html" if INLINE_ICONS else ("artifact.html" if ARTIFACT else ("district-offices.html" if units else "index.html")))
+    check_heads(page, offices)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
     print("wrote", out, len(page), "bytes;", len(offices), "offices;", len(prows), "phone rows")
