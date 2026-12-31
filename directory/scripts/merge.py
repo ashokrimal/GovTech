@@ -501,6 +501,9 @@ NEW_PMIN_EN = {
 }
 # addresses that an official page links and that answer with "not found" or a certificate warning, replaced by the working address of the same site
 ADDRESS_FIX = {"dri.gov.np": "https://dri.gov.np/", "nepalconsular.gov.np": "https://nepalconsular.gov.np/", "neb.gov.np": "https://neb.gov.np/"}
+# local levels whose own site is at another address than the one the district's list links (each opened on 31 December 2026; it shows the office's name and district)
+LOCAL_SITE = {"lg-shahidbhumimun": "https://sahidbhumimun.gov.np/", "lg-tilagufamun": "https://tilaguphamun.gov.np/",
+              "lg-nalgaadmun": "https://tribeninalgaadmun.gov.np/", "lg-diprungchuichummamun": "https://diprungmun.gov.np/"}
 FOOTER_HEAD = re.compile(r"महत्त्वपूर्ण लि")  # a site's footer block of general links: not a statement that the body is under the ministry
 # unofficial English names of offices that ministries link, keyed by host
 LINKED_EN = {
@@ -1317,6 +1320,8 @@ def districts_index(offices):
 def main():
     os.makedirs(OUT, exist_ok=True)
     offices, missing = build()
+    for o in offices:
+        o["website"] = LOCAL_SITE.get(o["id"], o["website"])
     offices, changes, check = finalize(offices)
     if missing:
         print("DISTRICT NAMES NOT MAPPED:", missing, file=sys.stderr)
