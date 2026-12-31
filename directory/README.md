@@ -30,7 +30,8 @@ Ministry names follow the national portal, nepal.gov.np, as read on 28 Dec 2026.
 
 ## Files
 
-- `index.html`, `directory.css`, `directory.js`: the page. Every office is written into the HTML, so it reads without JavaScript; the script adds search, filters and the phone list view.
+- `index.html`, `district-offices.html`: the old page addresses, which lead on to govtechnepal.com, where the directory is read now (`scripts/forward.py`, `data/forward.json`).
+- `directory.css`, `directory.js`: for the full pages that `scripts/build.py` still writes to check the data. Every office is written into the HTML, so it reads without JavaScript; the script adds search, filters and the phone list view.
 - `data/directory.json`: the source of truth the page is built from.
 - `data/offices.csv`, `data/people.csv`, `data/phones.csv`: the same data as tables. `phones.csv` is the telephone directory.
 - `data/cards.json`, `data/cards.csv`: one card per office, every card with the same fields in the same order (see "One card for every office" below).

@@ -1,6 +1,7 @@
-/* Landing page: only the dark mode button, with the same storage key as the rest of the site. */
+/* Landing page: the dark mode button, with the same storage key as the rest of the site, and old links to the poll. */
 (function () {
   'use strict';
+  if (location.hash === '#poll') { location.replace('https://govtechnepal.com/poll?lang=en'); return; }
   var root = document.documentElement, tb = document.querySelector('.theme-btn');
   root.classList.add('js');
   if (!tb) return;
