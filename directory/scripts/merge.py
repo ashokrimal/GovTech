@@ -293,9 +293,7 @@ def people_of(o):
                 seen[key]["roles"].append(role)
             continue
         rec = {"roles": [role], "role_as_written": raw, "name": name, "title": clean(p.get("title")),
-               "phone": clean(p.get("phone")), "tel": tel_href(p.get("phone")), "email": clean(p.get("email")),
-               "responsibility": clean(p.get("responsibility")),
-               "social": {k: norm_url(v) for k, v in (p.get("social") or {}).items() if clean(v)}}
+               "phone": clean(p.get("phone")), "tel": tel_href(p.get("phone")), "email": clean(p.get("email"))}
         seen[key] = rec
         out.append(rec)
     order = {"office_head": -1, "spokesperson": 0, "assistant_spokesperson": 1, "information_officer": 2, "grievance_officer": 3, "other": 4}
@@ -1360,12 +1358,11 @@ def main():
                         o["read_on"], " | ".join(o["sources"]), o["note"]])
     with open(os.path.join(OUT, "people.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["office_id", "office_ne", "office_en", "roles", "role_as_written", "name", "title", "phone", "email", "responsibility", "facebook", "x", "read_on", "source"])
+        w.writerow(["office_id", "office_ne", "office_en", "roles", "role_as_written", "name", "title", "phone", "email", "read_on", "source"])
         for o in offices:
             for p in o["people"]:
                 w.writerow([o["id"], o["name_ne"], o["name_en"], ", ".join(p["roles"]), p["role_as_written"], p["name"], p["title"],
-                            p["phone"], p["email"], p.get("responsibility", ""), (p.get("social") or {}).get("facebook", ""), (p.get("social") or {}).get("x", ""),
-                            o["read_on"], o["sources"][0] if o["sources"] else o["website"]])
+                            p["phone"], p["email"], o["read_on"], o["sources"][0] if o["sources"] else o["website"]])
     with open(os.path.join(OUT, "phones.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["office_id", "office_ne", "office_en", "category", "province", "line", "number", "kind", "read_on"])
