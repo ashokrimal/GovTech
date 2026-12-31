@@ -236,12 +236,8 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 .pinfo{flex:1 1 0;min-width:0}
 .pinfo b{display:block;font-weight:600;line-height:1.3}
 .pinfo [lang=ne]{display:block;font-size:.9rem;color:var(--muted);line-height:1.4}
-.pbar{height:6px;border-radius:999px;background:var(--tint);margin-top:.4rem;overflow:hidden;display:none}
-.pbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .5s ease}
-.poll.loaded .pbar{display:block}
-.pcount{font-family:Khand,Mukta,sans-serif;font-weight:500;font-size:1.5rem;line-height:1;min-width:1.6ch;text-align:right}
-.pcount small{display:block;font-family:Mukta,sans-serif;font-size:.72rem;font-weight:500;color:var(--muted)}
-.pvote{flex:none;display:inline-flex;align-items:center;gap:.35rem;font-weight:600;font-size:.95rem;text-decoration:none;padding:.4rem .8rem;border-radius:999px;
+.pgo{margin-top:1.3rem}
+.pvote{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:1.05rem;text-decoration:none;padding:.65rem 1.3rem;border-radius:999px;
   background:var(--primary);color:var(--on-primary)}
 .pvote:hover{filter:brightness(1.1)}
 .phow{display:flex;gap:.5rem;align-items:flex-start;font-size:.92rem;color:var(--muted);margin-top:1rem;max-width:80ch}

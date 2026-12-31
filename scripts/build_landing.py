@@ -6,7 +6,7 @@
     python3 scripts/build_landing.py        # index.html
 
 It reuses the directory's styles, icons and poll block, so the two pages stay in step.
-The poll appears here only when directory/data/poll.json has a real place to vote for every option.
+The poll appears here only when directory/data/poll.json has the link of the Google Form.
 """
 import html, json, os, sys
 
@@ -29,7 +29,6 @@ def main():
     n_lines = meta["numbers"]
     kinds = meta.get("groups", {})
     poll, _ = d.poll_section()
-    poll = poll.replace('id="poll"', 'id="poll" data-landing="1"')
     levels = "".join(
         f'<a class="lv" href="directory/?level={key}"><span class="ico c-{key}">{d.ICON[key]}</span><span><b>{E(short)}</b>'
         f'<i lang="ne">{ne}</i></span><span class="n">{sum(1 for o in offices if o["cat"] == key and o["group"] not in kinds)}</span></a>'
@@ -116,7 +115,7 @@ def main():
   <p>GovTech Nepal <span class="sep">|</span> Niraj Bhusal</p>
   <p class="muted">Open-source technology for public service.</p>
 </div></footer>
-<script src="landing.js" defer></script>{'<script src="directory/poll.js" defer></script>' if poll else ''}
+<script src="landing.js" defer></script>
 </body>
 </html>
 '''

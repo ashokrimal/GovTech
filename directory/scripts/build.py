@@ -360,29 +360,33 @@ def phone_rows(offices):
     return rows
 
 
+FORM_LINK = re.compile(r"https://(docs\.google\.com/forms/d/e/[A-Za-z0-9_-]+/viewform|forms\.gle/[A-Za-z0-9]+)")
+
+
 def poll_section():
-    """The poll block. Votes live on GitHub issues (a thumbs-up each); the page never invents a count."""
+    """The poll block. Votes go into a Google Form; the page links to it and shows no count.
+    Until data/poll.json has the form's link, no poll is shown at all."""
     path = os.path.join(ROOT, "data", "poll.json")
     if not os.path.exists(path):
         return "", ""
     with open(path, encoding="utf-8") as f:
         p = json.load(f)
-    if not all(o.get("issue") for o in p["options"]):
-        return "", ""  # no real place to vote yet: show no poll at all
-    tiles = []
-    for o in p["options"]:
-        url = f'https://github.com/{p["repo"]}/issues/{int(o["issue"])}'
-        tiles.append(f'<li class="popt" data-issue="{int(o["issue"])}"><span class="ico c-poll">{ICON[o["icon"]]}</span>'
-                     f'<div class="pinfo"><b>{E(o["label"])}</b><span lang="ne">{E(o["label_ne"])}</span>'
-                     f'<div class="pbar" aria-hidden="true"><i></i></div></div>'
-                     f'<span class="pcount" aria-live="polite"></span>'
-                     f'<a class="pvote" href="{E(url)}" rel="noopener" target="_blank">{ICON["thumb"]}Vote<span class="sr"> for {E(o["label"])} on GitHub</span></a></li>')
-    sec = (f'<section class="poll" id="poll" data-repo="{E(p["repo"])}" data-label="{E(p["label"])}"><div class="wrap">'
+    url = (p.get("form_url") or "").strip()
+    if not url:
+        return "", ""  # nowhere to vote yet
+    if not FORM_LINK.fullmatch(url):
+        raise SystemExit("poll.json: form_url must be the form's link for voters (docs.google.com/forms/d/e/.../viewform or forms.gle/...), "
+                         "not its edit link: " + url)
+    tiles = "".join(f'<li class="popt"><span class="ico c-poll">{ICON[o["icon"]]}</span>'
+                    f'<div class="pinfo"><b>{E(o["label"])}</b><span lang="ne">{E(o["label_ne"])}</span></div></li>' for o in p["options"])
+    # what the form asks of a voter is said only once it was checked on the form itself
+    asks = {True: " You need to sign in to a Google account, so each account votes once.", False: " You don't need a Google account."}.get(p.get("sign_in"), "")
+    sec = (f'<section class="poll" id="poll"><div class="wrap">'
            f'<p class="eyebrow dark">Poll <span lang="ne">मतदान</span></p>'
            f'<h2>{E(p["question"])}</h2><p class="poll-ne" lang="ne">{E(p["question_ne"])}</p>'
-           f'<ul class="popts">{"".join(tiles)}</ul>'
-           f'<p class="phow">{ICON["info"]}<span>To vote, open your choice and give it a thumbs-up on GitHub. You need a GitHub account. Please pick one. '
-           f'<span id="pstate">Open an option to see its votes.</span></span></p>'
+           f'<ul class="popts">{tiles}</ul>'
+           f'<p class="pgo"><a class="pvote" href="{E(url)}" rel="noopener" target="_blank">{ICON["thumb"]}<span>Vote <span lang="ne">मत दिनुहोस्</span></span>{ICON["ext"]}</a></p>'
+           f'<p class="phow">{ICON["info"]}<span>The vote opens in a Google Form. Pick one service there and send it.{asks}</span></p>'
            f'</div></section>')
     teaser = f'<a class="poll-link" href="#poll">{ICON["thumb"]}<span>Poll: {E(p["question"])}</span></a>'
     return sec, teaser
@@ -398,7 +402,6 @@ def render(units):
     """units False: the directory. units True: district-offices.html, the ministries' and departments' offices in the districts."""
     global CATS
     POLL, POLL_TEASER = poll_section()
-    POLL_JS = '<script src="poll.js" defer></script>' if POLL else ""
     with open(os.path.join(ROOT, "data", "directory.json"), encoding="utf-8") as f:
         data = json.load(f)
     meta, everything = data["meta"], data["offices"]
@@ -574,7 +577,7 @@ def render(units):
   <p>GovTech Nepal <span class="sep">|</span> Niraj Bhusal</p>
   <p class="muted">Checked {read_on}. Open-source technology for public service.</p>
 </div></footer>
-<script src="directory.js" defer></script>{POLL_JS}
+<script src="directory.js" defer></script>
 </body>
 </html>
 '''
