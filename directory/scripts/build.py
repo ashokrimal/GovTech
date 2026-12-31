@@ -401,7 +401,7 @@ def main():
 def render(units):
     """units False: the directory. units True: district-offices.html, the ministries' and departments' offices in the districts."""
     global CATS
-    POLL, POLL_TEASER = poll_section()
+    POLL, POLL_TEASER = ("", "") if units else poll_section()  # the poll stands on the directory and the landing page only
     with open(os.path.join(ROOT, "data", "directory.json"), encoding="utf-8") as f:
         data = json.load(f)
     meta, everything = data["meta"], data["offices"]
