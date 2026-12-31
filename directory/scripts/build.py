@@ -213,9 +213,12 @@ def card(o, read_on):
                 bits.append(f'<span>{ICON["mail"]}<a href="mailto:{E(p["email"])}">{E(p["email"])}</a></span>')
             written = E(p["role_as_written"])
             title = f' <span class="pt">{E(p["title"])}</span>' if p["title"] and p["title"] not in p["role_as_written"] else ""
+            resp = f'<div class="why" style="margin-top:.25rem">{E(p["responsibility"])}</div>' if p.get("responsibility") else ""
+            psoc = [(k, lab, p["social"][k]) for k, lab in SOCIAL if p.get("social") and safe_href(p["social"].get(k, ""))]
+            soclinks = (f'<p class="soc" aria-label="Social media">{"".join(f"<a href=\"{E(u)}\" rel=\"noopener nofollow\" target=\"_blank\">{lab}{ICON["ext"]}</a>" for k, lab, u in psoc)}</p>') if psoc else ""
             ps.append(f'<li class="person"><div class="ptop">{ICON[icon]}<div><b>{E(p["name"]) or "Name not shown on the site"}</b>{title}'
                       f'<div class="prole">{tags}<span class="aw">{written}</span></div></div></div>'
-                      f'<div class="pc">{"".join(bits)}</div></li>')
+                      f'<div class="pc">{"".join(bits)}</div>{resp}{soclinks}</li>')
         parts.append(f'<ul class="people">{"".join(ps)}</ul>')
     if o["complaints"] or o["whatsapp"] or o["viber"]:
         rows = []
@@ -500,6 +503,7 @@ def render(units):
 <section class="wrap phones-view" id="phones">
   <h2>Phone list <span lang="ne">टेलिफोन निर्देशिका</span></h2>
   <p class="muted">Every number on this page in one table, {len(prows)} lines. Numbers are written as each office writes them.</p>
+  <p class="muted" style="font-size:.85rem">On a narrow screen, scroll the table sideways to see every column.</p>
   <div class="tblwrap"><table><thead><tr><th scope="col">Office</th><th scope="col">Line</th><th scope="col">Number</th><th scope="col">Type</th></tr></thead>
   <tbody>{"".join(prows)}</tbody></table></div>
 </section>

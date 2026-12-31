@@ -9,6 +9,10 @@
     var api = 'https://api.github.com/repos/' + poll.getAttribute('data-repo') + '/issues?state=open&per_page=100&labels=' +
       encodeURIComponent(poll.getAttribute('data-label'));
     fetch(api, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
+      if (r.status === 403 || r.status === 429) {
+        var remaining = r.headers.get('X-RateLimit-Remaining');
+        if (remaining === '0') throw new Error('GitHub rate limit reached');
+      }
       if (!r.ok) throw new Error('GitHub answered ' + r.status);
       return r.json();
     }).then(function (list) {

@@ -103,6 +103,18 @@
     });
   }
 
+  // back-to-top control on very long pages
+  var topBtn = doc.createElement('button');
+  topBtn.type = 'button';
+  topBtn.className = 'back-to-top';
+  topBtn.setAttribute('aria-label', 'Back to top');
+  topBtn.textContent = '\u2191';
+  doc.body.appendChild(topBtn);
+  function updateTop() { topBtn.classList.toggle('show', window.scrollY > 600); }
+  window.addEventListener('scroll', updateTop, { passive: true });
+  updateTop();
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
   // start from the address, so a filtered view can be shared
   try {
     var sp = new URLSearchParams(location.search);
