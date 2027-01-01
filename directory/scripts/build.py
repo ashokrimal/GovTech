@@ -101,7 +101,7 @@ CATS = [
     ("local", "Local", "स्थानीय तह", "Local governments", "All 753 metropolitan cities, municipalities and rural municipalities. More than 600 were read on their own sites. Where a site shows no phone or email, or did not open, the card carries what the official list of the district or province gives, and says so."),
 ]
 CAT_WORDS = {"office": "department office विभाग कार्यालय", "federal": "federal संघ", "commission": "commission आयोग", "authority": "authority regulator प्राधिकरण", "province": "province provincial प्रदेश",
-             "district": "district जिल्ला dao cdo", "local": "local city municipality नगरपालिका स्थानीय"}
+             "district": "district जिल्ला", "local": "local city municipality नगरपालिका स्थानीय"}
 PROVINCES = ["Koshi", "Madhesh", "Bagmati", "Gandaki", "Lumbini", "Karnali", "Sudurpashchim"]
 PROVINCE_NE = {"Koshi": "कोशी", "Madhesh": "मधेश", "Bagmati": "बागमती", "Gandaki": "गण्डकी", "Lumbini": "लुम्बिनी",
                "Karnali": "कर्णाली", "Sudurpashchim": "सुदूरपश्चिम"}
@@ -119,7 +119,48 @@ GROUP_PLURAL = {"Ministry": "Ministries", "Constitutional body": "Constitutional
                 "City (type not confirmed)": "Cities whose site did not open"}
 ROLE = {"spokesperson": ("Spokesperson", "megaphone"), "assistant_spokesperson": ("Assistant spokesperson", "megaphone"),
         "information_officer": ("Information officer", "info"), "grievance_officer": ("Complaints officer", "chat"), "other": ("Focal person", "user"),
-        "office_head": ("Chief District Officer", "user")}
+        "office_head": ("Head of office", "user")}
+# Only a district administration office is headed by a Chief District Officer. The label is used where the post, as the
+# office itself writes it, says exactly that; every other head is "Head of office", with the post as written beside it.
+CDO = "Chief District Officer"
+CDO_POST = re.compile(r"^\s*(प्रमुख जिल्ला अधिकारी|chief district officer)(?![\w\u0900-\u097f])", re.I)
+
+
+def role_label(role, post):
+    return CDO if role == "office_head" and CDO_POST.match(post or "") else ROLE[role][0]
+
+
+def check_dial(page, offices):
+    """Stops the build when a number to tap is not one whole number: it would ring somewhere else."""
+    ok = re.compile(r"\+977([1-9]\d{7}|9[678]\d{8})|\+(?!977)\d{9,13}|0[1-9]\d{7}|9[678]\d{8}|1(66|80|81)0\d{7}|16180[1-9]\d{7}|\d{3,5}")
+    bad = sorted({t for t in re.findall(r'href="tel:([^"]*)"', page) if not ok.fullmatch(t)})
+    abroad = [(o["id"], p["tel"]) for o in offices if re.search("nepalembassy|nepalconsulate|nepalmission", o["id"])
+              for p in o["phones"] + o["toll_free"] + o["people"] if p["tel"] and not p["tel"].startswith("+")]
+    if bad or abroad:
+        raise SystemExit(f"numbers to tap that are not whole: {bad[:8]} {abroad[:5]}")
+
+
+def check_names(offices):
+    """Stops the build when a local level has no English name of its own, only its kind and district."""
+    bare = [o["id"] for o in offices if o["cat"] == "local" and (not o["name_en"] or re.search(r" in .* district$|\(city government\)", o["name_en"]))]
+    seen = {}
+    for o in offices:
+        if o["cat"] == "local":
+            seen.setdefault((o["name_en"].lower(), o["district"]), []).append(o["id"])
+    twice = [v for v in seen.values() if len(v) > 1]
+    if bare or twice:
+        raise SystemExit(f"local levels without a name of their own: {bare[:8]} {twice[:5]}")
+
+
+def check_heads(page, offices):
+    """Stops the build when a card calls anyone a Chief District Officer whose own post does not say so."""
+    tags = re.findall(r'<span class="tag t-(\w+)">([^<]*)</span>(?=(?:<span class="tag[^>]*>[^<]*</span>)*<span class="aw">([^<]*)</span>)', page)
+    wrong = [t for t in tags if (t[1] == CDO) != (t[0] == "office_head" and bool(CDO_POST.match(html.unescape(t[2]))))]
+    want = sum(1 for o in offices for p in o["people"] for r in p["roles"] if r == "office_head" and CDO_POST.match(p["role_as_written"]))
+    not_dao = [o["id"] for o in offices if not o["id"].startswith("dao") and any(CDO_POST.match(p["role_as_written"]) for p in o["people"])]
+    heads = sum(len(p["roles"]) for o in offices for p in o["people"])
+    if wrong or not_dao or page.count(CDO + "</span>") != want or len(tags) != heads:
+        raise SystemExit(f"office head labels are wrong: {wrong[:5]} {not_dao[:5]} {page.count(CDO + '</span>')} of {want}, {len(tags)} of {heads}")
 SOCIAL = [("facebook", "Facebook"), ("x", "X"), ("youtube", "YouTube"), ("instagram", "Instagram"), ("tiktok", "TikTok"),
           ("linkedin", "LinkedIn"), ("telegram", "Telegram")]
 def st(o):
@@ -196,7 +237,7 @@ def service_card(s):
 
 def card(o, read_on):
     st_label, st_icon = STATUS[st(o)]
-    tr = "" if o["name_en_source"] == "site" or not o["name_en"] else '<abbr class="tr" title="Unofficial English translation. The office\'s site shows no English name.">*</abbr>'
+    tr = "" if o["name_en_source"] in ("site", "list") or not o["name_en"] else '<abbr class="tr" title="Unofficial English translation. The office\'s site shows no English name.">*</abbr>'
     parts = []
     w = safe_href(o["website"])
     if w:
@@ -238,7 +279,7 @@ def card(o, read_on):
         for p in o["people"]:
             role = next((r for r in p["roles"] if r != "other"), "other")
             label, icon = ROLE[role]
-            tags = "".join(f'<span class="tag t-{r}">{E(ROLE[r][0])}</span>' for r in p["roles"])
+            tags = "".join(f'<span class="tag t-{r}">{E(role_label(r, p["role_as_written"]))}</span>' for r in p["roles"])
             bits = []
             if p["phone"]:
                 bits.append(f'<span>{ICON["phone"]}{tel({"number": p["phone"], "tel": p["tel"]})}</span>')
@@ -282,7 +323,7 @@ def card(o, read_on):
     else:
         parts.append(f'<p class="src"><span class="ui-en">Checked {nice_date(o["read_on"])}. </span><span class="ui-ne" lang="ne">{nice_date(o["read_on"])} मा जाँचिएको। </span><a href="{E(ru)}" rel="noopener" target="_blank"><span class="ui-en">Report a wrong number</span><span class="ui-ne" lang="ne">गलत नम्बर रिपोर्ट गर्नुहोस्</span></a></p>')
     # extra search words that are not in the card's own text (directory.js searches the card text plus these)
-    blob = " ".join(x for x in [o["group"], o["province"], PROVINCE_NE.get(o["province"], ""), o["district"], CAT_WORDS.get(o["cat"], ""), o.get("keywords", "")] if x).lower()
+    blob = " ".join(x for x in [o["group"], o["province"], PROVINCE_NE.get(o["province"], ""), o["district"], CAT_WORDS.get(o["cat"], ""), "dao cdo" if o["id"].startswith("dao") else "", o.get("keywords", "")] if x).lower()
     if o["name_ne"] == o["name_en"]:  # the office's site gives its name in English only
         names = f'<h4>{E(o["name_en"])}</h4>'
     else:
@@ -355,29 +396,33 @@ def phone_rows(offices):
     return rows
 
 
+FORM_LINK = re.compile(r"https://(docs\.google\.com/forms/d/e/[A-Za-z0-9_-]+/viewform|forms\.gle/[A-Za-z0-9]+)")
+
+
 def poll_section():
-    """The poll block. Votes live on GitHub issues (a thumbs-up each); the page never invents a count."""
+    """The poll block. Votes go into a Google Form; the page links to it and shows no count.
+    Until data/poll.json has the form's link, no poll is shown at all."""
     path = os.path.join(ROOT, "data", "poll.json")
     if not os.path.exists(path):
         return "", ""
     with open(path, encoding="utf-8") as f:
         p = json.load(f)
-    if not all(o.get("issue") for o in p["options"]):
-        return "", ""  # no real place to vote yet: show no poll at all
-    tiles = []
-    for o in p["options"]:
-        url = f'https://github.com/{p["repo"]}/issues/{int(o["issue"])}'
-        tiles.append(f'<li class="popt" data-issue="{int(o["issue"])}"><span class="ico c-poll">{ICON[o["icon"]]}</span>'
-                     f'<div class="pinfo"><b>{E(o["label"])}</b><span lang="ne">{E(o["label_ne"])}</span>'
-                     f'<div class="pbar" aria-hidden="true"><i></i></div></div>'
-                     f'<span class="pcount" aria-live="polite"></span>'
-                     f'<a class="pvote" href="{E(url)}" rel="noopener" target="_blank">{ICON["thumb"]}Vote<span class="sr"> for {E(o["label"])} on GitHub</span></a></li>')
-    sec = (f'<section class="poll" id="poll" data-repo="{E(p["repo"])}" data-label="{E(p["label"])}"><div class="wrap">'
+    url = (p.get("form_url") or "").strip()
+    if not url:
+        return "", ""  # nowhere to vote yet
+    if not FORM_LINK.fullmatch(url):
+        raise SystemExit("poll.json: form_url must be the form's link for voters (docs.google.com/forms/d/e/.../viewform or forms.gle/...), "
+                         "not its edit link: " + url)
+    tiles = "".join(f'<li class="popt"><span class="ico c-poll">{ICON[o["icon"]]}</span>'
+                    f'<div class="pinfo"><b>{E(o["label"])}</b><span lang="ne">{E(o["label_ne"])}</span></div></li>' for o in p["options"])
+    # what the form asks of a voter is said only once it was checked on the form itself
+    asks = {True: " You need to sign in to a Google account, so each account votes once.", False: " You don't need a Google account."}.get(p.get("sign_in"), "")
+    sec = (f'<section class="poll" id="poll"><div class="wrap">'
            f'<p class="eyebrow dark">Poll <span lang="ne">मतदान</span></p>'
            f'<h2>{E(p["question"])}</h2><p class="poll-ne" lang="ne">{E(p["question_ne"])}</p>'
-           f'<ul class="popts">{"".join(tiles)}</ul>'
-           f'<p class="phow">{ICON["info"]}<span>To vote, open your choice and give it a thumbs-up on GitHub. You need a GitHub account. Please pick one. '
-           f'<span id="pstate">Open an option to see its votes.</span></span></p>'
+           f'<ul class="popts">{tiles}</ul>'
+           f'<p class="pgo"><a class="pvote" href="{E(url)}" rel="noopener" target="_blank">{ICON["thumb"]}<span>Vote <span lang="ne">मत दिनुहोस्</span></span>{ICON["ext"]}</a></p>'
+           f'<p class="phow">{ICON["info"]}<span>The vote opens in a Google Form. Pick one service there and send it.{asks}</span></p>'
            f'</div></section>')
     teaser = f'<a class="poll-link" href="#poll">{ICON["thumb"]}<span>Poll: {E(p["question"])}</span></a>'
     return sec, teaser
@@ -392,8 +437,7 @@ def main():
 def render(units):
     """units False: the directory. units True: district-offices.html, the ministries' and departments' offices in the districts."""
     global CATS
-    POLL, POLL_TEASER = poll_section()
-    POLL_JS = '<script src="poll.js" defer></script>' if POLL else ""
+    POLL, POLL_TEASER = ("", "") if units else poll_section()  # the poll stands on the directory and the landing page only
     with open(os.path.join(ROOT, "data", "directory.json"), encoding="utf-8") as f:
         data = json.load(f)
     meta, everything = data["meta"], data["offices"]
@@ -412,7 +456,8 @@ def render(units):
                 ICON[slug[k]] = ICON["district"]
     read_on = nice_date(meta["read_on"])
     if meta.get("read_from") and meta["read_from"] != meta["read_on"]:
-        read_on = str(int(meta["read_from"][8:])) + " and " + read_on  # both days fall in December 2026
+        read_on = str(int(meta["read_from"][8:])) + " to " + read_on  # all days fall in December 2026
+    n_en_list = sum(1 for o in offices if o["name_en_source"] == "list")
     n_live = sum(1 for o in offices if o["matched"])
     n_listed = sum(1 for o in offices if o["status"] == "listed" or (o["status"] == "live" and not o["matched"]))
     n_unc = sum(1 for o in offices if o["status"] == "unconfirmed")
@@ -568,7 +613,7 @@ def render(units):
 <section class="about" id="about"><div class="wrap cols">
   <div><h2><span class="ui-en">How this directory was made</span><span class="ui-ne" lang="ne">यो निर्देशिका कसरी बनाइयो</span></h2>
   <p>Each contact was copied from the office's own website where it opened, and otherwise from the official list named on the card. Nothing was filled in from memory or from unofficial directories. Where an office's site did not open, the office is still listed, marked <b>Not confirmed</b>, and shows no contact.</p>
-  <p>Names in Nepali are as the office writes them. An English name with a star is our own translation, because the office's site shows none.</p>
+  <p>Names in Nepali are as the office writes them. An English name with a star is our own translation, because the office's site shows none. {n_en_list} local levels whose sites show none carry the English name from the federal affairs ministry's list of local levels.</p>
   <p>Offices of ministries and departments in the districts come from the parent body's own list, named on each card. Where the office has its own site or page and it opened, its contacts were read there, and the card says so.</p>
   <p>Ministry names follow the national portal, nepal.gov.np, as read on {read_on}. District offices follow the Ministry of Home Affairs list, and each was read on its own staff page. Entries marked <b>From official list</b> come from an official page named on the card: a district office, a province or a ministry.</p></div>
   <div><h2><span class="ui-en">What is not in yet</span><span class="ui-ne" lang="ne">अझै नआएका</span></h2>
@@ -593,11 +638,14 @@ def render(units):
   <p>GovTech Nepal <span class="sep">|</span> Niraj Bhusal</p>
   <p class="muted"><span class="ui-en">Checked {read_on}. Open-source technology for public service.</span><span class="ui-ne" lang="ne">{read_on} मा जाँचिएको। सार्वजनिक सेवाका लागि खुला प्रविधि।</span> <a href="https://github.com/nirajbhusal/GovTech/graphs/contributors" rel="noopener" target="_blank"><span class="ui-en">Contributors</span><span class="ui-ne" lang="ne">योगदानकर्ता</span></a></p>
 </div></footer>
-<script src="directory.js" defer></script>{POLL_JS}
+<script src="directory.js" defer></script>
 </body>
 </html>
 '''
     out = os.path.join(ROOT, "preview.html" if INLINE_ICONS else ("artifact.html" if ARTIFACT else ("district-offices.html" if units else "index.html")))
+    check_heads(page, offices)
+    check_dial(page, offices)
+    check_names(offices)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
     print("wrote", out, len(page), "bytes;", len(offices), "offices;", len(prows), "phone rows")

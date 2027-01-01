@@ -13,7 +13,7 @@ Rules kept here on purpose:
 - status: "live"   = the office's own site opened and was read on READ_ON
           "listed" = the address, and sometimes a phone and email, come from an official page that opened (named in found_via); the office's own site was not opened
           "unconfirmed" = the address comes from a web search only; the site did not open from our reader, so no contact is shown
-- English names: taken from the site when it shows one (name_en_source "site"); otherwise an unofficial translation ("translation").
+- English names: taken from the site when it shows one (name_en_source "site"); otherwise from an official list ("list", local levels) or an unofficial translation ("translation").
 """
 import csv, glob, json, os, re, sys
 
@@ -239,21 +239,34 @@ NOTES = {
 }
 
 
+def whole(t):
+    """The dial target of one whole number: a short code, a toll-free line, a mobile, a landline with its area code, or a
+    foreign number with its country code. Anything else, like +977 and a landline without its area code, gives "": it would
+    ring somewhere else."""
+    d = re.sub(r"[\s\-+.]", "", t)
+    if not d.isdigit():
+        return ""
+    if d.startswith("00977"):
+        t, d = "+" + d[2:], d[2:]
+    if t.strip().startswith("+") or (d.startswith("977") and len(d) >= 10):
+        # many sites write +977-01-...; the dial link drops that extra 0, the text on the page stays as written
+        d = re.sub(r"^9770", "977", d)
+        if d.startswith("977"):
+            return "+" + d if re.fullmatch(r"977([1-9]\d{7}|9[678]\d{8})", d) else ""
+        return "+" + d if 9 <= len(d) <= 13 else ""
+    # 1618 before an area code and number is the telecom's recorded notice line of that number
+    if re.fullmatch(r"\d{3,5}|0[1-9]\d{7}|9[678]\d{8}|1(66|80|81)0\d{7}|16180[1-9]\d{7}", d):
+        return d
+    return ""
+
+
 def tel_href(s):
-    """A tel: target only when the written number is one plain number. Otherwise no link."""
+    """A tel: target only when the written number can be dialled as it stands. Of a run of lines, like 01-4117192-199, the first."""
     t = (s or "").translate(DEV)
     if re.search(r"[A-Za-z/,;(]", t):
         return ""
-    digits = re.sub(r"[\s\-+.]", "", t)
-    if not digits.isdigit() or not (3 <= len(digits) <= 13):
-        return ""
-    if t.strip().startswith("+") or (digits.startswith("977") and len(digits) >= 10):
-        # many sites write +977-01-...; the dial link drops that extra 0, the text on the page stays as written
-        return "+" + re.sub(r"^9770", "977", digits)
-    # dialable as written: short codes, toll-free 1660/1810 numbers, mobiles (98.., 97..), and landlines written with their area code (0..)
-    if len(digits) <= 5 or digits.startswith("0") or (len(digits) == 10 and digits[0] == "9") or (len(digits) >= 10 and digits[0] == "1"):
-        return digits
-    return ""  # a landline written without its area code: show it, do not link it
+    run = re.fullmatch(r"(.*\d)\s*-\s*\d{1,3}\s*", t)
+    return whole(t) if not run else ((whole(run.group(1)) if len(re.sub(r"\D", "", run.group(1))) >= 9 else "") or whole(t))
 
 
 def clean(s):
@@ -488,6 +501,9 @@ NEW_PMIN_EN = {
 }
 # addresses that an official page links and that answer with "not found" or a certificate warning, replaced by the working address of the same site
 ADDRESS_FIX = {"dri.gov.np": "https://dri.gov.np/", "nepalconsular.gov.np": "https://nepalconsular.gov.np/", "neb.gov.np": "https://neb.gov.np/"}
+# local levels whose own site is at another address than the one the district's list links (each opened on 31 December 2026; it shows the office's name and district)
+LOCAL_SITE = {"lg-shahidbhumimun": "https://sahidbhumimun.gov.np/", "lg-tilagufamun": "https://tilaguphamun.gov.np/",
+              "lg-nalgaadmun": "https://tribeninalgaadmun.gov.np/", "lg-diprungchuichummamun": "https://diprungmun.gov.np/"}
 FOOTER_HEAD = re.compile(r"महत्त्वपूर्ण लि")  # a site's footer block of general links: not a statement that the body is under the ministry
 # unofficial English names of offices that ministries link, keyed by host
 LINKED_EN = {
@@ -1214,6 +1230,17 @@ def finalize(offices):
     # 4d. offices known from a list only, read on their own website since
     own_site.apply(by, changes, base, area_of, tel_href)
 
+    # an office abroad: a number without its country code rings somewhere in Nepal, so it is shown without a link
+    for o in offices:
+        if re.search("nepalembassy|nepalconsulate|nepalmission", o["id"]):
+            for p in o["phones"] + o["toll_free"] + o["people"]:
+                p["tel"] = p["tel"] if p["tel"].startswith("+") else ""
+    # a two or three digit extra beside a whole number is the end of a second line, not a number to dial
+    for o in offices:
+        if o["id"] == "d-dcckavre":
+            for p in o["phones"]:
+                p["tel"] = "" if p["tel"] == "247" else p["tel"]
+
     # 5. one card for every office: the same keys in the same order, empty where nothing is confirmed
     def who(o, role):
         if role == "office_head" and o["cat"] == "local":  # the chief administrative officer runs a local level's office
@@ -1293,6 +1320,8 @@ def districts_index(offices):
 def main():
     os.makedirs(OUT, exist_ok=True)
     offices, missing = build()
+    for o in offices:
+        o["website"] = LOCAL_SITE.get(o["id"], o["website"])
     offices, changes, check = finalize(offices)
     if missing:
         print("DISTRICT NAMES NOT MAPPED:", missing, file=sys.stderr)

@@ -5,8 +5,7 @@
     python3 directory/scripts/build.py      # directory/index.html
     python3 scripts/build_landing.py        # index.html
 
-It reuses the directory's styles, icons and poll block, so the two pages stay in step.
-The poll appears here only when directory/data/poll.json has a real place to vote for every option.
+It reuses the directory's styles and icons. The directory and the poll are on govtechnepal.com.
 """
 import html, json, os, sys
 
@@ -16,8 +15,12 @@ sys.path.insert(0, os.path.join(ROOT, "directory", "scripts"))
 import build as d  # noqa: E402  (the directory page builder)
 
 E = lambda s: html.escape(s or "", quote=True)
-SITE = "https://govtechnepal.com/"  # the project home page
+SITE = "https://govtechnepal.github.io/ne/"  # the landing page address NB gave on 28 Dec 2026
 GITHUB = "https://github.com/nirajbhusal/GovTech"
+with open(os.path.join(ROOT, "directory", "data", "forward.json"), encoding="utf-8") as _f:
+    N = json.load(_f)  # addresses on govtechnepal.com, where the directory lives now
+EN = "?lang=en"
+LIST, UNITS, PHONES = N["site"] + N["list"], N["site"] + N["offices"] + EN, N["site"] + N["phones"] + EN
 
 
 def main():
@@ -28,18 +31,15 @@ def main():
     n_live = sum(1 for o in offices if o["matched"])
     n_lines = meta["numbers"]
     kinds = meta.get("groups", {})
-    poll, _ = d.poll_section()
-    poll = poll.replace('id="poll"', 'id="poll" data-landing="1"')
     levels = "".join(
-        f'<a class="lv" href="directory/?level={key}"><span class="ico c-{key}">{d.ICON[key]}</span><span><b>{E(short)}</b>'
+        f'<a class="lv" href="{LIST}?type={key}&amp;lang=en"><span class="ico c-{key}">{d.ICON[key]}</span><span><b>{E(short)}</b>'
         f'<i lang="ne">{ne}</i></span><span class="n">{sum(1 for o in offices if o["cat"] == key and o["group"] not in kinds)}</span></a>'
         for key, short, ne, title, desc in d.CATS)
     n_units = sum(1 for o in offices if o["group"] in kinds)
-    levels += (f'<a class="lv" href="directory/district-offices.html"><span class="ico c-district">{d.ICON["district"]}</span><span><b>In the districts</b>'
+    levels += (f'<a class="lv" href="{UNITS}"><span class="ico c-district">{d.ICON["district"]}</span><span><b>In the districts</b>'
                f'<i lang="ne">जिल्लास्थित कार्यालय</i></span><span class="n">{n_units}</span></a>')
     desc = ("GovTech Nepal builds open-source technology for Nepal's public sector. Here: the Nepal Government Directory, "
             "with websites, phone numbers and focal persons of government offices.")
-    nav_poll = '<a class="lnk" href="#poll">Poll</a>' if poll else ""
     page = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -48,9 +48,8 @@ def main():
 <title>GovTech Nepal · Open-source technology for public service</title>
 <meta name="description" content="{E(desc)}">
 <meta property="og:site_name" content="GovTech Nepal"><meta property="og:title" content="GovTech Nepal"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
-<meta property="og:image" content="https://govtechnepal.com/directory/assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="GovTech Nepal: Government directory of Nepal"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nirajbhusal.github.io/GovTech/directory/assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="GovTech Nepal: Government directory of Nepal"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1530">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self'">
 <link rel="icon" href="directory/assets/mark.svg?v=p1" type="image/svg+xml">
 <link rel="preload" href="directory/assets/fonts/Mukta-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="directory/directory.css?v=p1">
@@ -62,7 +61,7 @@ def main():
 <a class="skip" href="#work">Skip to the projects</a>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="./" aria-label="GovTech Nepal, home">{d.LOGO}</a>
-  <div class="tools"><nav class="nav-links"><a class="lnk" href="directory/">Directory</a>{nav_poll}<a class="lnk" href="{SITE}">GovTech Nepal home</a><a class="lnk" href="{GITHUB}" rel="noopener" target="_blank">GitHub</a></nav>
+  <div class="tools"><nav class="nav-links"><a class="lnk" href="{LIST}{EN}">Directory</a><a class="lnk" href="{SITE}">GovTech Nepal home</a><a class="lnk" href="{GITHUB}" rel="noopener" target="_blank">GitHub</a></nav>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">&#9776;</button>
   <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode" title="Toggle dark mode">{d.ICON["moon"]}</button></div>
 </div></header>
@@ -73,7 +72,7 @@ def main():
     <p class="eyebrow">GovTech Nepal <span lang="ne">गभटेक नेपाल</span></p>
     <h1>Open-source technology for Nepal's public sector</h1>
     <p class="lead">GovTech Nepal is a community hub for open-source projects that help public offices work better: in Nepali, on software everyone can inspect, improve and own.</p>
-    <p class="cta"><a class="btn primary" href="directory/">{d.ICON["search"]}Open the directory</a>{'<a class="btn ghost" href="#poll">' + d.ICON["thumb"] + 'Vote in the poll</a>' if poll else ''}</p>
+    <p class="cta"><a class="btn primary" href="{LIST}{EN}">{d.ICON["search"]}Open the directory</a></p>
   </div>
   <div class="hero-art" aria-hidden="true">
     <svg viewBox="0 0 360 250" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -101,12 +100,10 @@ def main():
     <ul class="f-stats"><li><b>{len(offices)}</b><span>offices listed</span></li><li><b>{n_live}</b><span>read live on their own site</span></li>
       <li><b>{meta["people"]}</b><span>named focal persons</span></li><li><b>{n_lines}</b><span>phone lines</span></li></ul>
     <div class="levels">{levels}</div>
-    <p class="cta"><a class="btn primary" href="directory/">{d.ICON["search"]}Open the directory</a><a class="btn line" href="directory/?view=phones">{d.ICON["phone"]}Phone list</a>
+    <p class="cta"><a class="btn primary" href="{LIST}{EN}">{d.ICON["search"]}Open the directory</a><a class="btn line" href="{PHONES}">{d.ICON["phone"]}Phone list</a>
       <a class="btn line" href="directory/data/directory.json">{d.ICON["download"]}Open data</a></p>
   </article>
 </div></section>
-
-{poll}
 
 <section class="about"><div class="wrap">
   <p class="disc">GovTech Nepal is an independent, open-source community project. It is not affiliated with the Government of Nepal. More on the <a href="{SITE}" rel="noopener" target="_blank">GovTech Nepal site</a>, code on <a href="{GITHUB}" rel="noopener" target="_blank">GitHub</a>.</p>
@@ -116,10 +113,9 @@ def main():
 <footer class="foot"><div class="wrap fbar">
   <a class="brand sm" href="./" aria-label="GovTech Nepal">{d.LOGO}</a>
   <p>GovTech Nepal <span class="sep">|</span> Niraj Bhusal</p>
-  <p class="muted"><a href="https://github.com/nirajbhusal/GovTech/graphs/contributors" rel="noopener" target="_blank">Contributors</a></p>
   <p class="muted">Open-source technology for public service.</p>
 </div></footer>
-<script src="landing.js" defer></script>{'<script src="directory/poll.js" defer></script>' if poll else ''}
+<script src="landing.js" defer></script>
 </body>
 </html>
 '''
@@ -127,7 +123,7 @@ def main():
     assert "\u2014" not in page
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
-    print("wrote index.html", len(page), "bytes; poll shown:", bool(poll))
+    print("wrote index.html", len(page), "bytes")
 
 
 if __name__ == "__main__":
