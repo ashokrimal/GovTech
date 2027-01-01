@@ -7,7 +7,7 @@ Every office card is written into the HTML itself, so the page reads without Jav
 directory.js only adds search, filters and the phone list switch.
 """
 import html, json, os, re
-from urllib.parse import urlparse
+from urllib.parse import urlencode, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -161,6 +161,17 @@ def viber_text(v):
     return "+" + m.group(1) if m else (v or "")
 
 
+def report_url(o):
+    """Link to a pre-filled GitHub issue for a wrong phone number or contact."""
+    title = "Wrong contact: " + (o.get("name_en") or o.get("name_ne") or o.get("id") or "")
+    body = ("Office: " + (o.get("name_ne") or "") + " (" + (o.get("name_en") or "") + ")\n"
+            "Website: " + (o.get("website") or "") + "\n"
+            "What is wrong:\n"
+            "What it should be (with the page where you saw it):\n")
+    q = urlencode({"title": title, "body": body})
+    return GITHUB + "/issues/new?" + q
+
+
 def card(o, read_on):
     st_label, st_icon = STATUS[st(o)]
     tr = "" if o["name_en_source"] == "site" or not o["name_en"] else '<abbr class="tr" title="Unofficial English translation. The office\'s site shows no English name.">*</abbr>'
@@ -243,8 +254,11 @@ def card(o, read_on):
         parts.append(f'<p class="soc" aria-label="Social media">{links}</p>')
     if o["note"]:
         parts.append(f'<p class="note">{E(o["note"])}</p>')
+    ru = report_url(o)
     if o["status"] == "live":
-        parts.append(f'<p class="src">Read on the office\'s own site, {nice_date(o["read_on"])}.</p>')
+        parts.append(f'<p class="src">Read on the office\'s own site, {nice_date(o["read_on"])}. <a href="{E(ru)}" rel="noopener" target="_blank">Report a wrong number</a></p>')
+    else:
+        parts.append(f'<p class="src">Checked {nice_date(o["read_on"])}. <a href="{E(ru)}" rel="noopener" target="_blank">Report a wrong number</a></p>')
     # extra search words that are not in the card's own text (directory.js searches the card text plus these)
     blob = " ".join(x for x in [o["group"], o["province"], PROVINCE_NE.get(o["province"], ""), o["district"], CAT_WORDS.get(o["cat"], ""), o.get("keywords", "")] if x).lower()
     if o["name_ne"] == o["name_en"]:  # the office's site gives its name in English only

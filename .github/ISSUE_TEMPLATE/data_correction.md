@@ -1,25 +1,14 @@
 ---
 name: Data correction
-about: A contact in the Nepal Government Directory is wrong or out of date
-title: "Data: "
+about: Report a wrong phone number, email or other contact
+title: "Wrong contact: "
 labels: data
-assignees: ''
 ---
 
-## Office
+**Office** (name and link from the directory):
 
-Name of the office (Nepali or English):
+**What is wrong** (the number or email shown):
 
-## What is wrong
+**What it should be** (with the page on the office's own site where you saw it):
 
-- Field (phone, email, officer, address, website):
-- Current value shown:
-- Correct value:
-
-## Source
-
-Link to the page on the office's own website that shows the correct value:
-
-## Notes
-" instructions">
-Data correction template.
+**Checked on** (date you saw it):
