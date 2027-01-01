@@ -13,15 +13,18 @@
   var chips = [].slice.call(doc.querySelectorAll('.chip'));
   var vbtns = [].slice.call(doc.querySelectorAll('.vbtn'));
   var cards = [].slice.call(doc.querySelectorAll('#cards .card'));
+  var serviceCards = [].slice.call(doc.querySelectorAll('#services .card'));
   var rows = [].slice.call(doc.querySelectorAll('#phones tbody tr'));
   var groups = [].slice.call(doc.querySelectorAll('#cards .group'));
   var cats = [].slice.call(doc.querySelectorAll('#cards .cat'));
   var state = { cat: 'all', view: 'cards' };
 
   function matches(el, terms, p, onlyLive) {
-    if (state.cat !== 'all' && el.getAttribute('data-cat') !== state.cat) return false;
-    if (p && el.getAttribute('data-prov') !== p) return false;
-    if (onlyLive && el.getAttribute('data-status') !== 'live') return false;
+    if (!el.classList.contains('service')) {
+      if (state.cat !== 'all' && el.getAttribute('data-cat') !== state.cat) return false;
+      if (p && el.getAttribute('data-prov') !== p) return false;
+      if (onlyLive && el.getAttribute('data-status') !== 'live') return false;
+    }
     var t = el._t || (el._t = norm(el.textContent + ' ' + (el.getAttribute('data-k') || '')));
     for (var i = 0; i < terms.length; i++) if (t.indexOf(terms[i]) === -1) return false;
     return true;
@@ -29,15 +32,22 @@
 
   function apply() {
     var terms = norm(q.value).split(' ').filter(Boolean), p = prov.value, onlyLive = live.checked;
-    var shown = 0, shownRows = 0, i;
+    var shown = 0, shownRows = 0, shownServices = 0, i;
     for (i = 0; i < cards.length; i++) { var ok = matches(cards[i], terms, p, onlyLive); cards[i].hidden = !ok; if (ok) shown++; }
+    for (i = 0; i < serviceCards.length; i++) { var ok3 = matches(serviceCards[i], terms, p, onlyLive); serviceCards[i].hidden = !ok3; if (ok3) shownServices++; }
     for (i = 0; i < rows.length; i++) { var ok2 = matches(rows[i], terms, p, onlyLive); rows[i].hidden = !ok2; if (ok2) shownRows++; }
     for (i = 0; i < groups.length; i++) groups[i].hidden = !groups[i].querySelector('.card:not([hidden])');
     for (i = 0; i < cats.length; i++) cats[i].hidden = !cats[i].querySelector('.card:not([hidden])');
-    empty.hidden = shown !== 0;
-    count.textContent = state.view === 'phones'
-      ? shownRows + (shownRows === 1 ? ' phone line' : ' phone lines')
-      : shown + (shown === 1 ? ' office' : ' offices') + ' of ' + cards.length;
+    if (state.view === 'services') {
+      empty.hidden = shownServices !== 0;
+      count.textContent = shownServices + (shownServices === 1 ? ' service' : ' services') + ' of ' + serviceCards.length;
+    } else if (state.view === 'phones') {
+      empty.hidden = shownRows !== 0;
+      count.textContent = shownRows + (shownRows === 1 ? ' phone line' : ' phone lines');
+    } else {
+      empty.hidden = shown !== 0;
+      count.textContent = shown + (shown === 1 ? ' office' : ' offices') + ' of ' + cards.length;
+    }
     try {
       var params = [];
       if (q.value) params.push('q=' + encodeURIComponent(q.value));
@@ -45,6 +55,7 @@
       if (p) params.push('province=' + encodeURIComponent(p));
       if (onlyLive) params.push('live=1');
       if (state.view === 'phones') params.push('view=phones');
+      if (state.view === 'services') params.push('view=services');
       history.replaceState(null, '', location.pathname + (params.length ? '?' + params.join('&') : '') + location.hash);
     } catch (e) {}
   }
@@ -56,6 +67,8 @@
   function setView(v) {
     state.view = v;
     root.classList.toggle('v-phones', v === 'phones');
+    root.classList.toggle('v-services', v === 'services');
+    if (v === 'services') setCat('all');
     vbtns.forEach(function (b) { var on = b.getAttribute('data-view') === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   }
 
@@ -123,6 +136,7 @@
     if (sp.get('province')) prov.value = sp.get('province');
     if (sp.get('live') === '1') live.checked = true;
     if (sp.get('view') === 'phones') setView('phones');
+    if (sp.get('view') === 'services') setView('services');
   } catch (e) {}
   apply();
 })();

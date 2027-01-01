@@ -1,0 +1,332 @@
+{
+  "title": "Services people ask for most",
+  "services": [
+    {
+      "id": "passport",
+      "title": "Get or renew a Nepali passport",
+      "title_ne": "नेपाली राहदानी लिने वा नवीकरण गर्ने",
+      "keywords": "passport rarahadani travel visa biometric renew replace lost",
+      "summary": "Apply, renew or replace a passport through the Department of Passports.",
+      "where": [
+        {"label": "Department of Passports", "href": "#o-passports"},
+        {"label": "Department of Immigration", "href": "#o-immigration"}
+      ],
+      "steps": [
+        "Fill the online form on the department's site and book an appointment.",
+        "Visit the office with your documents on the appointment date.",
+        "Give fingerprints and a photo, and pay the fee.",
+        "Collect the passport on the date given to you."
+      ],
+      "documents": [
+        "Citizenship certificate",
+        "Old passport, if you are renewing",
+        "The department's current checklist for your case"
+      ],
+      "more": "https://nepalpassport.gov.np/"
+    },
+    {
+      "id": "national-id",
+      "title": "Get a National ID card",
+      "title_ne": "राष्ट्रिय परिचयपत्र लिने",
+      "keywords": "national id nid rastriya parichayapatra biometric",
+      "summary": "Register for the National ID card through the Department of National ID and Civil Registration.",
+      "where": [
+        {"label": "Department of National ID and Civil Registration", "href": "#o-donidcr"}
+      ],
+      "steps": [
+        "Check whether registration has opened in your district.",
+        "Visit the centre with your documents on the given date.",
+        "Give your details, photo and fingerprints.",
+        "Collect the card when it is issued."
+      ],
+      "documents": [
+        "Citizenship certificate",
+        "Birth registration, if you have it",
+        "The department's current list for your case"
+      ],
+      "more": "https://donidcr.gov.np/"
+    },
+    {
+      "id": "driving-licence",
+      "title": "Get or renew a driving licence",
+      "title_ne": "सवारी चालक अनुमतिपत्र लिने वा नवीकरण गर्ने",
+      "keywords": "driving licence license license chalak sari vehicle trial",
+      "summary": "Apply for or renew a driving licence through the transport offices.",
+      "where": [
+        {"label": "Department of Transport Management", "href": "#o-dotm"},
+        {"label": "Provincial transport offices", "href": "?q=transport+management"}
+      ],
+      "steps": [
+        "Apply online and book a trial date.",
+        "Sit the written and trial tests.",
+        "Pay the fee and collect the licence."
+      ],
+      "documents": [
+        "Citizenship certificate",
+        "Medical certificate",
+        "Passport-size photo",
+        "The department's current checklist"
+      ],
+      "more": "https://dotm.gov.np/"
+    },
+    {
+      "id": "vehicle-registration",
+      "title": "Register a vehicle or transfer ownership",
+      "title_ne": "सवारी साधन दर्ता वा नामसारी",
+      "keywords": "vehicle registration blue book namasari transfer ownership sari",
+      "summary": "Register a new vehicle or transfer ownership at the transport office.",
+      "where": [
+        {"label": "Department of Transport Management", "href": "#o-dotm"},
+        {"label": "Provincial transport offices", "href": "?q=transport+management"}
+      ],
+      "steps": [
+        "Take the vehicle and the sale papers to the transport office.",
+        "Pay the tax and registration fee.",
+        "Collect the registration book (blue book)."
+      ],
+      "documents": [
+        "Citizenship certificate",
+        "Purchase invoice or sale agreement",
+        "Insurance and tax clearance",
+        "The office's current checklist"
+      ],
+      "more": "https://dotm.gov.np/"
+    },
+    {
+      "id": "pan",
+      "title": "Get a PAN (tax number)",
+      "title_ne": "स्थायी लेखा नम्बर (PAN) लिने",
+      "keywords": "pan tax taxpayer permanent account number ird",
+      "summary": "Register for a PAN at the Inland Revenue Department or a tax office.",
+      "where": [
+        {"label": "Inland Revenue Department", "href": "#o-ird"},
+        {"label": "Tax offices", "href": "?q=inland+revenue"}
+      ],
+      "steps": [
+        "Fill the PAN form online or at the office.",
+        "Submit your documents.",
+        "Collect your PAN certificate."
+      ],
+      "documents": [
+        "Citizenship certificate",
+        "Passport-size photo",
+        "Business registration, if you are registering a business"
+      ],
+      "more": "https://ird.gov.np/"
+    },
+    {
+      "id": "tax-filing",
+      "title": "File income tax or VAT",
+      "title_ne": "आयकर वा मूल्य अभिवृद्धि कर (VAT) बुझाउने",
+      "keywords": "tax filing vat income tax return ird",
+      "summary": "File your tax return through the Inland Revenue Department.",
+      "where": [
+        {"label": "Inland Revenue Department", "href": "#o-ird"},
+        {"label": "Tax offices", "href": "?q=inland+revenue"}
+      ],
+      "steps": [
+        "Prepare your income and expense records.",
+        "File the return online or at the office.",
+        "Pay any tax due."
+      ],
+      "documents": [
+        "PAN certificate",
+        "Income and expense records",
+        "The department's current forms"
+      ],
+      "more": "https://ird.gov.np/"
+    },
+    {
+      "id": "birth-registration",
+      "title": "Register a birth",
+      "title_ne": "जन्म दर्ता गर्ने",
+      "keywords": "birth registration janma darta certificate",
+      "summary": "Register a birth at your local ward office.",
+      "where": [
+        {"label": "Your local ward or municipality office", "href": "?q=municipality"}
+      ],
+      "steps": [
+        "Go to the ward office of the place of birth.",
+        "Submit the hospital or witness record.",
+        "Collect the birth certificate."
+      ],
+      "documents": [
+        "Hospital birth report, if any",
+        "Parents' citizenship certificates",
+        "Marriage certificate of the parents, if available"
+      ],
+      "more": ""
+    },
+    {
+      "id": "marriage-registration",
+      "title": "Register a marriage",
+      "title_ne": "विवाह दर्ता गर्ने",
+      "keywords": "marriage registration biwaha darta certificate",
+      "summary": "Register a marriage at your local ward office.",
+      "where": [
+        {"label": "Your local ward or municipality office", "href": "?q=municipality"}
+      ],
+      "steps": [
+        "Go to the ward office where you live.",
+        "Submit the application with witnesses.",
+        "Collect the marriage certificate."
+      ],
+      "documents": [
+        "Citizenship certificates of both partners",
+        "Passport-size photos",
+        "Witness details"
+      ],
+      "more": ""
+    },
+    {
+      "id": "citizenship",
+      "title": "Get a citizenship certificate",
+      "title_ne": "नागरिकता प्रमाणपत्र लिने",
+      "keywords": "citizenship nagarikta certificate district administration",
+      "summary": "Apply for a citizenship certificate at the District Administration Office.",
+      "where": [
+        {"label": "District Administration Office", "href": "?q=district+administration"}
+      ],
+      "steps": [
+        "Go to the District Administration Office of your district.",
+        "Submit the application with your documents.",
+        "Collect the certificate when issued."
+      ],
+      "documents": [
+        "Birth registration",
+        "Parents' citizenship certificates",
+        "The office's current checklist"
+      ],
+      "more": ""
+    },
+    {
+      "id": "land-registration",
+      "title": "Register or transfer land",
+      "title_ne": "जग्गा दर्ता वा नामसारी",
+      "keywords": "land registration transfer malpot lalpurja property",
+      "summary": "Register or transfer land at the land revenue office.",
+      "where": [
+        {"label": "Land revenue offices", "href": "?q=land+revenue"},
+        {"label": "Survey offices", "href": "?q=survey+office"}
+      ],
+      "steps": [
+        "Prepare the sale deed and tax clearance.",
+        "Submit at the land revenue office.",
+        "Pay the registration fee.",
+        "Collect the updated land certificate."
+      ],
+      "documents": [
+        "Citizenship certificate",
+        "Land ownership certificate (lalpurja)",
+        "Tax clearance",
+        "The office's current checklist"
+      ],
+      "more": ""
+    },
+    {
+      "id": "company-registration",
+      "title": "Register a company or firm",
+      "title_ne": "कम्पनी वा फर्म दर्ता गर्ने",
+      "keywords": "company firm registration ocr registrar business",
+      "summary": "Register a company or firm at the Office of the Company Registrar.",
+      "where": [
+        {"label": "Office of the Company Registrar", "href": "#o-ocr"}
+      ],
+      "steps": [
+        "Reserve the company name online.",
+        "Submit the memorandum and articles.",
+        "Pay the registration fee.",
+        "Collect the registration certificate."
+      ],
+      "documents": [
+        "Citizenship certificates of promoters",
+        "Memorandum and articles of association",
+        "PAN of the company, if required"
+      ],
+      "more": "https://ocr.gov.np/"
+    },
+    {
+      "id": "police-report",
+      "title": "Get a police report or clearance",
+      "title_ne": "प्रहरी प्रतिवेदन वा क्लियरेन्स लिने",
+      "keywords": "police report clearance prahari character certificate",
+      "summary": "Apply for a police report or character certificate.",
+      "where": [
+        {"label": "Nepal Police", "href": "#o-police"}
+      ],
+      "steps": [
+        "Apply at the police office that serves your area.",
+        "Submit your documents and pay the fee.",
+        "Collect the report when ready."
+      ],
+      "documents": [
+        "Citizenship certificate",
+        "Passport-size photo",
+        "The office's current requirements"
+      ],
+      "more": "https://www.nepalpolice.gov.np/"
+    },
+    {
+      "id": "voter-registration",
+      "title": "Register as a voter",
+      "title_ne": "मतदाता नामावलीमा नाम दर्ता गर्ने",
+      "keywords": "voter registration election commission matadata",
+      "summary": "Register as a voter with the Election Commission.",
+      "where": [
+        {"label": "Election Commission", "href": "#o-ecn"}
+      ],
+      "steps": [
+        "Visit the election office during a registration drive.",
+        "Fill the voter form and give your photo and fingerprints.",
+        "Check your name in the voter list."
+      ],
+      "documents": [
+        "Citizenship certificate",
+        "The commission's current requirements"
+      ],
+      "more": "https://election.gov.np/"
+    },
+    {
+      "id": "social-security",
+      "title": "Join the Social Security Fund",
+      "title_ne": "सामाजिक सुरक्षा कोषमा सामेल हुने",
+      "keywords": "social security fund ssf contribution pension",
+      "summary": "Join the Social Security Fund through your employer or directly.",
+      "where": [
+        {"label": "Social Security Fund", "href": "#o-ssf"}
+      ],
+      "steps": [
+        "Ask your employer to register you, or apply directly.",
+        "Submit your documents.",
+        "Receive your SSF number."
+      ],
+      "documents": [
+        "Citizenship certificate",
+        "Employment details",
+        "The fund's current requirements"
+      ],
+      "more": "https://ssf.gov.np/"
+    },
+    {
+      "id": "building-permit",
+      "title": "Get a building permit",
+      "title_ne": "निर्माण अनुमति लिने",
+      "keywords": "building permit construction house municipality",
+      "summary": "Apply for a building permit at your local municipality.",
+      "where": [
+        {"label": "Your local municipality office", "href": "?q=municipality"}
+      ],
+      "steps": [
+        "Submit the application with the building plan.",
+        "Pay the fee and any betterment charge.",
+        "Collect the permit before construction."
+      ],
+      "documents": [
+        "Land ownership certificate (lalpurja)",
+        "Building plan by an engineer",
+        "The municipality's current requirements"
+      ],
+      "more": ""
+    }
+  ]
+}

@@ -172,6 +172,23 @@ def report_url(o):
     return GITHUB + "/issues/new?" + q
 
 
+def service_card(s):
+    """A card for a common service, with where to go, steps and documents."""
+    where = "".join(f'<a href="{E(x["href"])}">{E(x["label"])}</a>' for x in s.get("where", []))
+    steps = "".join(f'<li>{E(x)}</li>' for x in s.get("steps", []))
+    docs = "".join(f'<li>{E(x)}</li>' for x in s.get("documents", []))
+    more = (f'<p class="src"><a href="{E(s["more"])}" rel="noopener" target="_blank">Official site {ICON["ext"]}</a></p>'
+            if s.get("more") else "")
+    blob = " ".join([s.get("title", ""), s.get("title_ne", ""), s.get("summary", ""), s.get("keywords", "")])
+    return (f'<article class="card service" data-cat="service" data-k="{E(blob.lower())}">'
+            f'<header><span class="ico c-authority">{ICON["info"]}</span><div class="names"><h4>{E(s["title"])}</h4>'
+            f'<p class="en" lang="ne">{E(s["title_ne"])}</p></div></header>'
+            f'<p class="why">{E(s["summary"])}</p>'
+            f'<p class="line"><span class="k">Where to go</span> {where}</p>'
+            f'<p class="k">Steps</p><ol class="steps">{steps}</ol>'
+            f'<p class="k">Commonly needed</p><ul class="docs">{docs}</ul>{more}</article>')
+
+
 def card(o, read_on):
     st_label, st_icon = STATUS[st(o)]
     tr = "" if o["name_en_source"] == "site" or not o["name_en"] else '<abbr class="tr" title="Unofficial English translation. The office\'s site shows no English name.">*</abbr>'
@@ -407,6 +424,19 @@ def render(units):
     n_local_contact = sum(1 for o in offices if o["cat"] == "local" and (o["phones"] or o["emails"]))
     n_pmin = sum(1 for o in offices if o["group"] == "Provincial ministry" and o["status"] != "live")
 
+    services_cards = ""
+    services_section = ""
+    if not units:
+        spath = os.path.join(ROOT, "data", "services.json")
+        if os.path.exists(spath):
+            with open(spath, encoding="utf-8") as f:
+                svc = json.load(f)
+            services_cards = "".join(service_card(s) for s in svc.get("services", []))
+            services_section = (f'<section class="wrap services-view" id="services">'
+                                f'<h2>Services <span lang="ne">सेवा</span></h2>'
+                                f'<p class="muted">Common tasks people come to government offices for, with where to go, the usual steps and documents. '
+                                f'Confirm the current requirement on the office\'s own site before you go.</p>'
+                                f'<div class="grid">{services_cards}</div></section>')
     chips = [f'<button type="button" class="chip on" data-cat="all" aria-pressed="true">All <span class="n">{len(offices)}</span></button>']
     sections = []
     for key, short, ne, title, desc in cats:
@@ -499,7 +529,7 @@ def render(units):
   <div class="opts">
     <label class="sel"><span>Province</span><select id="prov"><option value="">All provinces</option>{prov_opts}</select></label>
     <label class="chk"><input type="checkbox" id="live"> Only offices read live</label>
-    <div class="view" role="group" aria-label="View"><button type="button" class="vbtn on" data-view="cards" aria-pressed="true">Offices</button><button type="button" class="vbtn" data-view="phones" aria-pressed="false">Phone list</button></div>
+    <div class="view" role="group" aria-label="View"><button type="button" class="vbtn on" data-view="cards" aria-pressed="true">Offices</button><button type="button" class="vbtn" data-view="services" aria-pressed="false">Services</button><button type="button" class="vbtn" data-view="phones" aria-pressed="false">Phone list</button></div>
   </div>
   <p class="count" id="count" aria-live="polite">{len(offices)} offices</p>
 </div></section>
@@ -518,6 +548,8 @@ def render(units):
   <div class="tblwrap"><table><thead><tr><th scope="col">Office</th><th scope="col">Line</th><th scope="col">Number</th><th scope="col">Type</th></tr></thead>
   <tbody>{"".join(prows)}</tbody></table></div>
 </section>
+
+{services_section}
 
 {POLL}
 

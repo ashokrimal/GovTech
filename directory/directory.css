@@ -209,6 +209,17 @@ html:not(.js) .view,html:not(.js) .count{display:none}
 .js .phones-view{display:none}
 .js.v-phones .phones-view{display:block}
 .js.v-phones #cards,.js.v-phones .legend{display:none}
+.js .services-view{display:none}
+.js.v-services .services-view{display:block}
+.js.v-services #cards,.js.v-services .legend,.js.v-services .phones-view{display:none}
+.services-view{padding-top:2rem;padding-bottom:3rem}
+.services-view h2{font-size:1.55rem;font-weight:600;margin-bottom:.5rem}
+.services-view .grid{margin-top:1rem}
+.card.service{border-top:3px solid var(--primary)}
+.card.service ol.steps,.card.service ul.docs{margin:.4rem 0 .6rem 1.2rem;padding:0}
+.card.service ol.steps li,.card.service ul.docs li{margin:.25rem 0;font-size:.9rem}
+.card.service .line{margin:.5rem 0}
+.card.service .line a{margin-right:.6rem}
 .phones-view h2{font-size:1.55rem;font-weight:600}
 .phones-view h2 [lang=ne]{font-weight:500;color:var(--muted);font-size:1.2rem;margin-left:.3rem}
 .tblwrap{overflow-x:auto;margin-top:1rem;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
