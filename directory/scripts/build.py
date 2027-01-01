@@ -177,10 +177,13 @@ def service_card(s):
     where = "".join(f'<a href="{E(x["href"])}">{E(x["label"])}</a>' for x in s.get("where", []))
     steps = "".join(f'<li>{E(x)}</li>' for x in s.get("steps", []))
     docs = "".join(f'<li>{E(x)}</li>' for x in s.get("documents", []))
-    more = (f'<p class="src"><a href="{E(s["more"])}" rel="noopener" target="_blank"><span class="ui-en">Official site</span><span class="ui-ne" lang="ne">आधिकारिक साइट</span> {ICON["ext"]}</a></p>'
-            if s.get("more") else "")
     sources = "".join(f'<a href="{E(u)}" rel="noopener" target="_blank">{E(host(u))}{ICON["ext"]}</a> ' for u in s.get("sources", []))
-    src_line = (f'<p class="src"><span class="ui-en">Sources:</span><span class="ui-ne" lang="ne"> स्रोत:</span> {sources}</p>' if sources else "")
+    src_bits = []
+    if s.get("more"):
+        src_bits.append(f'<a href="{E(s["more"])}" rel="noopener" target="_blank"><span class="ui-en">Official site</span><span class="ui-ne" lang="ne">आधिकारिक साइट</span> {ICON["ext"]}</a>')
+    if sources:
+        src_bits.append(f'<span class="ui-en">Sources:</span><span class="ui-ne" lang="ne"> स्रोत:</span> {sources}')
+    src_block = (f'<p class="src">{" ".join(src_bits)}</p>' if src_bits else "")
     blob = " ".join([s.get("title", ""), s.get("title_ne", ""), s.get("summary", ""), s.get("keywords", "")])
     return (f'<article class="card service" data-cat="service" data-k="{E(blob.lower())}">'
             f'<header><span class="ico c-authority">{ICON["info"]}</span><div class="names"><h4>{E(s["title"])}</h4>'
@@ -188,7 +191,7 @@ def service_card(s):
             f'<p class="why">{E(s["summary"])}</p>'
             f'<p class="line"><span class="k"><span class="ui-en">Where to go</span><span class="ui-ne" lang="ne">कहाँ जाने</span></span> {where}</p>'
             f'<p class="k"><span class="ui-en">Steps</span><span class="ui-ne" lang="ne">प्रक्रिया</span></p><ol class="steps">{steps}</ol>'
-            f'<p class="k"><span class="ui-en">Commonly needed</span><span class="ui-ne" lang="ne">सामान्यतः चाहिने</span></p><ul class="docs">{docs}</ul>{more}{src_line}</article>')
+            f'<p class="k"><span class="ui-en">Commonly needed</span><span class="ui-ne" lang="ne">सामान्यतः चाहिने</span></p><ul class="docs">{docs}</ul>{src_block}</article>')
 
 
 def card(o, read_on):
@@ -227,7 +230,7 @@ def card(o, read_on):
     if o["phones"]:
         parts.append(lines(o["phones"], lambda p: f'<li>{("<i>" + E(p["label"]) + "</i> ") if p["label"] else ""}{tel(p)}</li>', "phone", "phone lines"))
     if o["fax"]:
-        parts.append(f'<p class="line sub"><span class="k">Fax</span><span>{E(o["fax"])}</span></p>')
+        parts.append(f'<p class="line sub"><span class="k"><span class="ui-en">Fax</span><span class="ui-ne" lang="ne">फ्याक्स</span></span><span>{E(o["fax"])}</span></p>')
     if o["emails"]:
         parts.append(lines(o["emails"], lambda e: f'<li>{("<i>" + E(e["label"]) + "</i> ") if e["label"] else ""}<a href="mailto:{E(e["email"])}">{E(e["email"])}</a></li>', "mail", "email addresses"))
     if o["people"]:
@@ -263,10 +266,10 @@ def card(o, read_on):
         if o["whatsapp"]:
             h = wa_href(o["whatsapp"])
             txt = E(o["whatsapp"] if not o["whatsapp"].startswith("http") else "+" + re.sub(r"\D", "", o["whatsapp"]))
-            rows.append(f'<li><span class="k">WhatsApp</span> ' + (f'<a href="{E(h)}" rel="noopener nofollow" target="_blank">{txt}</a>' if h else txt) + "</li>")
+            rows.append(f'<li><span class="k"><span class="ui-en">WhatsApp</span><span class="ui-ne" lang="ne">व्हाट्सएप</span></span> ' + (f'<a href="{E(h)}" rel="noopener nofollow" target="_blank">{txt}</a>' if h else txt) + "</li>")
         if o["viber"]:
-            rows.append(f'<li><span class="k">Viber</span> {E(viber_text(o["viber"]))}</li>')
-        parts.append(f'<div class="line comp">{ICON["chat"]}<div><span class="k">Complaints and support</span><ul>{"".join(rows)}</ul></div></div>')
+            rows.append(f'<li><span class="k"><span class="ui-en">Viber</span><span class="ui-ne" lang="ne">भाइबर</span></span> {E(viber_text(o["viber"]))}</li>')
+        parts.append(f'<div class="line comp">{ICON["chat"]}<div><span class="k"><span class="ui-en">Complaints and support</span><span class="ui-ne" lang="ne">गुनासो र सहयोग</span></span><ul>{"".join(rows)}</ul></div></div>')
     soc = [(k, lab, o["social"][k]) for k, lab in SOCIAL if safe_href(o["social"].get(k, ""))]
     if soc:
         links = "".join(f'<a href="{E(u)}" rel="noopener nofollow" target="_blank">{lab}{ICON["ext"]}</a>' for k, lab, u in soc)
@@ -275,9 +278,9 @@ def card(o, read_on):
         parts.append(f'<p class="note">{E(o["note"])}</p>')
     ru = report_url(o)
     if o["status"] == "live":
-        parts.append(f'<p class="src">Read on the office\'s own site, {nice_date(o["read_on"])}. <a href="{E(ru)}" rel="noopener" target="_blank">Report a wrong number</a></p>')
+        parts.append(f'<p class="src"><span class="ui-en">Read on the office\'s own site, {nice_date(o["read_on"])}. </span><span class="ui-ne" lang="ne">{nice_date(o["read_on"])} मा कार्यालयकै साइटमा पढिएको। </span><a href="{E(ru)}" rel="noopener" target="_blank"><span class="ui-en">Report a wrong number</span><span class="ui-ne" lang="ne">गलत नम्बर रिपोर्ट गर्नुहोस्</span></a></p>')
     else:
-        parts.append(f'<p class="src">Checked {nice_date(o["read_on"])}. <a href="{E(ru)}" rel="noopener" target="_blank">Report a wrong number</a></p>')
+        parts.append(f'<p class="src"><span class="ui-en">Checked {nice_date(o["read_on"])}. </span><span class="ui-ne" lang="ne">{nice_date(o["read_on"])} मा जाँचिएको। </span><a href="{E(ru)}" rel="noopener" target="_blank"><span class="ui-en">Report a wrong number</span><span class="ui-ne" lang="ne">गलत नम्बर रिपोर्ट गर्नुहोस्</span></a></p>')
     # extra search words that are not in the card's own text (directory.js searches the card text plus these)
     blob = " ".join(x for x in [o["group"], o["province"], PROVINCE_NE.get(o["province"], ""), o["district"], CAT_WORDS.get(o["cat"], ""), o.get("keywords", "")] if x).lower()
     if o["name_ne"] == o["name_en"]:  # the office's site gives its name in English only
