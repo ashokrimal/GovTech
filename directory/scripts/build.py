@@ -177,16 +177,18 @@ def service_card(s):
     where = "".join(f'<a href="{E(x["href"])}">{E(x["label"])}</a>' for x in s.get("where", []))
     steps = "".join(f'<li>{E(x)}</li>' for x in s.get("steps", []))
     docs = "".join(f'<li>{E(x)}</li>' for x in s.get("documents", []))
-    more = (f'<p class="src"><a href="{E(s["more"])}" rel="noopener" target="_blank">Official site {ICON["ext"]}</a></p>'
+    more = (f'<p class="src"><a href="{E(s["more"])}" rel="noopener" target="_blank"><span class="ui-en">Official site</span><span class="ui-ne" lang="ne">आधिकारिक साइट</span> {ICON["ext"]}</a></p>'
             if s.get("more") else "")
+    sources = "".join(f'<a href="{E(u)}" rel="noopener" target="_blank">{E(host(u))}{ICON["ext"]}</a> ' for u in s.get("sources", []))
+    src_line = (f'<p class="src"><span class="ui-en">Sources:</span><span class="ui-ne" lang="ne"> स्रोत:</span> {sources}</p>' if sources else "")
     blob = " ".join([s.get("title", ""), s.get("title_ne", ""), s.get("summary", ""), s.get("keywords", "")])
     return (f'<article class="card service" data-cat="service" data-k="{E(blob.lower())}">'
             f'<header><span class="ico c-authority">{ICON["info"]}</span><div class="names"><h4>{E(s["title"])}</h4>'
             f'<p class="en" lang="ne">{E(s["title_ne"])}</p></div></header>'
             f'<p class="why">{E(s["summary"])}</p>'
-            f'<p class="line"><span class="k">Where to go</span> {where}</p>'
-            f'<p class="k">Steps</p><ol class="steps">{steps}</ol>'
-            f'<p class="k">Commonly needed</p><ul class="docs">{docs}</ul>{more}</article>')
+            f'<p class="line"><span class="k"><span class="ui-en">Where to go</span><span class="ui-ne" lang="ne">कहाँ जाने</span></span> {where}</p>'
+            f'<p class="k"><span class="ui-en">Steps</span><span class="ui-ne" lang="ne">प्रक्रिया</span></p><ol class="steps">{steps}</ol>'
+            f'<p class="k"><span class="ui-en">Commonly needed</span><span class="ui-ne" lang="ne">सामान्यतः चाहिने</span></p><ul class="docs">{docs}</ul>{more}{src_line}</article>')
 
 
 def card(o, read_on):
@@ -458,8 +460,10 @@ def render(units):
     hs = next(o for o in everything if o["id"] == "hello-sarkar")
     hs_extra = ""
     if hs["whatsapp"]:
-        hs_extra = (f'<p class="hs">Hello Sarkar also takes complaints on WhatsApp and Viber at '
-                    f'<a href="{E(wa_href(hs["whatsapp"]))}" rel="noopener nofollow" target="_blank">{E(viber_text(hs["viber"]))}</a>, as its portal shows.</p>')
+        hs_extra = (f'<p class="hs"><span class="ui-en">Hello Sarkar also takes complaints on WhatsApp and Viber at '
+                    f'<a href="{E(wa_href(hs["whatsapp"]))}" rel="noopener nofollow" target="_blank">{E(viber_text(hs["viber"]))}</a>, as its portal shows.</span>'
+                    f'<span class="ui-ne" lang="ne">हेलो सरकारले WhatsApp र Viber मा पनि गुनासो लिन्छ: '
+                    f'<a href="{E(wa_href(hs["whatsapp"]))}" rel="noopener nofollow" target="_blank">{E(viber_text(hs["viber"]))}</a>।</span></p>')
     prov_opts = "".join(f'<option value="{p}">{p} · {PROVINCE_NE[p]}</option>' for p in PROVINCES)
     desc = (f"An open directory of Nepal government offices: websites, phone numbers, spokespersons, information officers, complaint channels "
             f"and social media, copied from the offices' own sites and official lists. Checked {read_on}.")
@@ -532,16 +536,16 @@ def render(units):
     <input id="q" type="search" placeholder="Search an office, a person or a number. Try अर्थ, Lok Sewa or 1111" data-ph-en="Search an office, a person or a number. Try अर्थ, Lok Sewa or 1111" data-ph-ne="कार्यालय, व्यक्ति वा नम्बर खोज्नुहोस्। उदाहरण: अर्थ, Lok Sewa वा 1111" autocomplete="off" spellcheck="false"></div>
   <div class="chips" role="group" aria-label="Level of government">{"".join(chips)}</div>
   <div class="opts">
-    <label class="sel"><span><span class="ui-en">Province</span><span class="ui-ne" lang="ne">प्रदेश</span></span><select id="prov"><option value=""><span class="ui-en">All provinces</span></option>{prov_opts}</select></label>
+    <label class="sel"><span><span class="ui-en">Province</span><span class="ui-ne" lang="ne">प्रदेश</span></span><select id="prov"><option value="">All provinces · सबै प्रदेश</option>{prov_opts}</select></label>
     <label class="chk"><input type="checkbox" id="live"> <span class="ui-en">Only offices read live</span><span class="ui-ne" lang="ne">पढिएका कार्यालय मात्र</span></label>
     <div class="view" role="group" aria-label="View"><button type="button" class="vbtn on" data-view="cards" aria-pressed="true"><span class="ui-en">Offices</span><span class="ui-ne" lang="ne">कार्यालय</span></button>{('<button type="button" class="vbtn" data-view="services" aria-pressed="false"><span class="ui-en">Services</span><span class="ui-ne" lang="ne">सेवा</span></button>') if not units else ''}<button type="button" class="vbtn" data-view="phones" aria-pressed="false"><span class="ui-en">Phone list</span><span class="ui-ne" lang="ne">फोन सूची</span></button></div>
   </div>
   <p class="count" id="count" aria-live="polite">{len(offices)} offices</p>
 </div></section>
 
-<div class="wrap legend"><span class="pill p-live">{ICON["check"]}Read live</span><span>contacts copied from the office's own site on {read_on} ({n_live})</span>
-<span class="pill p-listed">{ICON["list"]}From official list</span><span>address, and sometimes phone and email, as an official page gives them; own site not read yet, or it leaves something out ({n_listed})</span>
-<span class="pill p-unconfirmed">{ICON["alert"]}Not confirmed</span><span>site did not open, so no contact is shown ({n_unc})</span></div>
+<div class="wrap legend"><span class="pill p-live">{ICON["check"]}<span class="ui-en">Read live</span><span class="ui-ne" lang="ne">प्रत्यक्ष पढिएको</span></span><span>contacts copied from the office's own site on {read_on} ({n_live})</span>
+<span class="pill p-listed">{ICON["list"]}<span class="ui-en">From official list</span><span class="ui-ne" lang="ne">आधिकारिक सूचीबाट</span></span><span>address, and sometimes phone and email, as an official page gives them; own site not read yet, or it leaves something out ({n_listed})</span>
+<span class="pill p-unconfirmed">{ICON["alert"]}<span class="ui-en">Not confirmed</span><span class="ui-ne" lang="ne">पुष्टि नभएको</span></span><span>site did not open, so no contact is shown ({n_unc})</span></div>
 
 <div class="wrap" id="cards">{"".join(sections)}
 <p class="empty" id="empty" hidden><span class="ui-en">Nothing matches. Try a shorter word, or clear the filters.</span><span class="ui-ne" lang="ne">कुनै मिलेन। छोटो शब्द वा फिल्टर हटाएर हेर्नुहोस्।</span></p></div>
@@ -549,8 +553,8 @@ def render(units):
 <section class="wrap phones-view" id="phones">
   <h2><span class="ui-en">Phone list</span><span class="ui-ne" lang="ne">टेलिफोन निर्देशिका</span></h2>
   <p class="muted"><span class="ui-en">Every number on this page in one table, {len(prows)} lines. Numbers are written as each office writes them.</span><span class="ui-ne" lang="ne">यस पृष्ठका सबै नम्बर एउटै तालिकामा, {len(prows)} लाइन। नम्बर कार्यालयले लेखेजस्तै छन्।</span></p>
-  <p class="muted" style="font-size:.85rem">On a narrow screen, scroll the table sideways to see every column.</p>
-  <div class="tblwrap"><table><thead><tr><th scope="col">Office</th><th scope="col">Line</th><th scope="col">Number</th><th scope="col">Type</th></tr></thead>
+  <p class="muted" style="font-size:.85rem"><span class="ui-en">On a narrow screen, scroll the table sideways to see every column.</span><span class="ui-ne" lang="ne">साँघुरो पर्दामा सबै स्तम्भ हेर्न तालिका तेर्सो सार्नुहोस्।</span></p>
+  <div class="tblwrap"><table><thead><tr><th scope="col"><span class="ui-en">Office</span><span class="ui-ne" lang="ne">कार्यालय</span></th><th scope="col"><span class="ui-en">Line</span><span class="ui-ne" lang="ne">लाइन</span></th><th scope="col"><span class="ui-en">Number</span><span class="ui-ne" lang="ne">नम्बर</span></th><th scope="col"><span class="ui-en">Type</span><span class="ui-ne" lang="ne">प्रकार</span></th></tr></thead>
   <tbody>{"".join(prows)}</tbody></table></div>
 </section>
 
@@ -576,7 +580,7 @@ def render(units):
 
 <section class="data" id="data"><div class="wrap">
   <h2><span class="ui-en">Open data</span><span class="ui-ne" lang="ne">खुला डेटा</span></h2>
-  <p class="muted">The page is built from one file. Take it, check it, improve it.</p>
+  <p class="muted"><span class="ui-en">The page is built from one file. Take it, check it, improve it.</span><span class="ui-ne" lang="ne">पृष्ठ एउटै फाइलबाट बनेको छ। लिनुहोस्, जाँच्नुहोस्, सुधार्नुहोस्।</span></p>
   <p class="dl"><a href="data/directory.json">{ICON["download"]}directory.json</a><a href="data/offices.csv">{ICON["download"]}offices.csv</a><a href="data/people.csv">{ICON["download"]}people.csv</a><a href="data/phones.csv">{ICON["download"]}phones.csv</a></p>
 </div></section>
 </main>
