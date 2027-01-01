@@ -433,10 +433,13 @@ def render(units):
                 svc = json.load(f)
             services_cards = "".join(service_card(s) for s in svc.get("services", []))
             services_section = (f'<section class="wrap services-view" id="services">'
-                                f'<h2>Services <span lang="ne">सेवा</span></h2>'
-                                f'<p class="muted">Common tasks people come to government offices for, with where to go, the usual steps and documents. '
-                                f'Confirm the current requirement on the office\'s own site before you go.</p>'
-                                f'<div class="grid">{services_cards}</div></section>')
+                                f'<h2><span class="ui-en">Services</span><span class="ui-ne" lang="ne">सेवा</span></h2>'
+                                f'<p class="muted"><span class="ui-en">Common tasks people come to government offices for, with where to go, the usual steps and documents. '
+                                f'Confirm the current requirement on the office\'s own site before you go.</span>'
+                                f'<span class="ui-ne" lang="ne">सरकारी कार्यालय जाने सामान्य काम, कहाँ जाने, सामान्य प्रक्रिया र कागजातसहित। '
+                                f'जानुअघि कार्यालयको साइटमा आजको आवश्यकता हेर्नुहोस्।</span></p>'
+                                f'<div class="grid">{services_cards}</div>'
+                                f'<p class="empty" id="empty-services" hidden><span class="ui-en">Nothing matches. Try a shorter word, or clear the filters.</span><span class="ui-ne" lang="ne">कुनै मिलेन। छोटो शब्द वा फिल्टर हटाएर हेर्नुहोस्।</span></p></section>')
     chips = [f'<button type="button" class="chip on" data-cat="all" aria-pressed="true">All <span class="n">{len(offices)}</span></button>']
     sections = []
     for key, short, ne, title, desc in cats:
@@ -476,14 +479,16 @@ def render(units):
 <link rel="preload" href="assets/fonts/Mukta-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="directory.css?v=p1">
 <script>try{{var t=localStorage.getItem('gtn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
+<script>try{{var l=localStorage.getItem('gtn-lang');if(l)document.documentElement.setAttribute('data-lang',l)}}catch(e){{}}</script>
 </head>
 <body>
 {SPRITE if not INLINE_ICONS else ""}
-<a class="skip" href="#find">Skip to the directory</a>
+<a class="skip" href="#find"><span class="ui-en">Skip to the directory</span><span class="ui-ne">निर्देशिकामा जानुहोस्</span></a>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="{SITE}/" aria-label="GovTech Nepal, home">{LOGO}</a>
-  <div class="tools"><nav class="nav-links"><a class="lnk" href="#about">How it was made</a><a class="lnk" href="#data">Data</a></nav>
+  <div class="tools"><nav class="nav-links"><a class="lnk" href="#about"><span class="ui-en">How it was made</span><span class="ui-ne">कसरी बनाइयो</span></a><a class="lnk" href="#data"><span class="ui-en">Data</span><span class="ui-ne">डेटा</span></a></nav>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">&#9776;</button>
+  <button class="lang-btn" type="button" aria-pressed="false" aria-label="Switch language" title="Switch language"><span class="ui-en">नेपाली</span><span class="ui-ne">English</span></button>
   <button class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode" title="Toggle dark mode">{ICON["moon"]}</button></div>
 </div></header>
 
@@ -493,9 +498,9 @@ def render(units):
     <p class="eyebrow">Open directory <span lang="ne">खुला निर्देशिका</span></p>
     <h1>{"Government offices in the districts" if units else "Nepal Government Directory"}</h1>
     <p class="h1-ne" lang="ne">{"जिल्लामा रहेका सरकारी कार्यालय, सम्पर्क र टेलिफोन" if units else "नेपाल सरकारका कार्यालय, सम्पर्क व्यक्ति र टेलिफोन निर्देशिका"}</p>
-    <p class="lead">Websites, phone numbers, spokespersons, information officers, complaint channels and social media of government offices, copied from the offices' own sites and from official lists.</p>
-    <p class="checked">{ICON["check"]}Checked on {read_on}. Officers change often, so confirm on the office's site before you rely on a name.</p>
-    <p class="jump"><a href="{"./" if units else "district-offices.html"}">{ICON["district"]}{"All other offices: ministries, commissions, provinces and local governments" if units else f"{n_units} offices of ministries and departments in the districts"}</a></p>
+    <p class="lead"><span class="ui-en">Websites, phone numbers, spokespersons, information officers, complaint channels and social media of government offices, copied from the offices' own sites and from official lists.</span><span class="ui-ne" lang="ne">सरकारी कार्यालयका वेबसाइट, फोन नम्बर, प्रवक्ता, सूचना अधिकारी, गुनासो च्यानल र सामाजिक सञ्जाल, कार्यालयकै साइट र आधिकारिक सूचीबाट प्रतिलिपि गरिएको।</span></p>
+    <p class="checked">{ICON["check"]}<span class="ui-en">Checked on {read_on}. Officers change often, so confirm on the office's site before you rely on a name.</span><span class="ui-ne" lang="ne">{read_on} मा जाँचिएको। अधिकारी बदलिन सक्छन्, त्यसैले नाममा भर नपर्नुहोस्।</span></p>
+    <p class="jump"><a href="{"./" if units else "district-offices.html"}">{ICON["district"]}<span class="ui-en">{"All other offices: ministries, commissions, provinces and local governments" if units else f"{n_units} offices of ministries and departments in the districts"}</span><span class="ui-ne" lang="ne">{"अन्य सबै कार्यालय" if units else f"जिल्लामा रहेका {n_units} कार्यालय"}</span></a></p>
     {POLL_TEASER}
   </div>
   <div class="hero-art" aria-hidden="true">
@@ -511,10 +516,10 @@ def render(units):
   </div>
 </div>
 <div class="wrap"><ul class="stats">
-  <li><b>{len(offices) if units else len(everything)}</b><span>offices listed</span></li>
-  <li><b>{n_live if units else n_all_live}</b><span>read live on their own site</span></li>
-  <li><b>{sum(1 for o in offices for x in o["people"] if x["name"]) if units else meta["people"]}</b><span>named focal persons</span></li>
-  <li><b>{len(prows) if units else meta["numbers"]}</b><span>phone lines</span></li>
+  <li><b>{len(offices) if units else len(everything)}</b><span><span class="ui-en">offices listed</span><span class="ui-ne" lang="ne">कार्यालय सूचीबद्ध</span></span></li>
+  <li><b>{n_live if units else n_all_live}</b><span><span class="ui-en">read live on their own site</span><span class="ui-ne" lang="ne">आफ्नै साइटमा पढिएको</span></span></li>
+  <li><b>{sum(1 for o in offices for x in o["people"] if x["name"]) if units else meta["people"]}</b><span><span class="ui-en">named focal persons</span><span class="ui-ne" lang="ne">नाम उल्लेख फोकल व्यक्ति</span></span></li>
+  <li><b>{len(prows) if units else meta["numbers"]}</b><span><span class="ui-en">phone lines</span><span class="ui-ne" lang="ne">फोन लाइन</span></span></li>
 </ul></div></section>
 
 <section class="quick"{" hidden" if units else ""}><div class="wrap">
@@ -523,13 +528,13 @@ def render(units):
 </div></section>
 
 <section class="find" id="find"><div class="wrap">
-  <div class="search">{ICON["search"]}<label class="sr" for="q">Search offices, people or numbers</label>
-    <input id="q" type="search" placeholder="Search an office, a person or a number. Try अर्थ, Lok Sewa or 1111" autocomplete="off" spellcheck="false"></div>
+  <div class="search">{ICON["search"]}<label class="sr" for="q"><span class="ui-en">Search offices, people or numbers</span><span class="ui-ne" lang="ne">कार्यालय, व्यक्ति वा नम्बर खोज्नुहोस्</span></label>
+    <input id="q" type="search" placeholder="Search an office, a person or a number. Try अर्थ, Lok Sewa or 1111" data-ph-en="Search an office, a person or a number. Try अर्थ, Lok Sewa or 1111" data-ph-ne="कार्यालय, व्यक्ति वा नम्बर खोज्नुहोस्। उदाहरण: अर्थ, Lok Sewa वा 1111" autocomplete="off" spellcheck="false"></div>
   <div class="chips" role="group" aria-label="Level of government">{"".join(chips)}</div>
   <div class="opts">
-    <label class="sel"><span>Province</span><select id="prov"><option value="">All provinces</option>{prov_opts}</select></label>
-    <label class="chk"><input type="checkbox" id="live"> Only offices read live</label>
-    <div class="view" role="group" aria-label="View"><button type="button" class="vbtn on" data-view="cards" aria-pressed="true">Offices</button><button type="button" class="vbtn" data-view="services" aria-pressed="false">Services</button><button type="button" class="vbtn" data-view="phones" aria-pressed="false">Phone list</button></div>
+    <label class="sel"><span><span class="ui-en">Province</span><span class="ui-ne" lang="ne">प्रदेश</span></span><select id="prov"><option value=""><span class="ui-en">All provinces</span></option>{prov_opts}</select></label>
+    <label class="chk"><input type="checkbox" id="live"> <span class="ui-en">Only offices read live</span><span class="ui-ne" lang="ne">पढिएका कार्यालय मात्र</span></label>
+    <div class="view" role="group" aria-label="View"><button type="button" class="vbtn on" data-view="cards" aria-pressed="true"><span class="ui-en">Offices</span><span class="ui-ne" lang="ne">कार्यालय</span></button>{('<button type="button" class="vbtn" data-view="services" aria-pressed="false"><span class="ui-en">Services</span><span class="ui-ne" lang="ne">सेवा</span></button>') if not units else ''}<button type="button" class="vbtn" data-view="phones" aria-pressed="false"><span class="ui-en">Phone list</span><span class="ui-ne" lang="ne">फोन सूची</span></button></div>
   </div>
   <p class="count" id="count" aria-live="polite">{len(offices)} offices</p>
 </div></section>
@@ -539,11 +544,11 @@ def render(units):
 <span class="pill p-unconfirmed">{ICON["alert"]}Not confirmed</span><span>site did not open, so no contact is shown ({n_unc})</span></div>
 
 <div class="wrap" id="cards">{"".join(sections)}
-<p class="empty" id="empty" hidden>Nothing matches. Try a shorter word, or clear the filters.</p></div>
+<p class="empty" id="empty" hidden><span class="ui-en">Nothing matches. Try a shorter word, or clear the filters.</span><span class="ui-ne" lang="ne">कुनै मिलेन। छोटो शब्द वा फिल्टर हटाएर हेर्नुहोस्।</span></p></div>
 
 <section class="wrap phones-view" id="phones">
-  <h2>Phone list <span lang="ne">टेलिफोन निर्देशिका</span></h2>
-  <p class="muted">Every number on this page in one table, {len(prows)} lines. Numbers are written as each office writes them.</p>
+  <h2><span class="ui-en">Phone list</span><span class="ui-ne" lang="ne">टेलिफोन निर्देशिका</span></h2>
+  <p class="muted"><span class="ui-en">Every number on this page in one table, {len(prows)} lines. Numbers are written as each office writes them.</span><span class="ui-ne" lang="ne">यस पृष्ठका सबै नम्बर एउटै तालिकामा, {len(prows)} लाइन। नम्बर कार्यालयले लेखेजस्तै छन्।</span></p>
   <p class="muted" style="font-size:.85rem">On a narrow screen, scroll the table sideways to see every column.</p>
   <div class="tblwrap"><table><thead><tr><th scope="col">Office</th><th scope="col">Line</th><th scope="col">Number</th><th scope="col">Type</th></tr></thead>
   <tbody>{"".join(prows)}</tbody></table></div>
@@ -554,12 +559,12 @@ def render(units):
 {POLL}
 
 <section class="about" id="about"><div class="wrap cols">
-  <div><h2>How this directory was made</h2>
+  <div><h2><span class="ui-en">How this directory was made</span><span class="ui-ne" lang="ne">यो निर्देशिका कसरी बनाइयो</span></h2>
   <p>Each contact was copied from the office's own website where it opened, and otherwise from the official list named on the card. Nothing was filled in from memory or from unofficial directories. Where an office's site did not open, the office is still listed, marked <b>Not confirmed</b>, and shows no contact.</p>
   <p>Names in Nepali are as the office writes them. An English name with a star is our own translation, because the office's site shows none.</p>
   <p>Offices of ministries and departments in the districts come from the parent body's own list, named on each card. Where the office has its own site or page and it opened, its contacts were read there, and the card says so.</p>
   <p>Ministry names follow the national portal, nepal.gov.np, as read on {read_on}. District offices follow the Ministry of Home Affairs list, and each was read on its own staff page. Entries marked <b>From official list</b> come from an official page named on the card: a district office, a province or a ministry.</p></div>
-  <div><h2>What is not in yet</h2>
+  <div><h2><span class="ui-en">What is not in yet</span><span class="ui-ne" lang="ne">अझै नआएका</span></h2>
   <ul class="todo"><li>Contacts of the {n_unc} offices whose sites did not open: {unc_names}.</li>
   <li>Contacts of {n_local_nocontact} local levels, whose official list gives none or whose own site shows a certificate warning. All 753 local levels are listed with a website, {n_local_contact} with a phone or email.</li>
   <li>Contacts of {n_off_listed} departments, offices and missions abroad whose own sites did not open or could not be read safely.</li>
@@ -570,7 +575,7 @@ def render(units):
 </div></section>
 
 <section class="data" id="data"><div class="wrap">
-  <h2>Open data</h2>
+  <h2><span class="ui-en">Open data</span><span class="ui-ne" lang="ne">खुला डेटा</span></h2>
   <p class="muted">The page is built from one file. Take it, check it, improve it.</p>
   <p class="dl"><a href="data/directory.json">{ICON["download"]}directory.json</a><a href="data/offices.csv">{ICON["download"]}offices.csv</a><a href="data/people.csv">{ICON["download"]}people.csv</a><a href="data/phones.csv">{ICON["download"]}phones.csv</a></p>
 </div></section>
@@ -579,7 +584,7 @@ def render(units):
 <footer class="foot"><div class="wrap fbar">
   <a class="brand sm" href="{SITE}/" aria-label="GovTech Nepal">{LOGO}</a>
   <p>GovTech Nepal <span class="sep">|</span> Niraj Bhusal</p>
-  <p class="muted">Checked {read_on}. Open-source technology for public service. <a href="https://github.com/nirajbhusal/GovTech/graphs/contributors" rel="noopener" target="_blank">Contributors</a></p>
+  <p class="muted"><span class="ui-en">Checked {read_on}. Open-source technology for public service.</span><span class="ui-ne" lang="ne">{read_on} मा जाँचिएको। सार्वजनिक सेवाका लागि खुला प्रविधि।</span> <a href="https://github.com/nirajbhusal/GovTech/graphs/contributors" rel="noopener" target="_blank"><span class="ui-en">Contributors</span><span class="ui-ne" lang="ne">योगदानकर्ता</span></a></p>
 </div></footer>
 <script src="directory.js" defer></script>{POLL_JS}
 </body>

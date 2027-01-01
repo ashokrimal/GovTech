@@ -291,3 +291,9 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 .back-to-top.show{opacity:1;pointer-events:auto}
 .back-to-top:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 #cards .card{content-visibility:auto;contain-intrinsic-size:auto 320px}
+
+/* language toggle */
+.ui-ne { display: none; }
+html[data-lang="ne"] .ui-en { display: none; }
+html[data-lang="ne"] .ui-ne { display: inline; }
+.lang-btn { font: inherit; font-size: .9rem; font-weight: 600; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; margin-left: .4rem; }
